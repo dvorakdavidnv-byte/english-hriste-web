@@ -1,0 +1,16 @@
+{
+  // English Hřiště – nastavení pro Cloudflare Workers
+  "name": "english-hriste",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "EH_KV",
+      "id": "SEM_VLOZTE_ID_ULOZISTE"
+    }
+  ]
+}
