@@ -1,6 +1,6 @@
 {
   // English Hřiště – nastavení pro Cloudflare Workers
-  "name": "english-hriste",
+  "name": "hraj",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
   "assets": {
