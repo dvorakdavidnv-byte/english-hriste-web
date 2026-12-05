@@ -894,6 +894,23 @@ body.player-mode{background:#1f2140;margin:0;min-height:100vh}
 .pl-chip.on{background:#e0e7ff}
 .pl-chip:disabled{opacity:.7}
 .pl-opts.two .pl-opt{min-height:160px;font-size:1.5rem}
+/* v24: Kyberlupiči, Poslední přeživší, Vabank */
+.pl-list{display:flex;flex-direction:column;gap:10px;width:min(100% - 24px,520px);margin:10px auto 0;box-sizing:border-box}
+.pl-list .pl-opt{min-height:64px;justify-content:center;text-align:center}
+.pl-pw span{font-size:1.35rem;letter-spacing:.03em}
+.pl-target{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:14px;border:0;background:#fff;box-shadow:0 4px 0 #ead9bd;font:inherit;font-weight:800;font-size:1.15rem;cursor:pointer}
+.pl-target:disabled{opacity:.5}
+.pl-card-h{font-size:1.25rem!important;font-weight:900;min-width:92px;min-height:92px;padding:10px!important}
+.pl-card-h.hack{background:#1d2433!important;color:#4ff28b;border-color:#4ff28b!important}
+.live-bet{text-align:center;padding:10px}
+.live-bet .big{font-size:4rem}
+.live-bet h2{margin:.2em 0}
+.live-cat{display:inline-block;background:#fff;border-radius:12px;padding:10px 16px;font-size:1.3rem;box-shadow:0 3px 0 #ead9bd}
+.live-surv{font-weight:800;font-size:1.15rem}
+.live-hearts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px auto 14px;max-width:1000px}
+.live-heart{display:flex;align-items:center;gap:6px;background:#fff;border-radius:12px;padding:7px 12px;box-shadow:0 3px 0 #ead9bd;font-weight:700}
+.live-heart.out{opacity:.45;filter:grayscale(1)}
+.live-heart .av{font-size:1.3rem}
 
 </style>
 </head>
@@ -19478,9 +19495,10 @@ function liveLobby(area, S, o, title, onStart){
   S.lobbyDraw = () => {
     const ps = [...S.players.values()];
     count.replaceChildren(el('b', {text:S.active().length}), ' ' + T(plural(S.active().length, 'žák připojen', 'žáci připojeni', 'žáků připojeno'), 'players joined'));
-    list.replaceChildren(...ps.map(p => el('button', {class:'live-chip' + (p.on ? '' : ' off'), title:T('Kliknutím odeberete ze hry', 'Click to remove'),
-      onclick:() => { if (confirm(T(`Odebrat ${p.name} ze hry?`, `Remove ${p.name}?`))){ S.raw({kick:p.pid}); S.players.delete(p.pid); S.lobbyDraw(); } }}, el('span', {class:'av', text:p.av}), p.name)));
-    if (!ps.length) list.append(el('div', {class:'note', text:T('Čekám na žáky…', 'Waiting for players…')}));
+    if (!ps.length){ list.replaceChildren(el('div', {class:'note', text:T('Čekám na žáky…', 'Waiting for players…')})); return; }
+    liveKeyed(list, ps, p => p.pid, p => el('button', {class:'live-chip', title:T('Kliknutím odeberete ze hry', 'Click to remove'),
+      onclick:() => { if (confirm(T(`Odebrat ${p.name} ze hry?`, `Remove ${p.name}?`))){ S.raw({kick:p.pid}); S.players.delete(p.pid); S.lobbyDraw(); } }}, el('span', {class:'av', text:p.av}), p.name),
+      (n, p) => n.classList.toggle('off', !p.on));
   };
   const qr = qrSvg(liveJoinUrl(S.pin), 7);
   area.replaceChildren(el('div', {class:'live-lobby'},
@@ -19507,6 +19525,30 @@ function liveBoard(S, n = 10, key = p => p.score, show = p => fmtNum(p.score)){
     el('span', {class:'pl', text:i + 1 + '.'}), el('span', {class:'av', text:p.av}), el('span', {class:'nm', text:p.name}), el('b', {text:show(p)}))));
 }
 const fmtNum = x => Math.round(x).toLocaleString('cs-CZ');
+/* překreslování bez blikání: existující řádky se jen upraví, nové se přidají (animace jen u nových) */
+function liveKeyed(box, items, key, make, upd){
+  const old = new Map(); [...box.children].forEach(n => { if (n._k !== undefined) old.set(n._k, n); });
+  const nodes = items.map((it, i) => { const k = key(it); let n = old.get(k); if (n) old.delete(k); else { n = make(it); n._k = k; } if (upd) upd(n, it, i); return n; });
+  old.forEach(n => n.remove());
+  [...box.childNodes].forEach(n => { if (n._k === undefined) n.remove(); });
+  nodes.forEach((n, i) => { if (box.children[i] !== n) box.insertBefore(n, box.children[i] || null); });
+}
+const liveClock = left => '⏱ ' + Math.floor(left / 60000) + ':' + String(Math.floor(left / 1000) % 60).padStart(2, '0');
+const setTxt = (n, t) => { t = String(t); if (n.textContent !== t) n.textContent = t; };
+function liveBoardLive(box, S, n = 10, key = p => p.score, show = p => fmtNum(p.score)){
+  box.classList.add('live-board');
+  const ps = [...S.players.values()].sort((a, b) => key(b) - key(a)).slice(0, n);
+  liveKeyed(box, ps, p => p.pid, p => el('div', {class:'live-row'}, el('span', {class:'pl'}), el('span', {class:'av', text:p.av}), el('span', {class:'nm', text:p.name}), el('b')),
+    (r, p, i) => { r.classList.toggle('off', !p.on); setTxt(r.children[0], i + 1 + '.'); setTxt(r.children[3], show(p)); });
+}
+/* živý přehled událostí (krádeže, hacky…) – každá událost se objeví jen jednou */
+function liveFeed(T, empty){
+  const items = [], list = el('div'), note = el('div', {class:'note', text:empty});
+  let id = 0;
+  const box = el('div', {class:'live-feed'}, el('div', {class:'h3', text:T('Co se děje', 'Live feed')}), note, list);
+  return {box, push(text){ items.unshift({id:++id, text}); items.length = Math.min(items.length, 7); },
+    draw(){ note.hidden = !!items.length; liveKeyed(list, items, x => x.id, x => el('div', {class:'ev', text:x.text})); }};
+}
 function liveRanks(S, key = p => p.score){ const ps = [...S.players.values()].sort((a, b) => key(b) - key(a)); const r = new Map(); ps.forEach((p, i) => r.set(p.pid, i + 1)); return r; }
 function livePodium(area, S, o, ctx, extra, unit, key = p => p.score, show = p => fmtNum(p.score) + (unit ? ' ' + unit : '')){
   LIVE_GUARD = null;
@@ -19541,15 +19583,16 @@ async function liveStart(area, o, ctx, src, mode){
       el('p', {text:T('Hra na mobilech potřebuje serverovou část na webu školy (Cloudflare). Spusťte ji ze školní adresy English Hřiště. Pokud jste právě aktualizovali, nahrajte i nový soubor src/worker.js a wrangler.jsonc podle návodu.', 'Live games need the school server (Cloudflare). Open English Hřiště from the school address.')})));
     return;
   }
-  o = {...o, liveMode:mode, selfPaced:mode !== 'classic'};
+  o = {...o, liveMode:mode, selfPaced:!['classic', 'survive', 'bet'].includes(mode)};
   let gen;
   try { gen = liveGenerator(src, o); gen(); } catch (e) { gen = null; }
   if (!gen){ area.replaceChildren(el('p', {class:'note', text:T('Na tuto hru je potřeba víc otázek – vyberte víc témat.', 'Not enough questions.')})); return; }
   const S = liveSession(area, o, ctx, S => {
     S.ctx = ctx;
-    const run = () => mode === 'classic' ? liveClassic(area, S, o, ctx, gen) : mode === 'gold' ? liveGold(area, S, o, ctx, gen) : liveRace(area, S, o, ctx, gen);
+    const run = () => mode === 'classic' || mode === 'survive' || mode === 'bet' ? liveClassic(area, S, o, ctx, gen, mode)
+      : mode === 'gold' ? liveGold(area, S, o, ctx, gen) : mode === 'hack' ? liveHack(area, S, o, ctx, gen, src) : liveRace(area, S, o, ctx, gen);
     S.restart = () => {
-      S.players.forEach(p => { p.score = 0; p.streak = 0; p.right = 0; p.done = 0; p.place = 0; p.chest = false; p.cur = null; });
+      S.players.forEach(p => { p.score = 0; p.streak = 0; p.right = 0; p.done = 0; p.place = 0; p.chest = false; p.cur = null; p.lives = undefined; p.out = 0; p.bet = 0; p.pw = null; p.stage = null; p.resume = null; });
       S.onMsg = null; S.onJoin = null; S.all({type:'wait', text:'⏳'}); S.guard(true);
       run();
     };
@@ -19566,12 +19609,40 @@ const liveMsg = (LQ, qi, extra) => ({type:'q', qi, kind:LQ.kind, ...LQ.ser(), op
 const livePts = (r, base) => r.ok ? (r.half ? Math.round(base / 2) : base) : 0;
 
 /* ---------- 1) KLASICKÝ KVÍZ (jako Kahoot) ---------- */
-function liveClassic(area, S, o, ctx, gen){
-  const T = S.T, stats = [], items = [], seen = new Set();
+/* varianty: 'classic' (Kahoot), 'survive' (Poslední přeživší – životy, vypadávání), 'bet' (Vabank – sázka před otázkou) */
+const LIVE_HEARTS = n => n > 0 ? '❤️'.repeat(n) : '💀';
+function liveVariant(V, T, o){
+  if (V === 'survive') return {
+    key:p => (p.out ? p.out * 1000 : 1e6 + p.lives * 1000) + p.right,
+    show:p => p.out ? T(`vypadl(a) v ${p.out}. kole`, `out in round ${p.out}`) : LIVE_HEARTS(p.lives),
+    unit:'', title:'❤️ ' + T('Poslední přeživší', 'Last one standing')};
+  if (V === 'bet') return {key:p => p.score, show:p => fmtNum(p.score) + ' 💎', unit:'💎', title:'💎 ' + T('Vabank', 'All in')};
+  return {key:p => p.score, show:p => fmtNum(p.score), unit:'', title:'🎯 ' + T('Kvíz na mobilech', 'Live quiz')};
+}
+function liveClassic(area, S, o, ctx, gen, V = 'classic'){
+  const T = S.T, stats = [], items = [], seen = new Set(), VV = liveVariant(V, T, o);
   for (let g = 0; items.length < o.count && g < o.count * 6; g++){ const LQ = gen(); if (!seen.has(LQ.label) || g > o.count * 4){ seen.add(LQ.label); items.push(LQ); } }
-  let qi = -1, cur = null, timer = null;
-  S.onJoin = (p, again) => { if (cur && cur.open && !cur.ans.has(p.pid)) S.send(p.pid, cur.msg); else if (cur) S.send(p.pid, {type:'wait', score:p.score}); S.lobbyDraw && S.lobbyDraw(); };
+  let qi = -1, cur = null, timer = null, betting = null, savedAll = false;
+  const alive = () => [...S.players.values()].filter(p => !p.out);
+  const betBase = p => Math.max(p.score, 200);
+  const betOpts = p => [10, 25, 50, 100].map(x => Math.max(10, Math.round(betBase(p) * x / 1000) * 10));
+  const BET_LBL = [T('Opatrně 10 %', 'Careful 10%'), T('Čtvrtina 25 %', 'Quarter 25%'), T('Půlka 50 %', 'Half 50%'), T('VABANK 100 %', 'ALL IN 100%')];
+  if (V === 'survive') S.players.forEach(p => { p.lives = o.lives; p.out = 0; });
+  if (V === 'bet') S.players.forEach(p => { p.score = 1000; });
+  const betMsg = p => ({type:'bet', n:qi + 1, total:items.length, score:p.score, opts:betOpts(p).map((v, k) => `${BET_LBL[k]} · ${fmtNum(v)}`), cat:items[qi].ser().hint || ''});
+  S.onJoin = (p, again) => {
+    if (V === 'survive' && p.lives === undefined){ p.lives = qi < 0 ? o.lives : 0; p.out = qi < 0 ? 0 : Math.max(1, qi); }
+    if (V === 'bet' && !again && qi < 0) p.score = 1000;
+    if (betting && !betting.has(p.pid)) S.send(p.pid, betMsg(p));
+    else if (cur && cur.open && !cur.ans.has(p.pid)) S.send(p.pid, cur.msg); else if (cur || betting) S.send(p.pid, {type:'wait', score:p.score});
+    S.lobbyDraw && S.lobbyDraw(); };
   S.onMsg = (p, m) => {
+    if (m.type === 'bet' && betting && !betting.has(p.pid) && +m.k >= 0 && +m.k < 4){
+      betting.set(p.pid, betOpts(p)[+m.k]); S.send(p.pid, {type:'wait', text:'💎', score:p.score, sub:T(`Vsadil(a) jsi ${fmtNum(betting.get(p.pid))}`, `You bet ${fmtNum(betting.get(p.pid))}`)});
+      betting.draw && betting.draw();
+      if (S.active().every(x => betting.has(x.pid))) setTimeout(() => betting && ask(), 400);
+      return;
+    }
     if (m.type !== 'ans' || !cur || !cur.open || m.qi !== qi || cur.ans.has(p.pid)) return;
     if (cur.LQ.kind === 'choice' && !(+m.k >= 0 && +m.k < cur.LQ.opts.length)) return;
     cur.ans.set(p.pid, {k:+m.k, text:String(m.text || '').slice(0, 120), ms:Date.now() - cur.t0, r:cur.LQ.check(m)});
@@ -19579,10 +19650,31 @@ function liveClassic(area, S, o, ctx, gen){
     cur.drawCount();
     if (S.active().every(x => cur.ans.has(x.pid))) setTimeout(() => cur && cur.open && reveal(), 500);
   };
-  liveLobby(area, S, o, '🎯 ' + T('Kvíz na mobilech', 'Live quiz'), next);
+  liveLobby(area, S, o, VV.title, next);
   function next(){
     qi++;
     if (qi >= items.length) return finish();
+    if (V === 'bet') return betPhase();
+    ask();
+  }
+  function betPhase(){
+    cur = null; betting = new Map();
+    S.players.forEach(p => S.send(p.pid, betMsg(p)));
+    const cnt = el('div', {class:'live-answered'}), clock = el('div', {class:'clock'});
+    betting.draw = () => cnt.replaceChildren(el('b', {text:betting.size}), ' / ' + S.active().length + ' ' + T('vsadilo', 'bets placed'));
+    betting.draw();
+    area.replaceChildren(el('div', {class:'live-top'}, el('div', {class:'turn', text:T(`Otázka ${qi + 1} / ${items.length}`, `Question ${qi + 1} / ${items.length}`)}), liveStopBtn(S, () => { clearInterval(timer); betting = null; finish(); })),
+      el('div', {class:'live-bet'}, el('div', {class:'big', text:'💎'}), el('h2', {text:T('Sázky!', 'Place your bets!')}),
+        el('p', {text:T('Kolik vsadíš, že odpovíš správně? Správně = výhra sázky, špatně = ztráta sázky.', 'How much will you bet? Right = win the bet, wrong = lose it.')}),
+        el('div', {class:'live-cat'}, T('Typ další otázky: ', 'Next question: '), el('b', {text:items[qi].ser().hint || '?'}))),
+      el('div', {class:'live-under'}, clock, cnt, el('button', {class:'btn primary', text:T('Ukázat otázku', 'Show the question') + ' →', onclick:ask})), S.status);
+    const t0 = Date.now();
+    clearInterval(timer);
+    timer = setInterval(() => { if (!area.isConnected || !betting){ clearInterval(timer); return; } const left = 15000 - (Date.now() - t0); setTxt(clock, '⏱ ' + Math.max(0, Math.ceil(left / 1000)) + ' s'); if (left <= 0){ clearInterval(timer); ask(); } }, 200);
+    keyHandler = e => { if (e.key === 'Enter'){ e.preventDefault(); ask(); } };
+  }
+  function ask(){
+    if (betting){ S.players.forEach(p => { p.bet = betting.has(p.pid) ? betting.get(p.pid) : betOpts(p)[0]; }); betting = null; }
     const LQ = items[qi], time = Math.round(o.timer * ({choice:1, type:1.6, order:2}[LQ.kind] || 1));
     cur = {LQ, time, ans:new Map(), open:true, t0:Date.now() + 300};
     cur.msg = {...liveMsg(LQ, qi), n:qi + 1, total:items.length, time};
@@ -19592,7 +19684,7 @@ function liveClassic(area, S, o, ctx, gen){
     cur.drawCount();
     const optsBox = LQ.kind === 'choice' ? el('div', {class:'live-opts' + (LQ.opts.length === 2 ? ' two' : '')}, LQ.opts.map((t, k) => el('div', {class:'live-opt', style:`--oc:${LIVE_COL[k]}`}, el('span', {class:'sh', text:LIVE_SHAPE[k]}), el('span', {text:t})))) : el('div', {class:'live-answer-slot'});
     cur.optsBox = optsBox;
-    area.replaceChildren(el('div', {class:'live-top'}, el('div', {class:'turn', text:T(`Otázka ${qi + 1} / ${items.length}`, `Question ${qi + 1} / ${items.length}`)}), liveStopBtn(S, () => { clearInterval(timer); if (cur) cur.open = false; finish(); })),
+    area.replaceChildren(el('div', {class:'live-top'}, el('div', {class:'turn', text:T(`Otázka ${qi + 1} / ${items.length}`, `Question ${qi + 1} / ${items.length}`) + (V === 'survive' ? ' · ❤️ ' + T(`ve hře ${alive().length}`, `${alive().length} alive`) : '')}), liveStopBtn(S, () => { clearInterval(timer); if (cur) cur.open = false; finish(); })),
       LQ.board(), optsBox, bar, el('div', {class:'live-under'}, clock, cnt, el('button', {class:'btn small', text:'⏭ ' + T('Ukončit otázku', 'End question'), onclick:reveal})), S.status);
     if (LQ.listen) setTimeout(() => { speak(LQ.say, true); setTimeout(() => speak(LQ.say, true), 2600); }, 400);
     keyHandler = e => { if (e.key === 'Enter'){ e.preventDefault(); reveal(); } };
@@ -19610,19 +19702,29 @@ function liveClassic(area, S, o, ctx, gen){
     if (!cur || !cur.open) return; cur.open = false; clearInterval(timer);
     const {LQ, ans, time} = cur;
     let nRight = 0;
+    const wasAlive = alive();
     S.players.forEach(p => {
       const a = ans.get(p.pid), r = a ? a.r : {ok:false};
       let pts = 0;
       if (r.ok){ nRight++; p.streak++; p.right++;
-        const base = o.speed === false ? 1000 : Math.round(500 + 500 * Math.max(0, 1 - a.ms / (time * 1000)));
-        pts = livePts(r, base) + (p.streak >= 3 ? 100 : 0); }
+        const base = o.speed === false || V !== 'classic' ? 1000 : Math.round(500 + 500 * Math.max(0, 1 - a.ms / (time * 1000)));
+        pts = livePts(r, base) + (p.streak >= 3 && V === 'classic' ? 100 : 0); }
       else p.streak = 0;
       if (p.on || a) p.done++;
+      if (V === 'bet'){ const b = p.bet || 0; pts = r.ok ? (r.half ? Math.round(b / 2) : b) : -Math.min(b, p.score); }
+      if (V === 'survive'){ pts = 0; p.hit = !p.out && !r.ok; if (p.hit) p.lives--; }
       p.score += pts; p.last = pts;
     });
+    savedAll = false;
+    if (V === 'survive'){
+      if (wasAlive.length && wasAlive.every(p => p.lives <= 0)){ savedAll = true; wasAlive.forEach(p => { if (p.hit){ p.lives++; p.hit = false; } }); }
+      wasAlive.forEach(p => { if (p.lives <= 0 && !p.out) p.out = qi + 1; });
+    }
     stats.push({LQ, right:nRight, n:ans.size});
-    const ranks = liveRanks(S);
-    S.players.forEach(p => { const a = ans.get(p.pid), r = a ? a.r : {ok:false}; S.send(p.pid, {type:'res', ok:r.ok, half:!!r.half, none:!a, pts:p.last, score:p.score, rank:ranks.get(p.pid), of:S.players.size, streak:p.streak, correct:LQ.show}); });
+    const ranks = liveRanks(S, VV.key);
+    S.players.forEach(p => { const a = ans.get(p.pid), r = a ? a.r : {ok:false};
+      S.send(p.pid, {type:'res', ok:r.ok, half:!!r.half, none:!a, pts:p.last, score:p.score, rank:ranks.get(p.pid), of:S.players.size, streak:p.streak, correct:LQ.show,
+        ...(V === 'survive' ? {lives:p.lives, out:p.out, justOut:p.out === qi + 1, saved:savedAll, ghost:p.out && p.out < qi + 1} : {}), ...(V === 'bet' ? {delta:p.last} : {})}); });
     if (LQ.kind === 'choice'){
       const counts = LQ.opts.map(() => 0); ans.forEach(a => counts[a.k]++);
       [...cur.optsBox.children].forEach((d, k) => { d.classList.add(k === LQ.c ? 'right' : 'dim'); d.append(el('span', {class:'live-n', text:counts[k]})); });
@@ -19636,14 +19738,20 @@ function liveClassic(area, S, o, ctx, gen){
     const nextBtn = el('button', {class:'btn primary big', text:'🏅 ' + T('Průběžné pořadí', 'Leaderboard') + ' →', onclick:showBoard});
     area.querySelector('.live-under').replaceWith(el('div', {class:'after'},
       el('div', {class:'explain'}, el('b', {text:T(`Správně: ${LQ.show}. `, `Correct: ${LQ.show}. `)}), LQ.explain || ''),
-      el('p', {class:'note', text:T(`Správně odpovědělo ${nRight} z ${S.active().length}.`, `${nRight} of ${S.active().length} answered correctly.`)}), nextBtn));
+      el('p', {class:'note', text:T(`Správně odpovědělo ${nRight} z ${S.active().length}.`, `${nRight} of ${S.active().length} answered correctly.`)}),
+      V === 'survive' ? el('p', {class:'live-surv', text:savedAll ? T('😮 Chybovali všichni, kdo byli ve hře – nikdo nevypadává!', '😮 Everybody missed – nobody is out!')
+        : (() => { const outs = wasAlive.filter(p => p.out === qi + 1); return outs.length ? '💀 ' + T('Vypadli: ', 'Out: ') + outs.map(p => p.av + ' ' + p.name).join(', ') : '🛡️ ' + T('Nikdo nevypadl.', 'Nobody is out.'); })()}) : null,
+      nextBtn));
     keyHandler = e => { if (e.key === 'Enter'){ e.preventDefault(); showBoard(); } };
   }
   function showBoard(){
-    const last = qi + 1 >= items.length;
-    area.replaceChildren(el('div', {class:'live-top'}, el('h2', {class:'live-h', text:'🏅 ' + T('Průběžné pořadí', 'Leaderboard')}), liveStopBtn(S, finish)), liveBoard(S, 5),
+    const last = qi + 1 >= items.length || (V === 'survive' && alive().length <= 1 && S.players.size > 1);
+    const board = V === 'survive' ? el('div', {class:'live-hearts'}, [...S.players.values()].sort((a, b) => VV.key(b) - VV.key(a)).map(p => el('div', {class:'live-heart' + (p.out ? ' out' : '')}, el('span', {class:'av', text:p.out ? '💀' : p.av}), el('span', {class:'nm', text:p.name}), el('b', {text:p.out ? '' : LIVE_HEARTS(p.lives)}))))
+      : liveBoard(S, 5, VV.key, VV.show);
+    area.replaceChildren(el('div', {class:'live-top'}, el('h2', {class:'live-h', text:V === 'survive' ? '❤️ ' + T(`Ve hře zůstává ${alive().length} z ${S.players.size}`, `${alive().length} of ${S.players.size} still alive`) : '🏅 ' + T('Průběžné pořadí', 'Leaderboard')}), liveStopBtn(S, finish)), board,
       el('div', {class:'row center'}, el('button', {class:'btn primary big', text:last ? '🏆 ' + T('Výsledky', 'Results') : T('Další otázka', 'Next question') + ' →', onclick:next})), S.status);
     S.all({type:'wait', text:last ? '🏆' : '⏳'});
+    if (last) qi = items.length;
     keyHandler = e => { if (e.key === 'Enter'){ e.preventDefault(); next(); } };
   }
   function finish(){
@@ -19651,7 +19759,7 @@ function liveClassic(area, S, o, ctx, gen){
     const hard = stats.filter(s => s.n >= Math.min(3, S.players.size) && s.right / s.n < .6).sort((a, b) => a.right / a.n - b.right / b.n);
     const extra = hard.length ? el('div', {class:'mistakes'}, el('h3', {text:T('Tohle dělalo třídě potíže:', 'The class found these difficult:')}),
       el('ul', {}, hard.slice(0, 8).map(s => el('li', {}, el('span', {text:s.LQ.label + ' → '}), el('span', {class:'a', text:s.LQ.show}), el('span', {class:'cnt', text:` (${s.right}/${s.n} ${T('správně', 'correct')})`}))))) : null;
-    livePodium(area, S, o, ctx, extra);
+    livePodium(area, S, o, ctx, extra, VV.unit, VV.key, VV.show);
   }
 }
 
@@ -19673,7 +19781,7 @@ const GOLD_CHESTS = [
     return {d:0, e:'🔄', cz:`Výměna zlata s hráčem ${v.name}!`, en:`Swapped gold with ${v.name}!`, ev:`${p.av} ${p.name} 🔄 ${v.av} ${v.name}`}; }},
 ];
 function liveGold(area, S, o, ctx, gen){
-  const T = S.T, feed = [];
+  const T = S.T, feed = liveFeed(T, T('Krádeže a výměny se ukážou tady.', 'Steals and swaps appear here.'));
   let endAt = 0, timer = null, ended = false;
   const pick = () => { const tot = GOLD_CHESTS.reduce((s, c) => s + c.w, 0); let r = Math.random() * tot; for (const c of GOLD_CHESTS){ if ((r -= c.w) < 0) return c; } return GOLD_CHESTS[0]; };
   const rk = p => liveRanks(S).get(p.pid);
@@ -19689,21 +19797,21 @@ function liveGold(area, S, o, ctx, gen){
       p.chest = false;
       const r = pick().f(p, S); p.score = Math.max(0, p.score + r.d);
       S.send(p.pid, {type:'chestres', e:r.e, text:o.en ? r.en : r.cz, d:r.d, gold:p.score, rank:rk(p), of:S.players.size});
-      if (r.ev){ feed.unshift(typeof r.ev === 'string' ? r.ev : `${p.av} ${p.name} ✨ ×2`); feed.length = Math.min(feed.length, 6); }
+      if (r.ev) feed.push(typeof r.ev === 'string' ? r.ev : `${p.av} ${p.name} ✨ ×2`);
     } else if (m.type === 'next' && !p.chest) deal(p);
   };
   liveLobby(area, S, o, '💰 ' + T('Zlatá truhla', 'Gold Quest'), start);
   function start(){
     endAt = Date.now() + o.minutes * 60000;
     S.active().forEach(deal);
-    const clock = el('div', {class:'live-clock'}), board = el('div'), feedBox = el('div', {class:'live-feed'});
-    area.replaceChildren(el('div', {class:'live-top'}, el('div', {class:'live-mode', text:'💰 ' + T('Zlatá truhla', 'Gold Quest')}), clock, liveStopBtn(S, end)), el('div', {class:'live-split'}, board, feedBox), S.status);
+    const clock = el('div', {class:'live-clock'}), board = el('div');
+    area.replaceChildren(el('div', {class:'live-top'}, el('div', {class:'live-mode', text:'💰 ' + T('Zlatá truhla', 'Gold Quest')}), clock, liveStopBtn(S, end)), el('div', {class:'live-split'}, board, feed.box), S.status);
     const draw = () => {
       if (!area.isConnected || ended){ clearInterval(timer); return; }
       const left = Math.max(0, endAt - Date.now());
-      clock.textContent = '⏱ ' + Math.floor(left / 60000) + ':' + String(Math.floor(left / 1000) % 60).padStart(2, '0');
-      board.replaceChildren(liveBoard(S, 10));
-      feedBox.replaceChildren(el('div', {class:'h3', text:T('Co se děje', 'Live feed')}), ...(feed.length ? feed.map(f => el('div', {class:'ev', text:f})) : [el('div', {class:'note', text:T('Krádeže a výměny se ukážou tady.', 'Steals and swaps appear here.')})]));
+      setTxt(clock, liveClock(left));
+      liveBoardLive(board, S, 10);
+      feed.draw();
       if (left <= 0) end();
     };
     timer = setInterval(draw, 500); draw();
@@ -19741,10 +19849,10 @@ function liveRace(area, S, o, ctx, gen){
       if (!area.isConnected || ended){ clearInterval(timer); return; }
       const ps = [...S.players.values()];
       track.style.setProperty('--lane', Math.max(22, Math.min(54, Math.floor(560 / Math.max(1, ps.length)))) + 'px');
-      track.replaceChildren(...ps.map(p => el('div', {class:'lane' + (p.on ? '' : ' off')},
-        el('span', {class:'lname', text:p.name}),
-        el('div', {class:'road'}, el('span', {class:'car', style:`left:calc(${Math.min(100, p.score / o.goal * 100)}% - ${p.score / o.goal * 1.6}em)`, text:p.av}), el('span', {class:'flag', text:'🏁'})),
-        el('b', {class:'lpos', text:p.place ? ['🥇', '🥈', '🥉'][p.place - 1] || p.place + '.' : `${p.score}/${o.goal}`}))));
+      liveKeyed(track, ps, p => p.pid, p => el('div', {class:'lane'}, el('span', {class:'lname', text:p.name}),
+        el('div', {class:'road'}, el('span', {class:'car', text:p.av}), el('span', {class:'flag', text:'🏁'})), el('b', {class:'lpos'})),
+        (n, p) => { n.classList.toggle('off', !p.on); const left = `calc(${Math.min(100, p.score / o.goal * 100)}% - ${p.score / o.goal * 1.6}em)`, car = n.children[1].firstChild;
+          if (car.style.left !== left) car.style.left = left; setTxt(n.children[2], p.place ? ['🥇', '🥈', '🥉'][p.place - 1] || p.place + '.' : `${p.score}/${o.goal}`); });
     };
     timer = setInterval(draw, 400); draw();
   }
@@ -19752,6 +19860,107 @@ function liveRace(area, S, o, ctx, gen){
     if (ended) return; ended = true; clearInterval(timer);
     livePodium(area, S, o, ctx, null, '', p => p.place ? 10000 - p.place : p.score, p => p.place ? `🏁 ${p.place}.` : `${p.score} / ${o.goal}`);
   }
+}
+
+/* ---------- 4) KYBERLUPIČI (vlastním tempem, inspirováno Blooket Crypto Hack) ----------
+   Každý si na začátku vybere tajné heslo (anglické slovo z probírané lekce). Správná odpověď = výběr ze 3 karet:
+   bity, nebo HACK – zvolíš spolužáka a hádáš jeho heslo ze tří slov. Uhodneš = ukradneš mu část bitů. */
+const HACK_FALLBACK = ['dragon', 'pizza', 'rocket', 'banana', 'pirate', 'monkey', 'castle', 'robot', 'tiger', 'football', 'rainbow', 'cookie', 'wizard', 'zombie', 'guitar', 'diamond', 'jungle', 'planet', 'unicorn', 'volcano'];
+function liveHack(area, S, o, ctx, gen, src){
+  const T = S.T, feed = liveFeed(T, T('Hacky se ukážou tady.', 'Hacks appear here.'));
+  let endAt = 0, timer = null, ended = false;
+  const fromLesson = src && src.words ? [...new Set(src.words.map(w => first(w.en).toLowerCase()).filter(x => /^[a-z]{3,10}$/.test(x)))] : [];
+  const PW = fromLesson.length >= 12 ? fromLesson : [...new Set([...fromLesson, ...HACK_FALLBACK])];
+  const rk = p => liveRanks(S).get(p.pid);
+  const head = p => ({bits:p.score, rank:rk(p), of:S.players.size});
+  const put = (p, m) => { p.resume = m; S.send(p.pid, m); };
+  const deal = p => { if (ended) return; p.stage = 'q'; put(p, liveDeal(gen, p, head(p))); };
+  const askPw = p => { p.stage = 'pw'; p.pwOpts = sample(PW, 4); put(p, {type:'setpw', opts:p.pwOpts}); };
+  const targets = p => S.active().filter(x => x !== p && x.score > 0 && x.pw && !(x.shield > Date.now())).sort((a, b) => b.score - a.score).slice(0, 8);
+  const cards = p => {
+    p.level = (p.level || 0) + 1;
+    const mult = 1 + p.level * .15, amt = b => Math.round(b * mult / 5) * 5 || 5;
+    const pool = [{k:'b', v:amt(10)}, {k:'b', v:amt(20)}, {k:'b', v:amt(35)}, {k:'b', v:amt(60)}, {k:'b', v:amt(100)}, {k:'x', v:1.5}, {k:'x', v:2}];
+    const w = [22, 22, 18, 11, 5, 8, 4];
+    const draw = () => { let r = Math.random() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < pool.length; i++){ if ((r -= w[i]) < 0) return {...pool[i]}; } return {...pool[0]}; };
+    const cs = [draw(), draw(), draw()];
+    if (targets(p).length && Math.random() < .55) cs[Math.floor(Math.random() * 3)] = {k:'h'};
+    return cs;
+  };
+  const cardTxt = c => c.k === 'b' ? `💾 +${c.v}` : c.k === 'x' ? `⚡ ×${c.v}` : '💻 HACK';
+  S.onJoin = (p, again) => {
+    if (!endAt) return S.lobbyDraw && S.lobbyDraw();
+    if (again && p.resume) return S.send(p.pid, p.resume);
+    if (!p.pw) return askPw(p);
+    deal(p);
+  };
+  S.onMsg = (p, m) => {
+    if (ended) return;
+    if (m.type === 'pw' && p.stage === 'pw' && p.pwOpts[+m.k]){ p.pw = p.pwOpts[+m.k]; S.send(p.pid, {type:'pwok', pw:p.pw}); setTimeout(() => deal(p), 1200); return; }
+    if (m.type === 'ans' && p.stage === 'q' && p.cur && m.qi === p.cur.id && !p.cur.done){
+      p.cur.done = true; const r = p.cur.LQ.check(m); p.done++;
+      if (r.ok){ p.right++; p.stage = 'cards'; p.cards = cards(p); put(p, {type:'cards', opts:p.cards.map(cardTxt), half:!!r.half, correct:r.half ? p.cur.LQ.show : '', ...head(p)}); }
+      else { p.stage = 'wait'; S.send(p.pid, {type:'wrong', correct:p.cur.LQ.show, lock:1500}); }
+      return;
+    }
+    if (m.type === 'card' && p.stage === 'cards' && p.cards[+m.k]){
+      const c = p.cards[+m.k];
+      if (c.k === 'h'){
+        const ts = targets(p);
+        if (ts.length){ p.stage = 'target'; put(p, {type:'targets', list:ts.map(x => ({pid:x.pid, name:x.name, av:x.av, bits:x.score}))}); return; }
+        c.k = 'b'; c.v = 25;
+      }
+      const before = p.score;
+      p.score = c.k === 'b' ? p.score + c.v : Math.max(p.score + 10, Math.round(p.score * c.v));
+      p.stage = 'wait'; S.send(p.pid, {type:'hackres', e:c.k === 'x' ? '⚡' : '💾', text:`+${fmtNum(p.score - before)} ${T('bitů', 'bits')}`, ...head(p)});
+      if (c.k === 'x' && p.score - before >= 50) feed.push(`${p.av} ${p.name} ⚡ ×${c.v}`);
+      return;
+    }
+    if (m.type === 'target' && p.stage === 'target'){
+      const v = S.players.get(m.pid);
+      if (!v || v === p || !v.pw){ p.stage = 'cards'; return S.send(p.pid, p.resume); }
+      p.stage = 'guess'; p.victim = v.pid;
+      const decoys = sample(PW.filter(x => x !== v.pw), 2);
+      p.guessOpts = shuffle([v.pw, ...decoys]);
+      put(p, {type:'guess', name:v.name, av:v.av, opts:p.guessOpts});
+      return;
+    }
+    if (m.type === 'guess' && p.stage === 'guess' && p.guessOpts[+m.k]){
+      const v = S.players.get(p.victim); p.stage = 'wait';
+      if (v && p.guessOpts[+m.k] === v.pw){
+        const amt = Math.min(v.score, Math.max(5, Math.round(v.score * .25)));
+        v.score -= amt; p.score += amt; v.shield = Date.now() + 15000;
+        S.send(v.pid, {type:'hacked', by:p.name, amt, bits:v.score});
+        S.send(p.pid, {type:'hackres', e:'💻', text:T(`Hack se povedl! +${fmtNum(amt)} bitů od ${v.name}`, `Hack successful! +${fmtNum(amt)} bits from ${v.name}`), ...head(p)});
+        feed.push(`${p.av} ${p.name} 💻 ${v.av} ${v.name} (−${fmtNum(amt)})`);
+      } else {
+        if (v) S.send(v.pid, {type:'hacked', by:p.name, fail:true, bits:v.score});
+        S.send(p.pid, {type:'hackres', bad:true, e:'🔒', text:T(`Heslo nesedí! (${v ? v.name : ''} má jiné)`, 'Wrong password!'), ...head(p)});
+        if (v) feed.push(`${p.av} ${p.name} 🔒 ${v.av} ${v.name} – ${T('hack nevyšel', 'hack failed')}`);
+      }
+      return;
+    }
+    if (m.type === 'next' && (p.stage === 'wait' || !p.stage)) deal(p);
+  };
+  liveLobby(area, S, o, '💻 ' + T('Kyberlupiči', 'Cyber Heist'), start);
+  function start(){
+    endAt = Date.now() + o.minutes * 60000;
+    S.players.forEach(p => { p.pw = null; p.level = 0; p.shield = 0; p.stage = null; p.resume = null; });
+    S.active().forEach(askPw);
+    const clock = el('div', {class:'live-clock'}), board = el('div');
+    area.replaceChildren(el('div', {class:'live-top'}, el('div', {class:'live-mode', text:'💻 ' + T('Kyberlupiči', 'Cyber Heist')}), clock, liveStopBtn(S, end)),
+      el('div', {class:'live-split'}, board, feed.box), S.status);
+    const draw = () => {
+      if (!area.isConnected || ended){ clearInterval(timer); return; }
+      const left = Math.max(0, endAt - Date.now());
+      setTxt(clock, liveClock(left));
+      liveBoardLive(board, S, 10, p => p.score, p => fmtNum(p.score) + ' 💾' + (p.shield > Date.now() ? ' 🛡️' : ''));
+      feed.draw();
+      if (left <= 0) end();
+    };
+    timer = setInterval(draw, 500); draw();
+  }
+  function end(){ if (ended) return; ended = true; clearInterval(timer); livePodium(area, S, o, ctx, null, T('bitů', 'bits')); }
 }
 
 /* ---------- režimy v nabídce her ---------- */
@@ -19774,7 +19983,25 @@ CLASS_GAMES.push(
     intro:'Každý žák odpovídá vlastním tempem. Správná odpověď = krok vpřed, za chybu krátká pauza. Na tabuli běží závodní dráha. Hra končí, když dojedou první tři (nebo ji ukončíte).',
     options:[LIVE_QMIX, {key:'goal', label:'Cíl', choices:[[10, '10 správných odpovědí'], [15, '15 správných'], [20, '20 správných'], [30, '30 správných']], def:15},
       {key:'penalty', label:'Pauza za chybu', choices:[[2000, '2 s'], [4000, '4 s'], [0, 'žádná']], def:2000}],
-    run:(a, o, c, src) => liveStart(a, o, c, src, 'race')});
+    run:(a, o, c, src) => liveStart(a, o, c, src, 'race')},
+  {id:'livehack', name:'Kyberlupiči', icon:'💻', c:'var(--blue)', vocab:true, grammar:true, group:GROUP_LIVE,
+    desc:'Jako Crypto Hack: sbírej bity, nebo hackni spolužáka – musíš ale uhodnout jeho tajné heslo!',
+    intro:'Na začátku si každý vybere tajné heslo (anglické slovo z lekce). Pak odpovídá vlastním tempem. Za správnou odpověď si vybere jednu ze tří karet: bity, násobení, nebo HACK. Při hacku zvolí spolužáka a hádá jeho heslo ze tří slov – když uhodne, ukradne mu čtvrtinu bitů. Hacknutý je pak chvíli chráněný 🛡️.',
+    options:[LIVE_QMIX, {key:'minutes', label:'Délka hry', choices:[[3, '3 min'], [5, '5 min'], [7, '7 min'], [10, '10 min'], [15, '15 min']], def:7}],
+    run:(a, o, c, src) => liveStart(a, o, c, src, 'hack')},
+  {id:'livesurvive', name:'Poslední přeživší', icon:'❤️', c:'var(--red)', vocab:true, grammar:true, group:GROUP_LIVE,
+    desc:'Všichni dostávají stejnou otázku. Za chybu přijdeš o život. Kdo vydrží nejdéle?',
+    intro:'Hraje se jako kvíz na mobilech, ale bez bodů za rychlost: každý má několik životů ❤️ a za špatnou nebo žádnou odpověď jeden ztratí. Bez životů vypadává, ale může hrát dál jako „duch“. Když v jednom kole chybují všichni, nikdo nevypadne. Vyhrává poslední přeživší.',
+    options:[LIVE_QMIX, {key:'lives', label:'Životy', choices:[[1, '1 ❤️ (náhlá smrt)'], [2, '2 ❤️'], [3, '3 ❤️']], def:3},
+      {key:'count', label:'Nejvýš otázek', choices:[[15, '15'], [20, '20'], [30, '30']], def:20},
+      {key:'timer', label:'Čas na odpověď', choices:[[10, '10 s'], [20, '20 s'], [30, '30 s'], [60, '60 s']], def:20}],
+    run:(a, o, c, src) => liveStart(a, o, c, src, 'survive')},
+  {id:'livebet', name:'Vabank', icon:'💎', c:'var(--purple)', vocab:true, grammar:true, group:GROUP_LIVE,
+    desc:'Před každou otázkou žáci vsadí část svých diamantů. Odvážní vyhrají hodně – nebo přijdou o všechno!',
+    intro:'Každý začíná s 1000 💎. Před otázkou uvidí jen typ otázky a vsadí 10 %, 25 %, 50 % nebo VABANK. Za správnou odpověď vsazenou částku vyhraje, za špatnou ji ztratí. Kdo spadne na nulu, může dál sázet malé částky a dohánět.',
+    options:[LIVE_QMIX, {key:'count', label:'Počet otázek', choices:[[5, '5'], [10, '10'], [15, '15'], [20, '20']], def:10},
+      {key:'timer', label:'Čas na odpověď', choices:[[10, '10 s'], [20, '20 s'], [30, '30 s'], [60, '60 s']], def:20}],
+    run:(a, o, c, src) => liveStart(a, o, c, src, 'bet')});
 
 /* =================== OBRAZOVKA ŽÁKA =================== */
 const isLiveHash = () => /^#hra(=\d*)?$/.test(location.hash);
@@ -19823,7 +20050,7 @@ function openPlayer(){
   function question(m){
     clearTimeout(lock);
     const rank = m.rank ? ` · ${m.rank}./${m.of}` : '';
-    const right = m.total ? `${m.n} / ${m.total}` : m.goal ? `🚗 ${m.pos}/${m.goal}${rank}` : m.gold !== undefined ? `💰 ${fmtNum(m.gold)}${rank}` : '';
+    const right = m.total ? `${m.n} / ${m.total}` : m.goal ? `🚗 ${m.pos}/${m.goal}${rank}` : m.gold !== undefined ? `💰 ${fmtNum(m.gold)}${rank}` : m.bits !== undefined ? `💾 ${fmtNum(m.bits)}${rank}` : '';
     const qbox = el('div', {class:'pl-q'}, m.hint ? el('small', {text:m.hint}) : null, m.pic ? el('div', {class:'pl-pic', text:m.pic}) : null,
       m.text ? el('div', {class:'pl-text' + (m.text === '🔊' ? ' big' : ''), text:m.text === '🔊' ? t('🔊 Poslouchej tabuli', '🔊 Listen to the board') : m.text}) : null,
       m.pattern ? el('div', {class:'pl-pattern', text:m.pattern}) : null);
@@ -19867,9 +20094,41 @@ function openPlayer(){
       case 'q': return question(m);
       case 'got': return screen('', '📨', t('Odpověď odeslána', 'Answer sent'), t('Počkej na ostatní…', 'Wait for the others…'));
       case 'res':
+        if (m.lives !== undefined){
+          if (m.ghost) return screen(m.ok ? 'ok' : 'bad', '👻', m.ok ? t('Správně! (jako duch)', 'Correct! (as a ghost)') : t('Špatně', 'Wrong'), (m.ok ? '' : t('Správně: ', 'Correct: ') + m.correct + ' · ') + t('Vypadl(a) jsi, ale hraj dál pro radost.', 'You are out, but keep playing for fun.'));
+          if (m.justOut) return screen('bad', '💀', t('Vypadl(a) jsi!', "You're out!"), t('Správně: ', 'Correct: ') + m.correct + ' · ' + t(`${m.rank}. místo z ${m.of}. Můžeš hrát dál jako duch 👻`, `Place ${m.rank} of ${m.of}. Keep playing as a ghost 👻`));
+          return screen(m.ok ? 'ok' : 'bad', m.ok ? '✅' : (m.saved ? '😮' : '💔'), m.ok ? t('Správně!', 'Correct!') : m.saved ? t('Chybovali všichni – nikdo nepřišel o život!', 'Everybody missed – no lives lost!') : t('Přišel(a) jsi o život', 'You lost a life'),
+            (m.ok ? '' : t('Správně: ', 'Correct: ') + m.correct + ' · ') + LIVE_HEARTS(m.lives));
+        }
+        if (m.delta !== undefined)
+          return screen(m.ok ? 'ok' : 'bad', m.ok ? '💎' : (m.none ? '⏰' : '❌'), (m.delta > 0 ? '+' : m.delta < 0 ? '−' : '') + fmtNum(Math.abs(m.delta)) + ' 💎',
+            (m.ok && !m.half ? '' : t('Správně: ', 'Correct: ') + m.correct + ' · ') + t(`Máš ${fmtNum(m.score)} 💎 · ${m.rank}. místo z ${m.of}`, `You have ${fmtNum(m.score)} 💎 · place ${m.rank} of ${m.of}`));
         return screen(m.ok ? 'ok' : 'bad', m.ok ? (m.half ? '👌' : '✅') : (m.none ? '⏰' : '❌'), m.ok ? `+${fmtNum(m.pts)}` + (m.half ? ' · ' + t('skoro – malý překlep', 'almost – a small typo') : '') : (m.none ? t('Nestihl(a) jsi odpovědět', 'Too late') : t('Špatně', 'Wrong')),
           (m.ok && !m.half ? '' : t('Správně: ', 'Correct: ') + m.correct + ' · ') + t(`${m.rank}. místo z ${m.of}`, `Place ${m.rank} of ${m.of}`) + ` · ${fmtNum(m.score)} ${t('bodů', 'points')}` + (m.streak >= 3 ? ` · 🔥 ${m.streak}` : ''));
-      case 'wait': return screen('', m.text || '⏳', t('Sleduj tabuli', 'Watch the board'), m.score !== undefined ? `${fmtNum(m.score)} ${t('bodů', 'points')}` : '');
+      case 'wait': return screen('', m.text || '⏳', m.sub || t('Sleduj tabuli', 'Watch the board'), m.sub ? t('Sleduj tabuli', 'Watch the board') : m.score !== undefined ? `${fmtNum(m.score)} ${t('bodů', 'points')}` : '');
+      case 'bet': {
+        const box = el('div', {class:'pl-list'}, m.opts.map((x, k) => el('button', {class:'pl-opt', style:`--oc:${LIVE_COL[k]}`, onclick:() => { box.querySelectorAll('button').forEach(b => b.disabled = true); send({type:'bet', k}); }}, el('span', {text:x}))));
+        return view(head(`💎 ${fmtNum(m.score)}`), el('div', {class:'pl-q'}, el('small', {text:t(`Otázka ${m.n} / ${m.total}`, `Question ${m.n} / ${m.total}`)}), el('div', {class:'pl-text', text:t('Kolik vsadíš?', 'How much do you bet?')}), m.cat ? el('div', {class:'pl-sub', text:t('Typ otázky: ', 'Question type: ') + m.cat}) : null), box);
+      }
+      case 'setpw': {
+        const box = el('div', {class:'pl-list'}, m.opts.map((x, k) => el('button', {class:'pl-opt pl-pw', style:`--oc:${LIVE_COL[k]}`, onclick:() => { box.querySelectorAll('button').forEach(b => b.disabled = true); send({type:'pw', k}); }}, el('span', {text:'🔑 ' + x}))));
+        return view(head(), el('div', {class:'pl-q'}, el('div', {class:'pl-text', text:t('Vyber si tajné heslo', 'Choose your secret password')}), el('div', {class:'pl-sub', text:t('Nikomu ho neukazuj! Kdo ho uhodne, může ti ukrást bity.', "Don't show it to anyone! Whoever guesses it can steal your bits.")})), box);
+      }
+      case 'pwok': me.pw = m.pw; return screen('ok', '🔐', t('Heslo: ', 'Password: ') + m.pw, t('Pamatuj si ho a nikomu ho neříkej!', "Remember it and don't tell anyone!"));
+      case 'cards': {
+        const box = el('div', {class:'pl-chests'}, m.opts.map((x, k) => el('button', {class:'pl-chest pl-card-h' + (x.includes('HACK') ? ' hack' : ''), text:x, onclick:() => { box.querySelectorAll('button').forEach(b => b.disabled = true); send({type:'card', k}); }})));
+        return view(head(`💾 ${fmtNum(m.bits)}`), el('div', {class:'pl-card ok'}, el('div', {class:'pl-title', text:m.half ? t(`Skoro! (${m.correct}) Vyber kartu:`, `Almost! (${m.correct}) Pick a card:`) : t('Správně! Vyber kartu:', 'Correct! Pick a card:')}), box));
+      }
+      case 'targets': {
+        const box = el('div', {class:'pl-list'}, m.list.map(x => el('button', {class:'pl-target', onclick:() => { box.querySelectorAll('button').forEach(b => b.disabled = true); send({type:'target', pid:x.pid}); }}, el('span', {text:`${x.av} ${x.name}`}), el('b', {text:`💾 ${fmtNum(x.bits)}`}))));
+        return view(head(), el('div', {class:'pl-q'}, el('div', {class:'pl-text', text:'💻 ' + t('Koho hackneš?', 'Who will you hack?')})), box);
+      }
+      case 'guess': {
+        const box = el('div', {class:'pl-list'}, m.opts.map((x, k) => el('button', {class:'pl-opt pl-pw', style:`--oc:${LIVE_COL[k]}`, onclick:() => { box.querySelectorAll('button').forEach(b => b.disabled = true); send({type:'guess', k}); }}, el('span', {text:'🔑 ' + x}))));
+        return view(head(), el('div', {class:'pl-q'}, el('div', {class:'pl-text', text:t(`Jaké heslo má ${m.av} ${m.name}?`, `What is ${m.av} ${m.name}'s password?`)})), box);
+      }
+      case 'hackres': screen(m.bad ? 'bad' : 'ok', m.e, m.text, `💾 ${fmtNum(m.bits)}` + (m.rank ? ' · ' + t(`${m.rank}. místo z ${m.of}`, `place ${m.rank} of ${m.of}`) : '')); return later(1700, () => send({type:'next'}));
+      case 'hacked': return toastPl(m.fail ? t(`🔒 ${m.by} se tě pokusil(a) hacknout, ale heslo neuhodl(a)!`, `🔒 ${m.by} tried to hack you but failed!`) : t(`💻 ${m.by} tě hackl(a) a vzal(a) ${m.amt} bitů! Teď jsi chvíli chráněn(a) 🛡️`, `💻 ${m.by} hacked you and took ${m.amt} bits! You're shielded for a moment 🛡️`));
       case 'wrong': screen('bad', '❌', t('Správně je:', 'The answer is:'), m.correct); return later(Math.max(1500, m.lock || 0), () => send({type:'next'}));
       case 'ok': screen('ok', '🚗💨', `${m.pos} / ${m.goal}`, (m.correct ? t('Skoro! Správně: ', 'Almost! Correct: ') + m.correct : t('Správně!', 'Correct!')) + (m.rank ? ' · ' + t(`jsi ${m.rank}. z ${m.of}`, `you are ${m.rank} of ${m.of}`) : '')); return later(m.correct ? 1800 : 600, () => send({type:'next'}));
       case 'chest': {
@@ -19894,8 +20153,8 @@ const _renderHomeLive = renderHome;
 renderHome = function(...a){ if (document.body.classList.contains('player-mode')) return; if (isLiveHash()) return openPlayer(); return _renderHomeLive.apply(this, a); };
 if (window.addEventListener) window.addEventListener('hashchange', () => { if (isLiveHash() && !document.body.classList.contains('player-mode')) openPlayer(); });
 /* názvy režimů v angličtině (horní lišta, od Project 3) */
-Object.assign(TOPBAR_EN, {'Kvíz na mobilech':'Live quiz', 'Zlatá truhla':'Gold Quest', 'Závod na mobilech':'Phone race'});
-['Kvíz na mobilech', 'Zlatá truhla', 'Závod na mobilech'].forEach(k => I18N.set(k, TOPBAR_EN[k]));
+Object.assign(TOPBAR_EN, {'Kvíz na mobilech':'Live quiz', 'Zlatá truhla':'Gold Quest', 'Závod na mobilech':'Phone race', 'Kyberlupiči':'Cyber Heist', 'Poslední přeživší':'Last one standing', 'Vabank':'All in'});
+['Kvíz na mobilech', 'Zlatá truhla', 'Závod na mobilech', 'Kyberlupiči', 'Poslední přeživší', 'Vabank'].forEach(k => I18N.set(k, TOPBAR_EN[k]));
 
 renderHome();
 loadShared();
