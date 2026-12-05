@@ -1,5 +1,7 @@
-// English Hřiště – Cloudflare Worker: stránka (složka public) + sdílené úpravy na adrese /api/eh-data.
-// Úpravy se ukládají do Workers KV (vazba EH_KV v souboru wrangler.jsonc).
+// English Hřiště – Cloudflare Worker
+//  • stránka (složka public)
+//  • /api/eh-data  – sdílené úpravy učitelů (Workers KV, vazba EH_KV)
+//  • /api/live/ws  – živá hra na mobilech (Durable Object LiveGame, vazba LIVE)
 // Heslo: tajná proměnná EH_PASSWORD (pokud není nastavená, platí společné heslo aplikace).
 
 const DEFAULT_HASH = "68986bb30e9526ef956e01e5c865f02c5bfeb0648215e0254431461bb21474ff";
@@ -82,6 +84,87 @@ function kvStore(kv){
   };
 }
 
+// ---------- Živá hra na mobilech: jedna „místnost“ (Durable Object) pro každý PIN ----------
+// Místnost jen přeposílá zprávy mezi tabulí učitele (host) a žáky (p). Herní logika běží na tabuli.
+const MAX_PLAYERS = 80;
+const cleanName = s => String(s || '').replace(/[<>\u0000-\u001f]/g, '').trim().slice(0, 16);
+
+export class LiveGame {
+  constructor(ctx, env) { this.ctx = ctx; this.env = env; }
+
+  async fetch(request) {
+    if (request.headers.get('Upgrade') !== 'websocket') return new Response('Expected WebSocket', { status: 426 });
+    const p = new URL(request.url).searchParams;
+    const pair = new WebSocketPair();
+    const client = pair[0], server = pair[1];
+    await this.open(server, Object.fromEntries(p));
+    return new Response(null, { status: 101, webSocket: client });
+  }
+
+  hosts() { return this.ctx.getWebSockets('host'); }
+  players() { return this.ctx.getWebSockets('p'); }
+  sendTo(list, obj) { const s = JSON.stringify(obj); for (const ws of list) { try { ws.send(s); } catch (e) {} } }
+  reject(ws, code) { this.ctx.acceptWebSocket(ws, ['x']); try { ws.send(JSON.stringify({ type: 'error', code })); ws.close(4000, code); } catch (e) {} }
+
+  async open(ws, q) {
+    if (q.role === 'host') {
+      const ok = this.env.EH_PASSWORD ? q.pw === this.env.EH_PASSWORD : (await sha256(q.pw || '')) === DEFAULT_HASH;
+      if (!ok) return this.reject(ws, 'password');
+      const old = this.hosts();
+      if (q.new === '1' && old.length) return this.reject(ws, 'taken');
+      for (const h of old) { try { h.close(4001, 'replaced'); } catch (e) {} }
+      if (q.new === '1') { await this.ctx.storage.deleteAll(); await this.ctx.storage.put('open', true); }
+      this.ctx.acceptWebSocket(ws, ['host']);
+      ws.serializeAttachment({ role: 'host' });
+      ws.send(JSON.stringify({ type: 'hello', players: this.players().map(s => s.deserializeAttachment()) }));
+      return;
+    }
+    const pid = String(q.pid || '').replace(/[^a-z0-9]/gi, '').slice(0, 16), name = cleanName(q.name);
+    if (!pid || !name) return this.reject(ws, 'name');
+    if (!this.hosts().length) return this.reject(ws, 'nogame');
+    const again = this.ctx.getWebSockets('p:' + pid);
+    if (!again.length) {
+      if (!(await this.ctx.storage.get('open'))) return this.reject(ws, 'locked');
+      if (this.players().length >= MAX_PLAYERS) return this.reject(ws, 'full');
+    }
+    this.ctx.acceptWebSocket(ws, ['p', 'p:' + pid]);
+    ws.serializeAttachment({ role: 'p', pid, name });
+    for (const s of again) { try { s.close(4001, 'replaced'); } catch (e) {} }
+    this.sendTo(this.hosts(), { type: 'join', pid, name, again: again.length > 0 });
+  }
+
+  async webSocketMessage(ws, message) {
+    const a = ws.deserializeAttachment() || {};
+    let m; try { m = JSON.parse(typeof message === 'string' ? message : new TextDecoder().decode(message)); } catch (e) { return; }
+    if (a.role === 'host') {
+      if (m.kick) { for (const s of this.ctx.getWebSockets('p:' + m.kick)) { try { s.send(JSON.stringify({ type: 'kicked' })); s.close(4002, 'kicked'); } catch (e) {} } return; }
+      if (typeof m.open === 'boolean') { await this.ctx.storage.put('open', m.open); return; }
+      if (m.ping) { ws.send(JSON.stringify({ type: 'pong' })); return; }
+      if (!m.m) return;
+      const to = m.to === '*' ? this.players() : (Array.isArray(m.to) ? m.to : [m.to]).flatMap(pid => this.ctx.getWebSockets('p:' + pid));
+      this.sendTo(to, m.m);
+      return;
+    }
+    if (a.role === 'p') {
+      if (m.ping) { ws.send(JSON.stringify({ type: 'pong' })); return; }
+      this.sendTo(this.hosts(), { type: 'msg', pid: a.pid, m });
+    }
+  }
+
+  async webSocketClose(ws) {
+    const a = ws.deserializeAttachment() || {};
+    if (a.role === 'p') {
+      const still = this.ctx.getWebSockets('p:' + a.pid).filter(s => s !== ws && s.readyState !== 3);
+      if (!still.length) this.sendTo(this.hosts(), { type: 'leave', pid: a.pid });
+    } else if (a.role === 'host') {
+      const others = this.hosts().filter(s => s !== ws && s.readyState !== 3);
+      if (!others.length) this.sendTo(this.players(), { type: 'hostgone' });
+    }
+    try { ws.close(1000, 'bye'); } catch (e) {}
+  }
+  async webSocketError(ws) { return this.webSocketClose(ws); }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -89,6 +172,13 @@ export default {
       if (!env.EH_KV) return json({ error: "KV binding EH_KV is missing" }, 503);
       return handle(request, kvStore(env.EH_KV), { EH_PASSWORD: env.EH_PASSWORD });
     }
+    if (url.pathname === "/api/live/ws") {
+      if (!env.LIVE) return json({ error: "Durable Object binding LIVE is missing" }, 503);
+      const pin = url.searchParams.get("pin") || "";
+      if (!/^\d{6}$/.test(pin)) return json({ error: "bad pin" }, 400);
+      return env.LIVE.get(env.LIVE.idFromName(pin)).fetch(request);
+    }
+    if (url.pathname === "/api/live/check") return json({ live: !!env.LIVE });
     return env.ASSETS.fetch(request);
   },
 };
