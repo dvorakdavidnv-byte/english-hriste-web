@@ -12,5 +12,13 @@
       "binding": "EH_KV",
       "id": "115d1d4f856f4c88be4c055650a123eb"
     }
+  ],
+ "durable_objects": {
+    "bindings": [
+      { "name": "LIVE", "class_name": "LiveGame" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["LiveGame"] }
   ]
 }
