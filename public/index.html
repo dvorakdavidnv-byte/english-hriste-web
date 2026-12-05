@@ -785,6 +785,89 @@ table.ws-table th{background:#eee;font-size:10pt}
 .plan-what{background:#fbf6ec;border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .plan-group{display:flex;gap:10px;align-items:flex-start;margin:6px 0}.plan-gl{min-width:92px;font-weight:700;padding-top:6px}
 .plan-chip.done:not(.on){opacity:.6}.plan-chip small{opacity:.6}
+/* ===== v22 živá hra na mobilech ===== */
+.jumpbtn.join{background:#7c5cff;color:#fff;border-color:#7c5cff}
+.live-lobby{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0 14px}
+.live-join{text-align:center}
+.live-mode{font-weight:800;font-size:1.3rem;color:var(--navy)}
+.live-how{font-size:1.25rem;margin-top:10px;display:flex;flex-direction:column;gap:2px}
+.live-how b{font-size:1.9rem;color:#7c5cff}
+.live-how.small{font-size:1rem;color:#6b7280;margin-top:4px}
+.live-pin{font-size:5.4rem;font-weight:900;letter-spacing:.06em;line-height:1;margin:8px 0;color:var(--navy);background:#fff;border-radius:20px;padding:10px 26px;box-shadow:0 6px 0 #e9dcc6}
+.live-qr svg{display:block;border-radius:14px;box-shadow:0 6px 0 #e9dcc6;max-width:280px;height:auto}
+.live-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0}
+.live-count{font-size:1.3rem}.live-count b{font-size:1.7rem;color:#7c5cff}
+.live-players{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;padding:12px;border-radius:16px;background:#fff8ee;border:2px dashed #ead9bd}
+.live-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#fff;border:2px solid #ead9bd;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;animation:liveIn .35s ease}
+.live-chip:hover{border-color:#e5484d;text-decoration:line-through}
+.live-chip.off{opacity:.45}
+.live-chip .av,.live-row .av{font-size:1.3rem}
+@keyframes liveIn{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.live-status{color:#c2410c;font-weight:700;text-align:center;margin-top:8px}
+.live-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px auto;width:min(100%,1000px)}
+.live-opt{position:relative;display:flex;align-items:center;gap:12px;padding:18px 20px;border-radius:14px;background:var(--oc);color:#fff;font-weight:800;font-size:1.45rem;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:opacity .3s,transform .3s}
+.live-opt .sh{font-size:1.5rem;opacity:.9}
+.live-opt.dim{opacity:.28}.live-opt.right{transform:scale(1.03);outline:5px solid #1f2937}
+.live-n{margin-left:auto;background:rgba(255,255,255,.28);border-radius:999px;padding:2px 12px;font-size:1.2rem}
+.live-under{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.live-answered{font-size:1.25rem}.live-answered b{font-size:1.6rem;color:#7c5cff}
+.live-h{text-align:center;margin:4px 0 10px}
+.live-board{display:flex;flex-direction:column;gap:6px;width:min(100%,640px);margin:0 auto 12px}
+.live-row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:9px 14px;font-size:1.25rem;box-shadow:0 3px 0 #ead9bd}
+.live-row .pl{width:2.2em;font-weight:800;color:#6b7280}.live-row .nm{flex:1;font-weight:700}
+.live-row.off{opacity:.5}
+.live-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.live-clock{font-size:2.4rem;font-weight:900;color:var(--navy)}
+.live-split{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;width:100%}
+.live-feed{background:#fff8ee;border-radius:14px;padding:12px}
+.live-feed .ev{background:#fff;border-radius:10px;padding:8px 10px;margin:6px 0;font-weight:700;animation:liveIn .35s ease}
+.live-track{display:flex;flex-direction:column;gap:4px;width:100%;align-self:stretch}
+.live-track .lane{width:100%;display:grid;grid-template-columns:9em 1fr 4.5em;align-items:center;gap:10px;height:var(--lane,40px)}
+.live-track .lane.off{opacity:.45}
+.live-track .lname{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+.live-track .road{position:relative;height:100%;background:repeating-linear-gradient(90deg,#e8dfd0 0 18px,#f3ece0 18px 36px);border-radius:8px}
+.live-track .car{position:absolute;top:50%;transform:translateY(-50%) scaleX(-1);font-size:calc(var(--lane,40px)*.72);transition:left .5s ease}
+.live-track .flag{position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:calc(var(--lane,40px)*.6)}
+.live-track .lpos{font-size:1.1rem}
+.live-end .podium{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:16px 0}
+.live-end .pod{display:flex;flex-direction:column;align-items:center;width:150px}
+.live-end .pod .av{font-size:3rem}.live-end .pod .nm{font-weight:800;font-size:1.2rem}.live-end .pod .sc{color:#6b7280;font-weight:700}
+.live-end .pod .step{width:100%;margin-top:6px;border-radius:12px 12px 0 0;background:#7c5cff;color:#fff;font-weight:900;font-size:2rem;display:grid;place-items:center}
+.live-end .p1 .step{height:120px;background:#e8a20c}.live-end .p2 .step{height:85px;background:#9aa5b1}.live-end .p3 .step{height:60px;background:#c2773a}
+.live-all{max-width:560px;margin:8px auto;text-align:left}
+.tile-game.live{background:linear-gradient(135deg,#fff,#f3efff)}
+/* obrazovka žáka */
+body.player-mode{background:#1f2140;margin:0;min-height:100vh}
+.pl-root{min-height:100vh;display:flex;flex-direction:column;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f2937}
+.pl-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:#fff;font-weight:700;font-size:1.05rem}
+.pl-card{margin:auto;width:min(92vw,440px);background:#fff;border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;gap:12px}
+.pl-card.ok{background:#d9f5e3}.pl-card.bad{background:#fde2e2}
+.pl-logo{font-size:2rem;font-weight:900}.pl-logo span{color:#f26b1d}
+.pl-sub{color:#4b5563;font-size:1.1rem}
+.pl-in{font:inherit;font-size:1.6rem;font-weight:800;text-align:center;padding:12px;border-radius:14px;border:3px solid #ddd;letter-spacing:.05em}
+.pl-in:focus{outline:none;border-color:#7c5cff}
+.pl-btn{font:inherit;font-size:1.3rem;font-weight:800;padding:14px;border-radius:14px;border:0;background:#1f2937;color:#fff;cursor:pointer}
+.pl-err{color:#b91c1c;font-weight:700}
+.pl-link{color:#6b7280;font-size:.95rem}
+.pl-big{font-size:4.2rem;line-height:1.1}
+.pl-title{font-size:1.7rem;font-weight:900}
+.pl-q{background:#fff;margin:0 12px;border-radius:16px;padding:14px 16px;text-align:center}
+.pl-q small{display:block;color:#6b7280;font-weight:600;margin-bottom:4px}
+.pl-text{font-size:1.35rem;font-weight:800;line-height:1.3}
+.pl-opts{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px;padding:12px}
+.pl-opts.long{grid-template-columns:1fr}
+.pl-opt{font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:0;border-radius:16px;background:var(--oc);color:#fff;font-size:1.25rem;font-weight:800;padding:12px;min-height:90px;box-shadow:0 6px 0 rgba(0,0,0,.25);cursor:pointer}
+.pl-opts.long .pl-opt{flex-direction:row;justify-content:flex-start;text-align:left;min-height:70px}
+.pl-opt .sh{font-size:1.6rem;opacity:.85}
+.pl-opt:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.pl-opt.dim{opacity:.3}.pl-opt:disabled{cursor:default}
+.pl-chests{display:flex;justify-content:center;gap:12px}
+.pl-chest{font-size:3.6rem;background:#fff;border:3px solid #e8a20c;border-radius:18px;padding:10px 14px;cursor:pointer;animation:liveIn .3s ease}
+.pl-chest:hover{transform:translateY(-4px)}
+.pl-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2937;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:99;max-width:90vw}
+@media (max-width:760px){.live-split{grid-template-columns:1fr}.live-opts{grid-template-columns:1fr}.live-pin{font-size:3.6rem}}
+.mistakes .cnt{color:#6b7280;font-weight:600;margin-left:4px}
+.live-under,.live-top,.live-bar{width:100%}
 
 </style>
 </head>
@@ -14497,7 +14580,7 @@ function renderHome(anchor){
     el('nav', {class:'jump'},
       el('a', {href:'#slovicka'}, '📚 Slovíčka'), el('a', {href:'#gramatika'}, '📘 Gramatika'),
       el('a', {href:'#slovesa'}, '🔁 Nepravidelná slovesa'), el('a', {href:'#vlastni'}, '✏️ Vlastní slovíčka'), el('a', {href:'#listy'}, '🔒 Pracovní listy'),
-      el('button', {class:'jumpbtn', onclick:() => openTools()}, '🧰 Nástroje pro hodinu: skóre, losovač, týmy, časovač'), teacherNavButton()),
+      el('button', {class:'jumpbtn', onclick:() => openTools()}, '🧰 Nástroje pro hodinu: skóre, losovač, týmy, časovač'), el('button', {class:'jumpbtn join', onclick:() => { location.hash = 'hra'; }}, '📱 Připojit se ke hře (žáci)'), teacherNavButton()),
     vocabPanel(), grammarPanel(), verbsPanel(), customPanel(), worksheetsPanel(),
     el('footer', {}, 'Témata jsou přiřazená k lekcím učebnic Happy Street 1–2, Project 1–4 (4. vydání, OUP) a Own it! 1–4 (Cambridge) podle obsahu lekcí. U Happy Street a Project 1 jsou slovíčka sestavená podle slovníčků jednotlivých lekcí, u ostatních učebnic jde o témata odpovídající lekcím – chybějící slovíčka si můžete přidat jako vlastní sadu.', el('br'),
       'Tip pro tabuli: ve hře použijte ⛶ (celá obrazovka) a A+ (větší písmo). Výsledky ani nastavení se nikam neodesílají.')
@@ -14562,6 +14645,9 @@ function vocabPanel(){
       el('div', {class:'tile-icon'}, g.icon), el('h3', {text:g.name}), el('p', {text:g.desc})))),
     el('div', {class:'h3', text:'Pro celou třídu (týmy, tabule)'}),
     el('div', {class:'tiles-grid'}, CLASS_GAMES.filter(g => g.vocab && g.group === GROUP_CLASS).map(g => el('button', {class:'tile-game class', style:`--c:${g.c}`, onclick:() => startVocabClass(g)},
+      el('div', {class:'tile-icon'}, g.icon), el('h3', {text:g.name}), el('p', {text:g.desc})))),
+    el('div', {class:'h3', text:GROUP_LIVE}),
+    el('div', {class:'tiles-grid'}, CLASS_GAMES.filter(g => g.vocab && g.group === GROUP_LIVE).map(g => el('button', {class:'tile-game class live', style:`--c:${g.c}`, onclick:() => startVocabClass(g)},
       el('div', {class:'tile-icon'}, g.icon), el('h3', {text:g.name}), el('p', {text:g.desc}))))
   );
 }
@@ -19060,6 +19146,559 @@ function openReport(ctxInfo){
       m.close(); toast(res === 'shared' ? 'Díky! Chyba je nahlášená všem učitelům. 🚩' : 'Díky! Chyba je uložená v tomto prohlížeči. 🚩');
     }})));
 }
+
+/* =================== QR kód (vlastní generátor, bez závislostí) ===================
+   Byte mode, úroveň opravy M, verze 1–10 (stačí na odkaz s PINem). Vrací matici true/false. */
+function qrMatrix(text){
+  const ECC = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26], BLK = [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+  const bytes = [...new TextEncoder().encode(text)];
+  const rawModules = v => { let r = (16 * v + 128) * v + 64; if (v >= 2){ const n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; } return r; };
+  const dataCw = v => Math.floor(rawModules(v) / 8) - ECC[v] * BLK[v];
+  let ver = 1;
+  for (; ver <= 10; ver++) if (4 + (ver < 10 ? 8 : 16) + bytes.length * 8 <= dataCw(ver) * 8) break;
+  if (ver > 10) return null;
+  /* data bits */
+  const bits = [], push = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+  push(4, 4); push(bytes.length, ver < 10 ? 8 : 16); bytes.forEach(b => push(b, 8));
+  const cap = dataCw(ver) * 8;
+  push(0, Math.min(4, cap - bits.length)); push(0, (8 - bits.length % 8) % 8);
+  for (let p = 0xEC; bits.length < cap; p ^= 0xEC ^ 0x11) push(p, 8);
+  const data = []; for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+  /* Reed–Solomon */
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--){ z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z & 255; };
+  const divisor = deg => { const r = Array(deg - 1).fill(0).concat([1]); let root = 1; for (let i = 0; i < deg; i++){ for (let j = 0; j < r.length; j++){ r[j] = mul(r[j], root); if (j + 1 < r.length) r[j] ^= r[j + 1]; } root = mul(root, 2); } return r; };
+  const remainder = (d, div) => { const r = div.map(() => 0); for (const b of d){ const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => r[i] ^= mul(c, f)); } return r; };
+  const nb = BLK[ver], ecl = ECC[ver], raw = Math.floor(rawModules(ver) / 8), nShort = nb - raw % nb, shortLen = Math.floor(raw / nb), div = divisor(ecl);
+  const blocks = []; let k = 0;
+  for (let i = 0; i < nb; i++){ const dat = data.slice(k, k + shortLen - ecl + (i < nShort ? 0 : 1)); k += dat.length; const ec = remainder(dat, div); if (i < nShort) dat.push(0); blocks.push(dat.concat(ec)); }
+  const all = [];
+  for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== shortLen - ecl || j >= nShort) all.push(b[i]); });
+  /* matice */
+  const size = ver * 4 + 17, M = [...Array(size)].map(() => Array(size).fill(false)), F = [...Array(size)].map(() => Array(size).fill(false));
+  const set = (x, y, d) => { M[y][x] = d; F[y][x] = true; };
+  for (let i = 0; i < size; i++){ set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  const finder = (cx, cy) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++){ const d = Math.max(Math.abs(dx), Math.abs(dy)), x = cx + dx, y = cy + dy; if (x >= 0 && x < size && y >= 0 && y < size) set(x, y, d !== 2 && d !== 4); } };
+  finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+  if (ver > 1){
+    const n = Math.floor(ver / 7) + 2, step = Math.ceil((ver * 4 + 4) / (n * 2 - 2)) * 2, pos = [6];
+    for (let p = size - 7; pos.length < n; p -= step) pos.splice(1, 0, p);
+    pos.forEach((a, i) => pos.forEach((b, j) => { if ((i === 0 && j === 0) || (i === 0 && j === n - 1) || (i === n - 1 && j === 0)) return;
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(a + dx, b + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }));
+  }
+  const format = mask => { const d = (0 << 3) | mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537); const b = ((d << 10) | r) ^ 0x5412, bit = i => ((b >>> i) & 1) === 1;
+    for (let i = 0; i <= 5; i++) set(8, i, bit(i)); set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+    for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+    for (let i = 0; i < 8; i++) set(size - 1 - i, 8, bit(i));
+    for (let i = 8; i < 15; i++) set(8, size - 15 + i, bit(i));
+    set(8, size - 8, true); };
+  format(0);
+  if (ver >= 7){ let r = ver; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25); const b = (ver << 12) | r;
+    for (let i = 0; i < 18; i++){ const d = ((b >>> i) & 1) === 1, a = size - 11 + i % 3, c = Math.floor(i / 3); set(a, c, d); set(c, a, d); } }
+  let i = 0;
+  for (let right = size - 1; right >= 1; right -= 2){
+    if (right === 6) right = 5;
+    for (let v = 0; v < size; v++) for (let j = 0; j < 2; j++){
+      const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - v : v;
+      if (!F[y][x] && i < all.length * 8){ M[y][x] = ((all[i >>> 3] >>> (7 - (i & 7))) & 1) === 1; i++; }
+    }
+  }
+  const maskFn = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, x => x % 3 === 0, (x, y) => (x + y) % 3 === 0,
+    (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => x * y % 2 + x * y % 3 === 0,
+    (x, y) => (x * y % 2 + x * y % 3) % 2 === 0, (x, y) => ((x + y) % 2 + x * y % 3) % 2 === 0];
+  const applyMask = m => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!F[y][x] && maskFn[m](x, y)) M[y][x] = !M[y][x]; };
+  const penalty = () => { let p = 0, dark = 0;
+    for (let a = 0; a < size; a++){ let rx = 1, ry = 1;
+      for (let b = 1; b < size; b++){
+        if (M[a][b] === M[a][b - 1]){ rx++; if (rx === 5) p += 3; else if (rx > 5) p++; } else rx = 1;
+        if (M[b][a] === M[b - 1][a]){ ry++; if (ry === 5) p += 3; else if (ry > 5) p++; } else ry = 1; } }
+    for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++){ const c = M[y][x]; if (c === M[y][x + 1] && c === M[y + 1][x] && c === M[y + 1][x + 1]) p += 3; }
+    M.forEach(r => r.forEach(c => { if (c) dark++; }));
+    p += Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+    return p; };
+  let best = 0, bestP = Infinity;
+  for (let m = 0; m < 8; m++){ applyMask(m); format(m); const p = penalty(); if (p < bestP){ bestP = p; best = m; } applyMask(m); }
+  applyMask(best); format(best);
+  return M;
+}
+function qrSvg(text, px = 8){
+  const M = qrMatrix(text); if (!M) return null;
+  const n = M.length, q = 4, s = (n + q * 2);
+  let d = ''; M.forEach((r, y) => r.forEach((c, x) => { if (c) d += `M${x + q},${y + q}h1v1h-1z`; }));
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', `0 0 ${s} ${s}`); svg.setAttribute('width', s * px); svg.setAttribute('height', s * px); svg.setAttribute('shape-rendering', 'crispEdges');
+  svg.innerHTML = `<rect width="${s}" height="${s}" fill="#fff"/><path d="${d}" fill="#000"/>`;
+  return svg;
+}
+
+/* =================== 📱 ŽIVÁ HRA NA MOBILECH (jako Kahoot / Blooket) ===================
+   Tabule učitele = hostitel a „rozhodčí“ (otázky, body, pořadí). Žáci se připojí PINem nebo QR kódem
+   na stejné adrese (#hra=PIN) a odpovídají na svém mobilu, tabletu nebo počítači.
+   Server (Cloudflare Durable Object LiveGame) jen přeposílá zprávy; nic se o žácích neukládá. */
+const GROUP_LIVE = '📱 Na mobilech a tabletech (každý žák sám)';
+const LIVE_AV = ['🦊', '🐼', '🐸', '🐯', '🦁', '🐨', '🐵', '🐧', '🦉', '🐙', '🦄', '🐢', '🐬', '🦖', '🐝', '🐞', '🦋', '🐳', '🐰', '🐻', '🐱', '🐶', '🐹', '🦒', '🦓', '🐘', '🦔', '🦜', '🐿️', '🦩', '🐲', '🐌', '🦀', '🐠', '🦥', '🦦', '🐊', '🦘', '🐮', '🐷'];
+const LIVE_COL = ['#e5484d', '#2f7de1', '#e8a20c', '#2e9d5b'], LIVE_SHAPE = ['▲', '◆', '●', '■'];
+const liveWsUrl = q => (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/api/live/ws?' + new URLSearchParams(q);
+const liveJoinUrl = pin => location.origin + location.pathname + '#hra=' + pin;
+const liveHost = () => location.host.replace(/^www\./, '');
+async function liveAvailable(){
+  if (!/^https?:$/.test(location.protocol)) return false;
+  try { const r = await fetch('/api/live/check', {cache:'no-store'}); if (!r.ok) return false; return !!(await r.json()).live; } catch (e) { return false; }
+}
+/* otázku z her (Q) převede na text pro mobil */
+function liveSer(Q){
+  const box = el('div'); box.append(Q.prompt());
+  box.querySelectorAll('button').forEach(b => b.remove());
+  box.querySelectorAll('.blank').forEach(b => b.textContent = ' ___ ');
+  const sm = box.querySelector('small'), hint = sm ? sm.textContent.trim() : '';
+  if (sm) sm.remove();
+  return {hint, text:box.textContent.replace(/\s+/g, ' ').trim()};
+}
+function livePoolFrom(src){
+  const items = src.all(400);
+  return items.filter(Q => Q.options && Q.options.length >= 2 && new Set(Q.options).size === Q.options.length);
+}
+
+/* ---------- společné: připojení tabule, lobby, hráči ---------- */
+function liveSession(area, o, ctx, onReady){
+  const T = (cz, en) => o.en ? en : cz;
+  const S = {pin:null, ws:null, closed:false, players:new Map(), order:0, handlers:{}, T, onJoin:null, onLeave:null, lobbyDraw:null};
+  const send = (to, m) => { if (S.ws && S.ws.readyState === 1) S.ws.send(JSON.stringify({to, m})); };
+  S.send = send; S.all = m => send('*', m);
+  S.raw = obj => { if (S.ws && S.ws.readyState === 1) S.ws.send(JSON.stringify(obj)); };
+  S.active = () => [...S.players.values()].filter(p => p.on);
+  S.close = () => { if (S.closed) return; S.closed = true; try { S.all({type:'end', aborted:true}); } catch (e) {} setTimeout(() => { try { S.ws && S.ws.close(); } catch (e) {} }, 150); };
+  const watch = setInterval(() => { if (!area.isConnected){ clearInterval(watch); S.close(); } }, 1500);
+  let first = true, tries = 0;
+  const status = el('div', {class:'live-status'});
+  function connect(){
+    if (S.closed) return;
+    if (first) S.pin = String(100000 + Math.floor(Math.random() * 900000));
+    const ws = new WebSocket(liveWsUrl({pin:S.pin, role:'host', pw:TEACHER.pw || '', new:first ? '1' : '0'}));
+    S.ws = ws;
+    ws.onmessage = e => {
+      let m; try { m = JSON.parse(e.data); } catch (x) { return; }
+      if (m.type === 'error'){
+        if (m.code === 'taken' && first && tries++ < 6) return;
+        if (m.code === 'password'){ S.closed = true; area.replaceChildren(el('div', {class:'setup'}, el('h2', {text:'🔒 ' + T('Heslo neplatí', 'Wrong password')}), el('p', {text:T('Server heslo nepřijal. Odhlaste se a přihlaste znovu.', 'The server did not accept the password.')}))); }
+        return;
+      }
+      if (m.type === 'hello'){
+        tries = 0; status.textContent = '';
+        if (first){ first = false; onReady(S); }
+        else (m.players || []).forEach(a => { const p = S.players.get(a.pid); if (p && !p.on){ p.on = true; S.onJoin && S.onJoin(p, true); } });
+        return;
+      }
+      if (m.type === 'join'){
+        let p = S.players.get(m.pid);
+        if (!p){
+          let name = m.name, k = 2; const names = new Set([...S.players.values()].map(x => x.name.toLowerCase()));
+          while (names.has(name.toLowerCase())) name = `${m.name} ${k++}`;
+          p = {pid:m.pid, name, av:LIVE_AV[S.order++ % LIVE_AV.length], on:true, score:0, streak:0, right:0, done:0};
+          S.players.set(m.pid, p);
+        }
+        p.on = true;
+        send(m.pid, {type:'welcome', name:p.name, av:p.av, en:!!o.en, mode:o.liveMode});
+        S.onJoin && S.onJoin(p, !!m.again);
+        S.lobbyDraw && S.lobbyDraw();
+        return;
+      }
+      if (m.type === 'leave'){ const p = S.players.get(m.pid); if (p){ p.on = false; S.onLeave && S.onLeave(p); S.lobbyDraw && S.lobbyDraw(); } return; }
+      if (m.type === 'msg'){ const p = S.players.get(m.pid); if (p && S.onMsg) S.onMsg(p, m.m); }
+    };
+    ws.onclose = () => {
+      if (S.closed) return;
+      if (first && tries > 0 && tries <= 6) return connect();
+      status.textContent = '⚠️ ' + T('Spojení se serverem vypadlo, připojuji znovu…', 'Connection lost, reconnecting…');
+      setTimeout(connect, 1500);
+    };
+  }
+  connect();
+  S.status = status;
+  return S;
+}
+function liveLobby(area, S, o, title, onStart){
+  const T = S.T;
+  const list = el('div', {class:'live-players'}), count = el('div', {class:'live-count'});
+  const startBtn = el('button', {class:'btn primary big', text:'▶ ' + T('Začít hru', 'Start the game'), onclick:() => { if (!S.active().length){ toast(T('Zatím se nikdo nepřipojil.', 'Nobody has joined yet.')); return; } S.lobbyDraw = null; onStart(); }});
+  let locked = false;
+  const lockBtn = el('button', {class:'btn small', onclick:() => { locked = !locked; S.raw({open:!locked}); drawLock(); }});
+  const drawLock = () => lockBtn.textContent = locked ? '🔒 ' + T('Přihlašování zavřené', 'Joining closed') : '🔓 ' + T('Přihlašování otevřené', 'Joining open');
+  drawLock();
+  S.lobbyDraw = () => {
+    const ps = [...S.players.values()];
+    count.replaceChildren(el('b', {text:S.active().length}), ' ' + T(plural(S.active().length, 'žák připojen', 'žáci připojeni', 'žáků připojeno'), 'players joined'));
+    list.replaceChildren(...ps.map(p => el('button', {class:'live-chip' + (p.on ? '' : ' off'), title:T('Kliknutím odeberete ze hry', 'Click to remove'),
+      onclick:() => { if (confirm(T(`Odebrat ${p.name} ze hry?`, `Remove ${p.name}?`))){ S.raw({kick:p.pid}); S.players.delete(p.pid); S.lobbyDraw(); } }}, el('span', {class:'av', text:p.av}), p.name)));
+    if (!ps.length) list.append(el('div', {class:'note', text:T('Čekám na žáky…', 'Waiting for players…')}));
+  };
+  const qr = qrSvg(liveJoinUrl(S.pin), 7);
+  area.replaceChildren(el('div', {class:'live-lobby'},
+    el('div', {class:'live-join'},
+      el('div', {class:'live-mode', text:title}),
+      el('div', {class:'live-how'}, T('Otevřete na mobilu', 'On your phone open'), el('b', {text:liveHost()}), T('a zadejte PIN', 'and enter the PIN')),
+      el('div', {class:'live-pin', text:S.pin.slice(0, 3) + ' ' + S.pin.slice(3)}),
+      el('div', {class:'live-how small', text:T('nebo naskenujte QR kód →', 'or scan the QR code →')})),
+    el('div', {class:'live-qr'}, qr)),
+    el('div', {class:'live-bar'}, count, el('div', {class:'row'}, lockBtn, startBtn)),
+    list, S.status);
+  S.lobbyDraw();
+}
+function liveBoard(S, n = 10){
+  const ps = [...S.players.values()].sort((a, b) => b.score - a.score);
+  return el('div', {class:'live-board'}, ps.slice(0, n).map((p, i) => el('div', {class:'live-row' + (p.on ? '' : ' off')},
+    el('span', {class:'pl', text:i + 1 + '.'}), el('span', {class:'av', text:p.av}), el('span', {class:'nm', text:p.name}), el('b', {text:fmtNum(p.score)}))));
+}
+const fmtNum = x => Math.round(x).toLocaleString('cs-CZ');
+function liveRanks(S, key = p => p.score){ const ps = [...S.players.values()].sort((a, b) => key(b) - key(a)); const r = new Map(); ps.forEach((p, i) => r.set(p.pid, i + 1)); return r; }
+function livePodium(area, S, o, ctx, extra, unit, key = p => p.score, show = p => fmtNum(p.score) + (unit ? ' ' + unit : '')){
+  const T = S.T, ps = [...S.players.values()].sort((a, b) => key(b) - key(a)), ranks = liveRanks(S, key);
+  S.players.forEach(p => S.send(p.pid, {type:'end', rank:ranks.get(p.pid), of:ps.length, score:p.score, unit, show:show(p)}));
+  const top = ps.slice(0, 3), order = [1, 0, 2].filter(i => top[i]);
+  const again = el('button', {class:'btn primary', text:'🔁 ' + T('Další hra se stejnými hráči', 'Play again with the same players'), onclick:() => S.restart()});
+  area.replaceChildren(el('div', {class:'result live-end'},
+    el('h2', {text:'🏆 ' + T('Výsledky', 'Results')}),
+    el('div', {class:'podium'}, order.map(i => el('div', {class:'pod p' + (i + 1)}, el('div', {class:'av', text:top[i].av}), el('div', {class:'nm', text:top[i].name}),
+      el('div', {class:'sc', text:show(top[i])}), el('div', {class:'step', text:i + 1})))),
+    el('details', {class:'live-all'}, el('summary', {text:T(`Celé pořadí (${ps.length})`, `Full ranking (${ps.length})`)}),
+      el('ol', {}, ps.map(p => el('li', {}, `${p.av} ${p.name} – ${show(p)}` + (p.done ? ` · ${p.right}/${p.done} ${T('správně', 'correct')}` : ''))))),
+    extra || null,
+    el('div', {class:'row center', style:'margin-top:10px'}, again,
+      el('button', {class:'btn', text:T('Změnit nastavení', 'Change settings'), onclick:ctx.settings}),
+      el('button', {class:'btn', text:T('Vybrat jinou hru', 'Choose another game'), onclick:ctx.choose}))));
+  confetti();
+}
+function liveNeedTeacher(area, o, ctx){
+  const T = (cz, en) => o.en ? en : cz;
+  area.replaceChildren(el('div', {class:'setup'}, el('h2', {text:'🔒 ' + T('Jen pro učitele', 'Teachers only')}),
+    el('p', {text:T('Živou hru na mobilech spouští učitel. Přihlaste se do režimu učitele.', 'Live games are started by the teacher. Please log in.')}),
+    el('button', {class:'btn primary big', text:'🔓 ' + T('Přihlásit se', 'Log in'), onclick:() => openTeacherLogin(() => ctx.again())})));
+}
+async function liveStart(area, o, ctx, src, mode){
+  if (!TEACHER.ok) return liveNeedTeacher(area, o, ctx);
+  const T = (cz, en) => o.en ? en : cz;
+  area.replaceChildren(el('div', {class:'setup'}, el('p', {class:'note', text:'⏳ ' + T('Připravuji hru…', 'Preparing the game…')})));
+  if (!(await liveAvailable())){
+    area.replaceChildren(el('div', {class:'setup'}, el('h2', {text:'📱 ' + T('Tady živá hra nejede', 'Live games are not available here')}),
+      el('p', {text:T('Hra na mobilech potřebuje serverovou část na webu školy (Cloudflare). Spusťte ji ze školní adresy English Hřiště. Pokud jste právě aktualizovali, nahrajte i nový soubor src/worker.js a wrangler.jsonc podle návodu.', 'Live games need the school server (Cloudflare). Open English Hřiště from the school address.')})));
+    return;
+  }
+  const pool = livePoolFrom(src);
+  if (pool.length < 4){ area.replaceChildren(el('p', {class:'note', text:T('Na tuto hru je potřeba víc otázek – vyberte víc témat.', 'Not enough questions.')})); return; }
+  o = {...o, liveMode:mode};
+  const S = liveSession(area, o, ctx, S => {
+    const run = () => mode === 'classic' ? liveClassic(area, S, o, ctx, pool) : mode === 'gold' ? liveGold(area, S, o, ctx, pool) : liveRace(area, S, o, ctx, pool);
+    S.restart = () => {
+      S.players.forEach(p => { p.score = 0; p.streak = 0; p.right = 0; p.done = 0; p.st = null; });
+      S.onMsg = null; S.onJoin = null; S.all({type:'wait', text:'⏳'});
+      run();
+    };
+    run();
+  });
+}
+/* otázka pro jednoho hráče (režimy vlastním tempem) */
+function liveDeal(pool, p){
+  if (!p.deck || !p.deck.length) p.deck = shuffle(pool.map((_, i) => i));
+  const Q = pool[p.deck.pop()], opts = shuffle(Q.options);
+  p.cur = {Q, opts, c:opts.indexOf(Q.correct), id:(p.cur ? p.cur.id : 0) + 1, t0:Date.now()};
+  return {type:'q', qi:p.cur.id, ...liveSer(Q), opts};
+}
+
+/* ---------- 1) KLASICKÝ KVÍZ (jako Kahoot) ---------- */
+function liveClassic(area, S, o, ctx, pool){
+  const T = S.T, items = (o.order === 'up' ? sortByDifficulty(take(pool, o.count)) : take(pool, o.count)), stats = [];
+  let qi = -1, cur = null, timer = null;
+  S.onJoin = (p, again) => { if (cur && cur.open && !cur.ans.has(p.pid)) S.send(p.pid, cur.msg); else if (cur) S.send(p.pid, {type:'wait', score:p.score}); S.lobbyDraw && S.lobbyDraw(); };
+  S.onMsg = (p, m) => {
+    if (m.type !== 'ans' || !cur || !cur.open || m.qi !== qi || cur.ans.has(p.pid)) return;
+    const k = +m.k; if (!(k >= 0 && k < cur.opts.length)) return;
+    cur.ans.set(p.pid, {k, ms:Date.now() - cur.t0});
+    S.send(p.pid, {type:'got'});
+    cur.drawCount();
+    if (S.active().every(x => cur.ans.has(x.pid))) setTimeout(() => cur && cur.open && reveal(), 500);
+  };
+  liveLobby(area, S, o, '🎯 ' + T('Kvíz na mobilech', 'Live quiz'), next);
+  function next(){
+    qi++;
+    if (qi >= items.length) return finish();
+    const Q = items[qi], opts = shuffle(Q.options), c = opts.indexOf(Q.correct);
+    cur = {Q, opts, c, ans:new Map(), open:true, t0:Date.now() + 300, msg:{type:'q', qi, n:qi + 1, total:items.length, ...liveSer(Q), opts, time:o.timer}};
+    S.all(cur.msg);
+    const cnt = el('div', {class:'live-answered'}), bar = el('div', {class:'timer'}, el('div')), clock = el('div', {class:'clock'});
+    cur.drawCount = () => cnt.replaceChildren(el('b', {text:cur.ans.size}), ' / ' + S.active().length + ' ' + T('odpovědí', 'answers'));
+    cur.drawCount();
+    const optsBox = el('div', {class:'live-opts'}, opts.map((t, k) => el('div', {class:'live-opt', style:`--oc:${LIVE_COL[k]}`}, el('span', {class:'sh', text:LIVE_SHAPE[k]}), el('span', {text:t}))));
+    cur.optsBox = optsBox;
+    area.replaceChildren(el('div', {class:'turn', text:T(`Otázka ${qi + 1} / ${items.length}`, `Question ${qi + 1} / ${items.length}`)}),
+      Q.prompt(), optsBox, bar, el('div', {class:'live-under'}, clock, cnt, el('button', {class:'btn small', text:'⏭ ' + T('Ukončit otázku', 'End question'), onclick:reveal})), S.status);
+    keyHandler = e => { if (e.key === 'Enter'){ e.preventDefault(); reveal(); } };
+    const fill = bar.firstChild;
+    clearInterval(timer);
+    timer = setInterval(() => {
+      if (!area.isConnected){ clearInterval(timer); return; }
+      const left = o.timer * 1000 - (Date.now() - cur.t0);
+      fill.style.width = Math.max(0, Math.min(100, left / (o.timer * 10))) + '%';
+      clock.textContent = '⏱ ' + Math.max(0, Math.ceil(left / 1000)) + ' s';
+      if (left <= 0){ clearInterval(timer); reveal(); }
+    }, 100);
+  }
+  function reveal(){
+    if (!cur || !cur.open) return; cur.open = false; clearInterval(timer);
+    const {Q, opts, c, ans} = cur, counts = opts.map(() => 0);
+    ans.forEach(a => counts[a.k]++);
+    let nRight = 0;
+    S.players.forEach(p => {
+      const a = ans.get(p.pid), ok = !!a && a.k === c;
+      let pts = 0;
+      if (ok){ nRight++; p.streak++; pts = Math.round(500 + 500 * Math.max(0, 1 - a.ms / (o.timer * 1000))) + (p.streak >= 3 ? 100 : 0); p.right++; }
+      else p.streak = 0;
+      if (p.on || a) p.done++;
+      p.score += pts; p.last = pts;
+    });
+    stats.push({Q, right:nRight, n:ans.size});
+    const ranks = liveRanks(S);
+    S.players.forEach(p => { const a = ans.get(p.pid); S.send(p.pid, {type:'res', ok:!!a && a.k === c, none:!a, pts:p.last, score:p.score, rank:ranks.get(p.pid), of:S.players.size, streak:p.streak, correct:opts[c]}); });
+    [...cur.optsBox.children].forEach((d, k) => { d.classList.add(k === c ? 'right' : 'dim'); d.append(el('span', {class:'live-n', text:counts[k]})); });
+    if (Q.reveal) Q.reveal(true);
+    if (Q.say) speak(Q.say);
+    const nextBtn = el('button', {class:'btn primary big', text:'🏅 ' + T('Průběžné pořadí', 'Leaderboard') + ' →', onclick:showBoard});
+    area.querySelector('.live-under').replaceWith(el('div', {class:'after'},
+      el('div', {class:'explain'}, el('b', {text:T(`Správně: ${opts[c]}. `, `Correct: ${opts[c]}. `)}), Q.explain || ''),
+      el('p', {class:'note', text:T(`Správně odpovědělo ${nRight} z ${S.active().length}.`, `${nRight} of ${S.active().length} answered correctly.`)}), nextBtn));
+    keyHandler = e => { if (e.key === 'Enter'){ e.preventDefault(); showBoard(); } };
+  }
+  function showBoard(){
+    const last = qi + 1 >= items.length;
+    area.replaceChildren(el('h2', {class:'live-h', text:'🏅 ' + T('Průběžné pořadí', 'Leaderboard')}), liveBoard(S, 5),
+      el('div', {class:'row center'}, el('button', {class:'btn primary big', text:last ? '🏆 ' + T('Výsledky', 'Results') : T('Další otázka', 'Next question') + ' →', onclick:next})), S.status);
+    S.all({type:'wait', text:last ? '🏆' : '⏳'});
+    keyHandler = e => { if (e.key === 'Enter'){ e.preventDefault(); next(); } };
+  }
+  function finish(){
+    keyHandler = null;
+    const hard = stats.filter(s => s.n >= Math.min(3, S.players.size) && s.right / s.n < .6).sort((a, b) => a.right / a.n - b.right / b.n);
+    const extra = hard.length ? el('div', {class:'mistakes'}, el('h3', {text:T('Tohle dělalo třídě potíže:', 'The class found these difficult:')}),
+      el('ul', {}, hard.slice(0, 8).map(s => el('li', {}, el('span', {text:s.Q.label + ' → '}), el('span', {class:'a', text:s.Q.correct}), el('span', {class:'cnt', text:` (${s.right}/${s.n} ${T('správně', 'correct')})`}))))) : null;
+    livePodium(area, S, o, ctx, extra);
+  }
+}
+
+/* ---------- 2) ZLATÁ TRUHLA (vlastním tempem, inspirováno Blooket Gold Quest) ---------- */
+const GOLD_CHESTS = [
+  {w:18, f:(p) => ({d:10, e:'🪙', cz:'+10 zlaťáků', en:'+10 gold'})},
+  {w:18, f:(p) => ({d:20, e:'💰', cz:'+20 zlaťáků', en:'+20 gold'})},
+  {w:13, f:(p) => ({d:40, e:'💰', cz:'+40 zlaťáků', en:'+40 gold'})},
+  {w:7, f:(p) => ({d:75, e:'👑', cz:'+75 zlaťáků!', en:'+75 gold!'})},
+  {w:8, f:(p) => ({d:Math.max(p.score, 15), e:'✨', cz:'Zdvojnásobení!', en:'Double gold!', ev:true})},
+  {w:8, f:(p) => ({d:Math.max(10, Math.round(p.score * .25)), e:'📈', cz:'+25 % zlata', en:'+25% gold'})},
+  {w:8, f:(p) => ({d:0, e:'💨', cz:'Prázdná truhla…', en:'Empty chest…'})},
+  {w:6, f:(p) => ({d:-Math.round(p.score * .25), e:'🕳️', cz:'Ztráta čtvrtiny zlata', en:'Lost a quarter of your gold'})},
+  {w:9, f:(p, S) => { const vs = S.active().filter(x => x !== p && x.score > 0); if (!vs.length) return {d:25, e:'💰', cz:'+25 zlaťáků', en:'+25 gold'};
+    const v = sample(vs, 1)[0], amt = Math.max(5, Math.round(v.score * .2)); v.score -= amt; S.send(v.pid, {type:'robbed', by:p.name, amt, score:v.score});
+    return {d:amt, e:'🦹', cz:`Ukradl(a) jsi ${amt} hráči ${v.name}!`, en:`You stole ${amt} from ${v.name}!`, ev:`${p.av} ${p.name} 🦹 ${v.av} ${v.name} (−${amt})`}; }},
+  {w:3, f:(p, S) => { const vs = S.active().filter(x => x !== p && x.score > p.score); if (!vs.length) return {d:30, e:'💰', cz:'+30 zlaťáků', en:'+30 gold'};
+    const v = sample(vs, 1)[0], mine = p.score; p.score = v.score; v.score = mine; S.send(v.pid, {type:'robbed', by:p.name, swap:true, score:v.score});
+    return {d:0, e:'🔄', cz:`Výměna zlata s hráčem ${v.name}!`, en:`Swapped gold with ${v.name}!`, ev:`${p.av} ${p.name} 🔄 ${v.av} ${v.name}`}; }},
+];
+function liveGold(area, S, o, ctx, pool){
+  const T = S.T, feed = [];
+  let endAt = 0, timer = null, ended = false;
+  const pick = () => { const tot = GOLD_CHESTS.reduce((s, c) => s + c.w, 0); let r = Math.random() * tot; for (const c of GOLD_CHESTS){ if ((r -= c.w) < 0) return c; } return GOLD_CHESTS[0]; };
+  const rk = p => liveRanks(S).get(p.pid);
+  const deal = p => { if (ended) return; S.send(p.pid, {...liveDeal(pool, p), gold:p.score, rank:rk(p), of:S.players.size}); };
+  S.onJoin = (p, again) => { if (!endAt) return S.lobbyDraw && S.lobbyDraw(); if (p.chest) S.send(p.pid, {type:'chest', gold:p.score}); else if (again && p.cur) S.send(p.pid, {type:'q', qi:p.cur.id, ...liveSer(p.cur.Q), opts:p.cur.opts, gold:p.score}); else deal(p); };
+  S.onMsg = (p, m) => {
+    if (ended) return;
+    if (m.type === 'ans' && p.cur && m.qi === p.cur.id && !p.chest && !p.cur.done){
+      p.cur.done = true; const ok = +m.k === p.cur.c; p.done++;
+      if (ok){ p.right++; p.chest = true; S.send(p.pid, {type:'chest', gold:p.score}); }
+      else S.send(p.pid, {type:'wrong', correct:p.cur.opts[p.cur.c], lock:1500});
+    } else if (m.type === 'pick' && p.chest){
+      p.chest = false;
+      const r = pick().f(p, S); p.score = Math.max(0, p.score + r.d);
+      S.send(p.pid, {type:'chestres', e:r.e, text:o.en ? r.en : r.cz, d:r.d, gold:p.score, rank:rk(p), of:S.players.size});
+      if (r.ev){ feed.unshift(typeof r.ev === 'string' ? r.ev : `${p.av} ${p.name} ✨ ×2`); feed.length = Math.min(feed.length, 6); }
+    } else if (m.type === 'next' && !p.chest) deal(p);
+  };
+  liveLobby(area, S, o, '💰 ' + T('Zlatá truhla', 'Gold Quest'), start);
+  function start(){
+    endAt = Date.now() + o.minutes * 60000;
+    S.active().forEach(deal);
+    const clock = el('div', {class:'live-clock'}), board = el('div'), feedBox = el('div', {class:'live-feed'});
+    area.replaceChildren(el('div', {class:'live-top'}, el('div', {class:'live-mode', text:'💰 ' + T('Zlatá truhla', 'Gold Quest')}), clock,
+      el('button', {class:'btn small', text:'⏹ ' + T('Ukončit hru', 'End game'), onclick:end})), el('div', {class:'live-split'}, board, feedBox), S.status);
+    const draw = () => {
+      if (!area.isConnected || ended){ clearInterval(timer); return; }
+      const left = Math.max(0, endAt - Date.now());
+      clock.textContent = '⏱ ' + Math.floor(left / 60000) + ':' + String(Math.floor(left / 1000) % 60).padStart(2, '0');
+      board.replaceChildren(liveBoard(S, 10));
+      feedBox.replaceChildren(el('div', {class:'h3', text:T('Co se děje', 'Live feed')}), ...(feed.length ? feed.map(f => el('div', {class:'ev', text:f})) : [el('div', {class:'note', text:T('Krádeže a výměny se ukážou tady.', 'Steals and swaps appear here.')})]));
+      if (left <= 0) end();
+    };
+    timer = setInterval(draw, 500); draw();
+  }
+  function end(){ if (ended) return; ended = true; clearInterval(timer); livePodium(area, S, o, ctx, null, T('zlaťáků', 'gold')); }
+}
+
+/* ---------- 3) ZÁVOD (vlastním tempem, inspirováno Blooket Racing) ---------- */
+function liveRace(area, S, o, ctx, pool){
+  const T = S.T, places = [];
+  let started = false, ended = false, timer = null;
+  const need = () => Math.min(3, S.active().length || 1);
+  const rk = p => liveRanks(S, x => x.place ? 10000 - x.place : x.score).get(p.pid);
+  const deal = p => { if (ended || p.place) return; S.send(p.pid, {...liveDeal(pool, p), pos:p.score, goal:o.goal, rank:rk(p), of:S.players.size}); };
+  S.onJoin = (p, again) => { if (!started) return S.lobbyDraw && S.lobbyDraw(); if (p.place) S.send(p.pid, {type:'finish', place:p.place}); else if (again && p.cur) S.send(p.pid, {type:'q', qi:p.cur.id, ...liveSer(p.cur.Q), opts:p.cur.opts, pos:p.score, goal:o.goal}); else deal(p); };
+  S.onMsg = (p, m) => {
+    if (ended || p.place) return;
+    if (m.type === 'ans' && p.cur && m.qi === p.cur.id && !p.cur.done){
+      p.cur.done = true; p.done++;
+      if (+m.k === p.cur.c){
+        p.right++; p.score++;
+        if (p.score >= o.goal){ places.push(p); p.place = places.length; S.send(p.pid, {type:'finish', place:p.place}); if (places.length >= need()) setTimeout(end, 1200); }
+        else S.send(p.pid, {type:'ok', pos:p.score, goal:o.goal, rank:rk(p), of:S.players.size});
+      } else S.send(p.pid, {type:'wrong', correct:p.cur.opts[p.cur.c], lock:o.penalty});
+    } else if (m.type === 'next') deal(p);
+  };
+  liveLobby(area, S, o, '🏁 ' + T('Závod', 'Race'), start);
+  function start(){
+    started = true;
+    S.active().forEach(deal);
+    const track = el('div', {class:'live-track'});
+    area.replaceChildren(el('div', {class:'live-top'}, el('div', {class:'live-mode', text:'🏁 ' + T(`Závod do ${o.goal} správných odpovědí`, `Race to ${o.goal} correct answers`)}),
+      el('button', {class:'btn small', text:'⏹ ' + T('Ukončit závod', 'End race'), onclick:end})), track, S.status);
+    const draw = () => {
+      if (!area.isConnected || ended){ clearInterval(timer); return; }
+      const ps = [...S.players.values()];
+      track.style.setProperty('--lane', Math.max(22, Math.min(54, Math.floor(560 / Math.max(1, ps.length)))) + 'px');
+      track.replaceChildren(...ps.map(p => el('div', {class:'lane' + (p.on ? '' : ' off')},
+        el('span', {class:'lname', text:p.name}),
+        el('div', {class:'road'}, el('span', {class:'car', style:`left:calc(${Math.min(100, p.score / o.goal * 100)}% - ${p.score / o.goal * 1.6}em)`, text:p.av}), el('span', {class:'flag', text:'🏁'})),
+        el('b', {class:'lpos', text:p.place ? ['🥇', '🥈', '🥉'][p.place - 1] || p.place + '.' : `${p.score}/${o.goal}`}))));
+    };
+    timer = setInterval(draw, 400); draw();
+  }
+  function end(){
+    if (ended) return; ended = true; clearInterval(timer);
+    /* pořadí: kdo dojel první, pak podle počtu správných odpovědí */
+    livePodium(area, S, o, ctx, null, '', p => p.place ? 10000 - p.place : p.score, p => p.place ? `🏁 ${p.place}.` : `${p.score} / ${o.goal}`);
+  }
+}
+
+/* ---------- režimy v nabídce her ---------- */
+CLASS_GAMES.push(
+  {id:'live', name:'Kvíz na mobilech', icon:'📱', c:'var(--purple)', vocab:true, grammar:true, group:GROUP_LIVE,
+    desc:'Jako Kahoot: otázka na tabuli, žáci odpovídají na mobilu. Body za správnost i rychlost.',
+    intro:'Žáci si na mobilu, tabletu nebo počítači otevřou adresu English Hřiště a zadají PIN z tabule (nebo naskenují QR kód). Otázky běží na tabuli, žáci odpovídají na svém zařízení. Body dostanou za správnou odpověď a rychlost, po každé otázce uvidíte, jak třída odpovídala.',
+    options:[{key:'count', label:'Počet otázek', choices:[[5, '5'], [10, '10'], [15, '15'], [20, '20']], def:10},
+      {key:'timer', label:'Čas na odpověď', choices:[[10, '10 s'], [20, '20 s'], [30, '30 s'], [45, '45 s']], def:20}, orderChoice],
+    run:(a, o, c, src) => liveStart(a, o, c, src, 'classic')},
+  {id:'livegold', name:'Zlatá truhla', icon:'💰', c:'var(--orange)', vocab:true, grammar:true, group:GROUP_LIVE,
+    desc:'Jako Blooket: každý odpovídá vlastním tempem, za správnou odpověď otevře truhlu – zlato, zdvojnásobení, nebo krádež!',
+    intro:'Každý žák odpovídá na svém zařízení vlastním tempem. Za správnou odpověď si vybere jednu ze tří truhel: může v ní být zlato, zdvojnásobení, ale i prázdná truhla nebo krádež zlata od spolužáka. Vyhrává, kdo má po vypršení času nejvíc zlaťáků.',
+    options:[{key:'minutes', label:'Délka hry', choices:[[3, '3 min'], [5, '5 min'], [7, '7 min'], [10, '10 min']], def:5}],
+    run:(a, o, c, src) => liveStart(a, o, c, src, 'gold')},
+  {id:'liverace', name:'Závod na mobilech', icon:'🏁', c:'var(--teal)', vocab:true, grammar:true, group:GROUP_LIVE,
+    desc:'Jako Blooket Racing: každá správná odpověď posune autíčko. Kdo první dojede do cíle?',
+    intro:'Každý žák odpovídá vlastním tempem. Správná odpověď = krok vpřed, za chybu krátká pauza. Na tabuli běží závodní dráha. Hra končí, když dojedou první tři (nebo ji ukončíte).',
+    options:[{key:'goal', label:'Cíl', choices:[[10, '10 správných odpovědí'], [15, '15 správných'], [20, '20 správných']], def:15},
+      {key:'penalty', label:'Pauza za chybu', choices:[[2000, '2 s'], [4000, '4 s'], [0, 'žádná']], def:2000}],
+    run:(a, o, c, src) => liveStart(a, o, c, src, 'race')});
+
+/* =================== OBRAZOVKA ŽÁKA =================== */
+const isLiveHash = () => /^#hra(=\d*)?$/.test(location.hash);
+function openPlayer(){
+  document.body.classList.add('player-mode');
+  const pre = (location.hash.match(/^#hra=(\d{6})$/) || [])[1] || '';
+  let pid = store('pid'); if (!pid){ pid = Math.random().toString(36).slice(2, 12); store('pid', pid); }
+  const root = el('div', {class:'pl-root'}); document.body.replaceChildren(root);
+  let ws = null, pin = pre, name = store('pname') || '', en = false, gone = false, me = {}, tries = 0, pingT = null, lock = null, opened = false;
+  const t = (cz, e) => en ? e : cz;
+  const view = (...kids) => root.replaceChildren(...kids);
+  const head = (right) => el('div', {class:'pl-head'}, el('span', {text:(me.av || '📱') + ' ' + (me.name || 'English Hřiště')}), el('b', {text:right || ''}));
+  try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {}
+  function form(err){
+    const pinI = el('input', {class:'pl-in', inputmode:'numeric', maxlength:'7', placeholder:'PIN', value:pin ? pin.slice(0, 3) + ' ' + pin.slice(3) : '', autocomplete:'off'});
+    const nameI = el('input', {class:'pl-in', maxlength:'16', placeholder:t('Tvoje přezdívka', 'Your nickname'), value:name, autocomplete:'off'});
+    const go = () => {
+      pin = pinI.value.replace(/\D/g, ''); name = nameI.value.trim().slice(0, 16);
+      if (pin.length !== 6){ pinI.focus(); return form(t('PIN má 6 číslic.', 'The PIN has 6 digits.')); }
+      if (!name){ nameI.focus(); return; }
+      store('pname', name); connect();
+    };
+    pinI.oninput = () => { const d = pinI.value.replace(/\D/g, '').slice(0, 6); pinI.value = d.length > 3 ? d.slice(0, 3) + ' ' + d.slice(3) : d; };
+    nameI.onkeydown = e => { if (e.key === 'Enter') go(); };
+    view(el('div', {class:'pl-card'}, el('div', {class:'pl-logo'}, 'English ', el('span', {text:'Hřiště'})), el('div', {class:'pl-sub', text:'📱 ' + t('Připoj se ke hře', 'Join the game')}),
+      pinI, nameI, err ? el('div', {class:'pl-err', text:err}) : null, el('button', {class:'pl-btn', text:t('Vstoupit do hry', 'Join'), onclick:go}),
+      el('a', {class:'pl-link', href:location.pathname, text:t('← zpět na English Hřiště', '← back to English Hřiště'), onclick:() => { location.hash = ''; location.reload(); }})));
+    (pin ? nameI : pinI).focus();
+  }
+  function connect(){
+    gone = false;
+    view(el('div', {class:'pl-card'}, el('div', {class:'pl-big', text:'⏳'}), el('div', {class:'pl-sub', text:t('Připojuji…', 'Connecting…')})));
+    try { ws && ws.close(); } catch (e) {}
+    ws = new WebSocket(liveWsUrl({pin, pid, name}));
+    ws.onopen = () => { tries = 0; opened = true; clearInterval(pingT); pingT = setInterval(() => { try { ws.readyState === 1 && ws.send('{"ping":1}'); } catch (e) {} }, 25000); };
+    ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (x) { return; } on(m); };
+    ws.onclose = () => {
+      clearInterval(pingT);
+      if (gone) return;
+      if (!opened && tries >= 2){ gone = true; return form(t('Hru se nepodařilo najít. Jsi na správné adrese školy?', 'Could not reach the game server.')); }
+      if (tries++ < 40) setTimeout(connect, Math.min(4000, 800 + tries * 300));
+      else form(t('Spojení se nepodařilo obnovit.', 'Could not reconnect.'));
+    };
+  }
+  const send = m => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); };
+  function question(m){
+    clearTimeout(lock);
+    const rank = m.rank ? ` · ${m.rank}./${m.of}` : '';
+    const right = m.total ? `${m.n} / ${m.total}` : m.goal ? `🚗 ${m.pos}/${m.goal}${rank}` : m.gold !== undefined ? `💰 ${fmtNum(m.gold)}${rank}` : '';
+    const btns = m.opts.map((x, k) => el('button', {class:'pl-opt', style:`--oc:${LIVE_COL[k % 4]}`, onclick:() => {
+      root.querySelectorAll('.pl-opt').forEach((b, j) => { b.disabled = true; if (j !== k) b.classList.add('dim'); });
+      send({type:'ans', qi:m.qi, k});
+    }}, el('span', {class:'sh', text:LIVE_SHAPE[k % 4]}), el('span', {text:x})));
+    view(head(right), el('div', {class:'pl-q'}, m.hint ? el('small', {text:m.hint}) : null, el('div', {class:'pl-text', text:m.text})),
+      el('div', {class:'pl-opts' + (m.opts.some(x => x.length > 22) ? ' long' : '')}, btns));
+  }
+  function screen(cls, big, title, sub){ view(head(), el('div', {class:'pl-card ' + (cls || '')}, el('div', {class:'pl-big', text:big}), title ? el('div', {class:'pl-title', text:title}) : null, sub ? el('div', {class:'pl-sub', text:sub}) : null)); }
+  const later = (ms, f) => { clearTimeout(lock); lock = setTimeout(f, ms); };
+  function on(m){
+    switch (m.type){
+      case 'error':
+        gone = true;
+        return form({nogame:t('Hra s tímto PINem neběží. Zkontroluj PIN na tabuli.', 'No game with this PIN.'), locked:t('Učitel už přihlašování uzavřel.', 'Joining is closed.'), full:t('Hra je plná.', 'The game is full.'), name:t('Napiš přezdívku.', 'Enter a nickname.')}[m.code] || m.code);
+      case 'welcome': me = {name:m.name, av:m.av}; en = !!m.en; location.hash = 'hra=' + pin;
+        return screen('', m.av, t(`Jsi ve hře, ${m.name}!`, `You're in, ${m.name}!`), t('Sleduj tabuli, hra brzy začne.', 'Watch the board – the game starts soon.'));
+      case 'q': return question(m);
+      case 'got': return screen('', '📨', t('Odpověď odeslána', 'Answer sent'), t('Počkej na ostatní…', 'Wait for the others…'));
+      case 'res':
+        return screen(m.ok ? 'ok' : 'bad', m.ok ? '✅' : (m.none ? '⏰' : '❌'), m.ok ? `+${fmtNum(m.pts)}` : (m.none ? t('Nestihl(a) jsi odpovědět', 'Too late') : t('Špatně', 'Wrong')),
+          (m.ok ? '' : t('Správně: ', 'Correct: ') + m.correct + ' · ') + t(`${m.rank}. místo z ${m.of}`, `Place ${m.rank} of ${m.of}`) + ` · ${fmtNum(m.score)} ${t('bodů', 'points')}` + (m.streak >= 3 ? ` · 🔥 ${m.streak}` : ''));
+      case 'wait': return screen('', m.text || '⏳', t('Sleduj tabuli', 'Watch the board'), m.score !== undefined ? `${fmtNum(m.score)} ${t('bodů', 'points')}` : '');
+      case 'wrong': screen('bad', '❌', t('Správně je:', 'The answer is:'), m.correct); return later(Math.max(1500, m.lock || 0), () => send({type:'next'}));
+      case 'ok': screen('ok', '🚗💨', `${m.pos} / ${m.goal}`, t('Správně!', 'Correct!') + (m.rank ? ' · ' + t(`jsi ${m.rank}. z ${m.of}`, `you are ${m.rank} of ${m.of}`) : '')); return later(600, () => send({type:'next'}));
+      case 'chest': {
+        const box = el('div', {class:'pl-chests'}, [0, 1, 2].map(k => el('button', {class:'pl-chest', text:'🎁', onclick:() => { box.querySelectorAll('button').forEach(b => b.disabled = true); send({type:'pick', k}); }})));
+        return view(head(`💰 ${fmtNum(m.gold)}`), el('div', {class:'pl-card ok'}, el('div', {class:'pl-title', text:t('Správně! Vyber si truhlu:', 'Correct! Pick a chest:')}), box));
+      }
+      case 'chestres': screen(m.d < 0 ? 'bad' : 'ok', m.e, m.text, `💰 ${fmtNum(m.gold)}` + (m.rank ? ' · ' + t(`${m.rank}. místo z ${m.of}`, `place ${m.rank} of ${m.of}`) : '')); return later(1700, () => send({type:'next'}));
+      case 'robbed': return toastPl(m.swap ? t(`🔄 ${m.by} si s tebou vyměnil(a) zlato!`, `🔄 ${m.by} swapped gold with you!`) : t(`🦹 ${m.by} ti ukradl(a) ${m.amt} zlaťáků!`, `🦹 ${m.by} stole ${m.amt} gold!`));
+      case 'finish': return screen('ok', ['🥇', '🥈', '🥉'][m.place - 1] || '🏁', t('V cíli!', 'Finished!'), t(`${m.place}. místo`, `Place ${m.place}`));
+      case 'end':
+        if (m.aborted) return screen('', '👋', t('Hra skončila', 'The game is over'), '');
+        return screen('ok', ['🥇', '🥈', '🥉'][m.rank - 1] || '🎉', t(`${m.rank}. místo z ${m.of}`, `Place ${m.rank} of ${m.of}`), m.show || `${fmtNum(m.score)} ${m.unit || t('bodů', 'points')}`);
+      case 'kicked': gone = true; return form(t('Učitel tě odebral ze hry.', 'The teacher removed you from the game.'));
+      case 'hostgone': return screen('', '📡', t('Tabule se odpojila', 'The board disconnected'), t('Čekám, až se znovu připojí…', 'Waiting for it to come back…'));
+    }
+  }
+  function toastPl(text){ const d = el('div', {class:'pl-toast', text}); document.body.append(d); setTimeout(() => d.remove(), 3500); }
+  if (pre && name) connect(); else form();
+}
+/* při otevření odkazu s #hra se místo úvodní stránky ukáže obrazovka žáka */
+const _renderHomeLive = renderHome;
+renderHome = function(...a){ if (document.body.classList.contains('player-mode')) return; if (isLiveHash()) return openPlayer(); return _renderHomeLive.apply(this, a); };
+if (window.addEventListener) window.addEventListener('hashchange', () => { if (isLiveHash() && !document.body.classList.contains('player-mode')) openPlayer(); });
+/* názvy režimů v angličtině (horní lišta, od Project 3) */
+Object.assign(TOPBAR_EN, {'Kvíz na mobilech':'Live quiz', 'Zlatá truhla':'Gold Quest', 'Závod na mobilech':'Phone race'});
+['Kvíz na mobilech', 'Zlatá truhla', 'Závod na mobilech'].forEach(k => I18N.set(k, TOPBAR_EN[k]));
 
 renderHome();
 loadShared();
