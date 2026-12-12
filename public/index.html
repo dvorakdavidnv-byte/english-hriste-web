@@ -1271,6 +1271,45 @@ body.mission-mode .pl-root{display:block;padding:0;max-width:none}
 .ms-bin-in{display:flex;flex-wrap:wrap;gap:6px}
 .ms-bin.shake{animation:msShake .35s}
 
+/* ===== v34: psaní vět, křížovka, vlastní text ===== */
+.ms-chips.static .ms-chip{cursor:default}
+.ms-chip.end{opacity:.7;font-weight:800}
+.ms-plain{font-weight:600}
+.ms-mid{font-style:italic;margin:.6em auto;max-width:34em}
+.ms-xwrap{display:flex;gap:1.2em;flex-wrap:wrap;align-items:flex-start;justify-content:center;margin:.4em 0 .8em}
+.ms-xgrid{display:grid;grid-template-columns:repeat(var(--w),2.35em);grid-auto-rows:2.35em;gap:2px}
+.ms-xblank{background:transparent}
+.ms-xcell{position:relative;background:#fff;border:2px solid #475569;border-radius:5px}
+.ms-xcell.hl{background:#fef9c3;border-color:#ca8a04}
+.ms-xcell small{position:absolute;left:3px;top:0;font-size:.62em;font-weight:700;color:#64748b;pointer-events:none}
+.ms-xin{width:100%;height:100%;border:0;background:transparent;text-align:center;font-size:1.2em;font-weight:800;text-transform:uppercase;padding:0;color:#111827;outline:none}
+.ms-xin.good{color:#15803d}.ms-xin.bad{color:#dc2626;background:#fee2e2}
+.ms-xclues{flex:1;min-width:15em;max-width:26em;font-size:.95em}
+.ms-xclues h4{margin:.2em 0}
+.ms-xclues ol{list-style:none;padding:0;margin:0 0 .6em}
+.ms-xclues li{padding:.25em .45em;border-radius:6px;cursor:pointer}
+.ms-xclues li.on{background:#fef9c3}
+.ms-xclues li small{opacity:.65}
+.ms-ta{width:100%;box-sizing:border-box;font:inherit;font-size:1.1em;padding:.7em .8em;border:2px solid #cbd5e1;border-radius:10px;line-height:1.5;resize:vertical;margin:.5em 0}
+.ms-ta:focus{border-color:#6366f1;outline:none}
+.ms-ftask{background:rgba(99,102,241,.08);border-radius:10px;padding:.6em .8em;margin-bottom:.5em;line-height:1.6}
+.ms-fstat{display:flex;gap:1em;flex-wrap:wrap;font-weight:700;font-size:.95em;color:#64748b}
+.ms-fstat .ok{color:#15803d}.ms-fstat .ok::before{content:'✔ '}
+.ms-chip.on{background:#dcfce7;border-color:#22c55e}
+.ms-story-t .ms-cin{min-width:6ch}
+.mr-texts{display:grid;grid-template-columns:repeat(auto-fill,minmax(19em,1fr));gap:.7em}
+.mr-text{border:1px solid #e2e8f0;border-radius:10px;padding:.6em .8em;background:#fff}
+.mr-text p{margin:.35em 0 0;white-space:pre-wrap;line-height:1.5}
+.ms-old .ms-xcell{background:#0f1729;border-color:#475569}
+.ms-old .ms-xcell.hl{background:#1e3a2f;border-color:#34d399}
+.ms-old .ms-xin{color:#f8fafc}.ms-old .ms-xin.good{color:#6ee7b7}.ms-old .ms-xin.bad{color:#fda4af;background:#4c0519}
+.ms-old .ms-xclues li.on{background:#1e3a2f}
+.ms-old .ms-ta{background:#0f1729;color:#f8fafc;border-color:#334766}
+.ms-old .ms-ftask{background:rgba(52,211,153,.1)}
+.ms-old .ms-fstat .ok{color:#6ee7b7}
+.ms-old .ms-chip.on{background:#064e3b;border-color:#34d399}
+@media print{.mr-text{break-inside:avoid}}
+
 </style>
 </head>
 <body>
@@ -7467,7 +7506,7 @@ My sister ___ play the guitar very well. | can | cans | can to || can je pro vš
 I ___ swim 1 km. | can | can to | cans || Po can bez to.
 Cats ___ climb trees. | can | can't | cans || Kočky lézt umí → can.
 We ___ come to your party. We're free on Saturday! | can | can't | cans || Máme čas → can.
-I ___ ride a horse. I've never tried it. | can't | can | not can || Zápor: can't.
+I ___ ride a horse. I'm scared of horses. | can't | can | not can || Zápor: can't.
 Elephants ___ jump. | can't | can | don't can || Sloni neumí skákat → can't.
 My grandpa ___ use a computer. | can't | doesn't can | not can || Zápor can't, bez doesn't.
 ___ you speak German? | Can | Do | Are || Otázka: Can you…?
@@ -22169,15 +22208,15 @@ Object.assign(TOPBAR_EN, {'Kvíz na mobilech':'Live quiz', 'Zlatá truhla':'Gold
 
 /* =================== ÚNIKOVÉ MISE – komplexní hry do počítačové učebny ===================
    Jedna mise = jedna lekce učebnice Project 1–4 / Own it! 1–4 (Happy Street ne).
-   Žák prochází 8–10 „místností“ (stanovišť). Každé stanoviště je jiný typ činnosti (poslech, čtení,
-   psaní, gramatika, minihra) a dá mu jedno písmeno tajného slova. Na konci tajné slovo napíše a otevře finální zámek.
-   Trvá zhruba 25–35 minut. Obtížnost, délka a jazyk zadání se řídí ročníkem (úroveň 1–4).
+   Žák prochází 12–15 „místností“ (stanovišť). Každé stanoviště je jiný typ činnosti (poslech, čtení,
+   psaní slov i celých vět, gramatika, minihra) a dá mu jedno písmeno tajného slova. Na konci tajné slovo napíše a otevře finální zámek.
+   Trvá zhruba 30–40 minut. Obtížnost, délka a jazyk zadání se řídí ročníkem (úroveň 1–4).
    Generování je deterministické podle „seed“, aby šla mise po výpadku obnovit a aby ve třídním režimu
    všichni dostali stejné úkoly. */
 
 const MISSION_BOOKS = ['P1', 'P2', 'P3', 'P4', 'O1', 'O2', 'O3', 'O4'];
 const M_LEVEL = {P1:1, O1:1, P2:2, O2:2, P3:3, O3:3, P4:4, O4:4};
-const M_LEVEL_INFO = {1:{tasks:4, mins:40}, 2:{tasks:5, mins:40}, 3:{tasks:5, mins:35}, 4:{tasks:6, mins:35}};
+const M_LEVEL_INFO = {1:{tasks:5, mins:40}, 2:{tasks:5, mins:40}, 3:{tasks:6, mins:40}, 4:{tasks:6, mins:40}};
 const M_PENALTY = 10, M_HINT = 15;
 
 function mRng(seed){ let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -22186,54 +22225,116 @@ const mPick = (a, n, r) => mShuf(a, r).slice(0, n);
 const mHash = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 const mClock = s => { const neg = s < 0; s = Math.abs(Math.round(s)); return (neg ? '+' : '') + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
-/* ---------- příběhy (mladší: česky, starší: anglicky s českým podtitulkem) ---------- */
+/* ---------- příběhy (mladší: česky, starší: anglicky s českým podtitulkem) ----------
+   12 + 12 příběhů, každý má 15 místností. V každé učebnici se příběhy střídají tak,
+   aby tři mise jedné lekce i sousední lekce měly pokaždé jiný příběh. */
 const M_THEMES_YOUNG = [
-  {id:'pirate', icon:'🏴‍☠️', title:'Pirátský ostrov', intro:'Kapitán Jednooký Jack ukryl na ostrově poklad a cestu k němu zamkl řadou zámků. Každý otevřený zámek ti prozradí jedno písmeno tajného slova. To je heslo k truhle s pokladem!',
-    sign:'Captain Jack', rooms:[['⚓', 'Přístav'], ['⛵', 'Paluba lodi'], ['🗺️', 'Kapitánova kajuta'], ['🦜', 'Papouščí strom'], ['🌴', 'Džungle'], ['🐊', 'Bažina'], ['🌊', 'Vodopád'], ['🕳️', 'Tajná jeskyně'], ['🏛️', 'Starý chrám'], ['💀', 'Lebkový most']],
+  {id:'pirate', icon:'🏴‍☠️', title:'Pirátský ostrov', bg:['#fff7e6', '#ffe1b0'], intro:'Kapitán Jednooký Jack ukryl na ostrově poklad a cestu k němu zamkl řadou zámků. Každý otevřený zámek ti prozradí jedno písmeno tajného slova. To je heslo k truhle s pokladem!',
+    mid:'Na stromě visí stará mapa – křížek s pokladem už není daleko!', sign:'Captain Jack',
+    rooms:[['⚓', 'Přístav'], ['⛵', 'Paluba lodi'], ['🗺️', 'Kapitánova kajuta'], ['🦜', 'Papouščí strom'], ['🐚', 'Mušlová pláž'], ['🌴', 'Džungle'], ['🐊', 'Bažina'], ['🦀', 'Krabí útesy'], ['🌊', 'Vodopád'], ['🏝️', 'Opuštěná zátoka'], ['🕳️', 'Tajná jeskyně'], ['🗿', 'Kamenná socha'], ['🏛️', 'Starý chrám'], ['🔥', 'Signální oheň'], ['💀', 'Lebkový most']],
     final:['💰', 'Truhla s pokladem'], win:'Truhla je otevřená! Poklad je tvůj, kapitáne!'},
-  {id:'space', icon:'🚀', title:'Vesmírná stanice', intro:'Na vesmírné stanici Orion vypadl proud. Oprav jeden modul za druhým – každý ti dá písmeno kódu pro start motorů. Bez něj se domů nedostaneš!',
-    sign:'Commander Nova', rooms:[['🛰️', 'Dokovací modul'], ['🔭', 'Observatoř'], ['🧪', 'Laboratoř'], ['🌱', 'Skleník'], ['🍽️', 'Jídelna'], ['🛏️', 'Kajuty'], ['🤖', 'Robotická dílna'], ['📡', 'Vysílačka'], ['⚡', 'Generátor'], ['🧑‍🚀', 'Výstupní komora']],
+  {id:'space', icon:'🚀', title:'Vesmírná stanice', bg:['#e0e7ff', '#c7d2fe'], intro:'Na vesmírné stanici Orion vypadl proud. Oprav jeden modul za druhým – každý ti dá písmeno kódu pro start motorů. Bez něj se domů nedostaneš!',
+    mid:'Světla v půlce stanice znovu svítí. Země už je vidět v okně!', sign:'Commander Nova',
+    rooms:[['🛰️', 'Dokovací modul'], ['🚪', 'Přechodová komora'], ['🔭', 'Observatoř'], ['🧪', 'Laboratoř'], ['🌱', 'Skleník'], ['🍽️', 'Jídelna'], ['🛏️', 'Kajuty'], ['🏋️', 'Posilovna'], ['🤖', 'Robotická dílna'], ['🧊', 'Mrazicí sklad'], ['📡', 'Vysílačka'], ['💻', 'Řídicí centrum'], ['🌌', 'Vyhlídková kopule'], ['⚡', 'Generátor'], ['🧑‍🚀', 'Výstupní komora']],
     final:['🔥', 'Start motorů'], win:'Motory běží! Letíš domů, kosmonaute!'},
-  {id:'castle', icon:'🏰', title:'Strašidelný hrad', intro:'Při prohlídce hradu za tebou zabouchly dveře. Do půlnoci musíš najít heslo od hlavní brány – každá síň ti prozradí jedno písmeno.',
-    sign:'The Ghost', rooms:[['🚪', 'Vstupní síň'], ['🕯️', 'Chodba se svícny'], ['📚', 'Knihovna'], ['🍗', 'Hodovní síň'], ['🛡️', 'Zbrojnice'], ['👑', 'Trůnní sál'], ['🕸️', 'Půda'], ['⚗️', 'Alchymistova dílna'], ['🗝️', 'Sklep'], ['🌙', 'Věž']],
+  {id:'castle', icon:'🏰', title:'Strašidelný hrad', bg:['#ede9fe', '#d8cffd'], intro:'Při prohlídce hradu za tebou zabouchly dveře. Do půlnoci musíš najít heslo od hlavní brány – každá síň ti prozradí jedno písmeno.',
+    mid:'Hodiny odbily jedenáctou. Duch se schovává ve věži – pospěš si!', sign:'The Ghost',
+    rooms:[['🚪', 'Vstupní síň'], ['🕯️', 'Chodba se svícny'], ['📚', 'Knihovna'], ['🍗', 'Hodovní síň'], ['🪞', 'Zrcadlový sál'], ['🛡️', 'Zbrojnice'], ['🎻', 'Hudební salon'], ['👑', 'Trůnní sál'], ['🐀', 'Krysí chodba'], ['🕸️', 'Půda'], ['⚗️', 'Alchymistova dílna'], ['🛁', 'Hradní lázně'], ['🗝️', 'Sklep'], ['🐉', 'Dračí nádvoří'], ['🌙', 'Věž']],
     final:['🏰', 'Hlavní brána'], win:'Brána se otevřela! Utekl(a) jsi těsně před půlnocí!'},
-  {id:'dino', icon:'🦖', title:'Údolí dinosaurů', intro:'Stroj času tě zavezl do pravěku a porouchal se. Najdi jeho součástky – každá ti dá písmeno kódu, kterým stroj znovu nastartuješ.',
-    sign:'Professor Time', rooms:[['🌋', 'Sopka'], ['🦕', 'Pastvina'], ['🥚', 'Hnízdo'], ['🌿', 'Prales'], ['🦴', 'Kostěné pole'], ['💧', 'Jezero'], ['🪨', 'Skalní stěna'], ['🦅', 'Útes'], ['🔥', 'Táborák'], ['🕳️', 'Jeskyně']],
+  {id:'dino', icon:'🦖', title:'Údolí dinosaurů', bg:['#ecfccb', '#d9f99d'], intro:'Stroj času tě zavezl do pravěku a porouchal se. Najdi jeho součástky – každá ti dá písmeno kódu, kterým stroj znovu nastartuješ.',
+    mid:'Máš polovinu součástek! Ale pozor – ze sopky už stoupá kouř.', sign:'Professor Time',
+    rooms:[['🌋', 'Sopka'], ['🦕', 'Pastvina'], ['🥚', 'Hnízdo'], ['🌿', 'Prales'], ['🌺', 'Kvetoucí louka'], ['🦴', 'Kostěné pole'], ['💧', 'Jezero'], ['🌊', 'Pobřeží'], ['🪨', 'Skalní stěna'], ['🌳', 'Obří strom'], ['🦅', 'Útes'], ['⛰️', 'Horský průsmyk'], ['🦖', 'Doupě T-rexe'], ['🔥', 'Táborák'], ['🕳️', 'Jeskyně']],
     final:['⏳', 'Stroj času'], win:'Stroj času se rozzářil. Vracíš se domů!'},
-  {id:'library', icon:'🧙', title:'Kouzelná knihovna', intro:'Zlý čaroděj zaklel všechny knihy v knihovně. Zlom kouzlo v každé místnosti a získej písmeno zaklínadla, které knihovnu osvobodí.',
-    sign:'Merlin', rooms:[['📖', 'Čítárna'], ['🦉', 'Soví věž'], ['🔮', 'Křišťálová síň'], ['🧹', 'Koštětárna'], ['🐉', 'Dračí oddělení'], ['⭐', 'Hvězdárna'], ['🍄', 'Houbová zahrada'], ['🪄', 'Kouzelnická učebna'], ['🧪', 'Lektvarna'], ['🗝️', 'Zamčená polička']],
+  {id:'library', icon:'🧙', title:'Kouzelná knihovna', bg:['#fae8ff', '#f5d0fe'], intro:'Zlý čaroděj zaklel všechny knihy v knihovně. Zlom kouzlo v každé místnosti a získej písmeno zaklínadla, které knihovnu osvobodí.',
+    mid:'Polovina knih už zase šustí stránkami. Čaroděj se začíná zlobit!', sign:'Merlin',
+    rooms:[['📖', 'Čítárna'], ['🦉', 'Soví věž'], ['🔮', 'Křišťálová síň'], ['🧹', 'Koštětárna'], ['🕰️', 'Hodinová síň'], ['🐉', 'Dračí oddělení'], ['📜', 'Svitková komnata'], ['⭐', 'Hvězdárna'], ['🍄', 'Houbová zahrada'], ['🐈‍⬛', 'Kočičí schodiště'], ['🪄', 'Kouzelnická učebna'], ['🎩', 'Šatna kouzelníků'], ['🧪', 'Lektvarna'], ['🌀', 'Vírová chodba'], ['🗝️', 'Zamčená polička']],
     final:['✨', 'Velké zaklínadlo'], win:'Kouzlo je zlomené a knihy jsou volné!'},
-  {id:'zoo', icon:'🐼', title:'Noc v zoo', intro:'V noci se v zoo otevřely všechny klece! Pochytej zvířata výběh po výběhu. Každý výběh ti dá písmeno kódu od hlavní brány.',
-    sign:'The Zoo Keeper', rooms:[['🦁', 'Lví výběh'], ['🐒', 'Opičí ostrov'], ['🐧', 'Tučňáci'], ['🦒', 'Savana'], ['🐍', 'Pavilon plazů'], ['🦜', 'Voliéra'], ['🐘', 'Sloni'], ['🐻', 'Medvědí skála'], ['🐬', 'Akvárium'], ['🦓', 'Zebry']],
+  {id:'zoo', icon:'🐼', title:'Noc v zoo', bg:['#dcfce7', '#bbf7d0'], intro:'V noci se v zoo otevřely všechny klece! Pochytej zvířata výběh po výběhu. Každý výběh ti dá písmeno kódu od hlavní brány.',
+    mid:'Polovina zvířat je zpátky. Ale kde jsou opice?', sign:'The Zoo Keeper',
+    rooms:[['🦁', 'Lví výběh'], ['🐒', 'Opičí ostrov'], ['🐧', 'Tučňáci'], ['🦒', 'Savana'], ['🦘', 'Klokani'], ['🐍', 'Pavilon plazů'], ['🦜', 'Voliéra'], ['🦩', 'Plameňáci'], ['🐘', 'Sloni'], ['🐢', 'Želvy'], ['🐻', 'Medvědí skála'], ['🦉', 'Noční pavilon'], ['🐬', 'Akvárium'], ['🐐', 'Dětská zoo'], ['🦓', 'Zebry']],
     final:['🎟️', 'Hlavní brána zoo'], win:'Všechna zvířata jsou zpátky a zoo je zamčená. Výborně!'},
+  {id:'temple', icon:'🐆', title:'Chrám zlatého jaguára', bg:['#fef3c7', '#fcd98a'], intro:'Hluboko v džungli stojí zapomenutý chrám. Kdo projde všemi jeho komnatami, otevře síň zlatého jaguára. Každá komnata ti dá jedno písmeno hesla.',
+    mid:'Pochodně v chrámu se samy rozsvítily. Jsi na správné cestě!', sign:'Doktorka Lia',
+    rooms:[['🛶', 'Řeka'], ['🌉', 'Liánový most'], ['🌊', 'Vodopád'], ['🚪', 'Brána chrámu'], ['🐍', 'Hadí síň'], ['🗿', 'Kamenná hlava'], ['🕳️', 'Tajná chodba'], ['🪤', 'Síň pastí'], ['☀️', 'Sluneční hodiny'], ['🪜', 'Kamenné schody'], ['💧', 'Posvátná studna'], ['🦇', 'Netopýří jeskyně'], ['⭐', 'Hvězdná mapa'], ['🔥', 'Síň pochodní'], ['👑', 'Trůnní komnata']],
+    final:['🐆', 'Zlatý jaguár'], win:'Zlatý jaguár se probudil a otevřel ti cestu ven!'},
+  {id:'polar', icon:'🐻‍❄️', title:'Polární expedice', bg:['#e0f2fe', '#bae6fd'], intro:'Tvoje expedice uvízla v ledu u severního pólu. Projdi tábor a okolí, oprav vysílačku a získej kód, kterým přivoláš záchranný vrtulník.',
+    mid:'Vítr trochu zeslábl a v dálce je vidět polární záře.', sign:'Captain Frost',
+    rooms:[['⛺', 'Základní tábor'], ['🧊', 'Ledovec'], ['🏠', 'Iglú'], ['🐧', 'Tučňácká kolonie'], ['🌌', 'Polární záře'], ['🕳️', 'Ledová jeskyně'], ['🐕', 'Psí spřežení'], ['🌡️', 'Meteostanice'], ['⛸️', 'Zamrzlé jezero'], ['🐻‍❄️', 'Medvědí stezka'], ['🌨️', 'Sněhová bouře'], ['🚢', 'Ledoborec'], ['🏔️', 'Ledový štít'], ['📻', 'Vysílačka'], ['🚩', 'Severní pól']],
+    final:['🚁', 'Záchranný vrtulník'], win:'Vrtulník přistál! Expedice je zachráněná.'},
+  {id:'choco', icon:'🍫', title:'Čokoládová továrna', bg:['#fdf2e9', '#f3d2b5'], intro:'Někdo ukradl tajný recept na nejlepší čokoládu na světě! Prohledej továrnu oddělení po oddělení. Každé ti dá písmeno kódu od trezoru s receptem.',
+    mid:'Je cítit karamel… Zloděj nechal stopy od čokolády!', sign:'Pan Kakao',
+    rooms:[['🚪', 'Vrátnice'], ['🌱', 'Kakaové pole'], ['⚙️', 'Mlýnek na boby'], ['⛲', 'Kakaová fontána'], ['🍬', 'Bonbonárna'], ['🍦', 'Zmrzlinárna'], ['🧪', 'Laboratoř chutí'], ['📦', 'Balírna'], ['🎂', 'Dortová dílna'], ['🍭', 'Lízátkový sad'], ['🍯', 'Karamelová jeskyně'], ['🛗', 'Nákladní výtah'], ['🏪', 'Sklad'], ['😋', 'Ochutnávárna'], ['🗄️', 'Kancelář ředitele']],
+    final:['📜', 'Tajný recept'], win:'Recept je zpátky! Továrna zase voní čokoládou.'},
+  {id:'circus', icon:'🎪', title:'Cirkus Hvězda', bg:['#ffe4e6', '#fecdd3'], intro:'Za hodinu začíná velké představení, ale někdo zamkl všechny vozy a zmizel klíč od manéže! Projdi cirkus a získej písmena kódu.',
+    mid:'Diváci už přicházejí. Orchestr ladí – ještě kousek!', sign:'Principál Bruno',
+    rooms:[['🎟️', 'Pokladna'], ['🎪', 'Šapitó'], ['🤡', 'Šatna klaunů'], ['🤹', 'Žonglérská dílna'], ['🐎', 'Stáje'], ['🎩', 'Vůz kouzelníka'], ['🍿', 'Stánek s popcornem'], ['🥁', 'Orchestr'], ['🎭', 'Zákulisí'], ['🚚', 'Vozy artistů'], ['🧗', 'Provazochodci'], ['💡', 'Osvětlovací věž'], ['🎈', 'Balónková dílna'], ['🤸', 'Trapéz'], ['⭐', 'Velká manéž']],
+    final:['🎉', 'Velké představení'], win:'Světla se rozsvítila a představení začíná. Bravo!'},
+  {id:'future', icon:'🤖', title:'Město budoucnosti', bg:['#cffafe', '#a5f3fc'], intro:'Hlavní počítač města Neo se zasekl a roboti dělají samé hlouposti! Obnov jednu čtvrť za druhou a získej kód k restartu města.',
+    mid:'Létající taxíky zase jezdí. Polovina města funguje!', sign:'Robot Bit',
+    rooms:[['🚇', 'Metro'], ['🤖', 'Robotí park'], ['🚕', 'Létající taxi'], ['🏭', 'Továrna'], ['🛍️', 'Nákupní centrum'], ['♻️', 'Recyklační centrum'], ['☀️', 'Solární farma'], ['🏥', 'Nemocnice'], ['🏫', 'Škola'], ['🏙️', 'Mrakodrap'], ['🌳', 'Zahrady na střechách'], ['🎮', 'Herní centrum'], ['💾', 'Datové centrum'], ['🏛️', 'Radnice'], ['🧠', 'Hlavní počítač']],
+    final:['🔄', 'Restart města'], win:'Město Neo zase funguje. Roboti ti tleskají!'},
+  {id:'ocean', icon:'🐠', title:'Podmořské království', bg:['#ccfbf1', '#99f6e4'], intro:'Z podmořského království zmizela kouzelná perla a moře se kalí. Projdi všechna místa pod hladinou a získej písmena hesla k perle.',
+    mid:'Delfíni ti ukazují cestu. Voda je zase čistší!', sign:'Královna Marina',
+    rooms:[['🪸', 'Korálový útes'], ['🐚', 'Mušlový palác'], ['🐙', 'Chobotnicova jeskyně'], ['🐢', 'Želví stezka'], ['⚓', 'Vrak lodi'], ['🌿', 'Řasový les'], ['🫧', 'Bublinkový sál'], ['🐬', 'Delfíní škola'], ['🪼', 'Medúzí zahrada'], ['🦀', 'Krabí trh'], ['🐡', 'Zátoka čtverzubců'], ['🌋', 'Teplé prameny'], ['🦈', 'Žraločí propast'], ['🐳', 'Velrybí píseň'], ['👑', 'Trůnní sál']],
+    final:['🦪', 'Kouzelná perla'], win:'Perla září a celé moře se zase třpytí!'},
 ];
 const M_THEMES_OLD = [
-  {id:'hack', icon:'💻', title:'System Lockdown', sub:'Hacker zamkl školní server', intro:'A hacker has locked the school server. Every system you restore gives you one letter of the master password. Unlock it before the time runs out!',
-    introCz:'Hacker zamkl školní server. Každý obnovený systém ti dá jedno písmeno hlavního hesla.', sign:'IT Department',
-    rooms:[['📧', 'Email server'], ['🗄️', 'Database'], ['🔥', 'Firewall'], ['📶', 'Wi-Fi router'], ['🎥', 'Security cameras'], ['🖨️', 'Printer room'], ['🧮', 'Grades system'], ['🛰️', 'Backup satellite'], ['🔐', 'Encryption key'], ['🧠', 'AI core']],
+  {id:'hack', icon:'💻', title:'System Lockdown', tint:'#1e2a4a', sub:'Hacker zamkl školní server', intro:'A hacker has locked the school server. Every system you restore gives you one letter of the master password. Unlock it before the time runs out!',
+    introCz:'Hacker zamkl školní server. Každý obnovený systém ti dá jedno písmeno hlavního hesla.', mid:'Half of the systems are back online. The hacker is still in the network…', sign:'IT Department',
+    rooms:[['📧', 'Email server'], ['🗄️', 'Database'], ['🔥', 'Firewall'], ['📶', 'Wi-Fi router'], ['🎥', 'Security cameras'], ['🗂️', 'File server'], ['🖨️', 'Printer room'], ['📱', 'School app'], ['🧮', 'Grades system'], ['🔊', 'PA system'], ['🚪', 'Smart doors'], ['☁️', 'Cloud storage'], ['🛰️', 'Backup satellite'], ['🔐', 'Encryption key'], ['🧠', 'AI core']],
     final:['🖥️', 'Master password'], win:'Access granted! The server is safe again.'},
-  {id:'lab', icon:'🧪', title:'Lab 7', sub:'Únik z laboratoře', intro:"Professor Grey's experiment went wrong and Lab 7 is in lockdown. Open every security door to collect the letters of the emergency code.",
-    introCz:'Pokus profesora Greye se nepovedl a laboratoř je zamčená. Každé dveře ti dají písmeno nouzového kódu.', sign:'Professor Grey',
-    rooms:[['🔬', 'Microscope room'], ['🧬', 'DNA lab'], ['❄️', 'Freezer'], ['☢️', 'Reactor'], ['🐁', 'Animal room'], ['💊', 'Pharmacy'], ['🧯', 'Safety room'], ['🖥️', 'Control room'], ['🚿', 'Decontamination'], ['🛗', 'Lift shaft']],
+  {id:'lab', icon:'🧪', title:'Lab 7', tint:'#12372a', sub:'Únik z laboratoře', intro:"Professor Grey's experiment went wrong and Lab 7 is in lockdown. Open every security door to collect the letters of the emergency code.",
+    introCz:'Pokus profesora Greye se nepovedl a laboratoř je zamčená. Každé dveře ti dají písmeno nouzového kódu.', mid:'The alarm is quieter now. You can see the exit sign at the end of the corridor.', sign:'Professor Grey',
+    rooms:[['🔬', 'Microscope room'], ['🧬', 'DNA lab'], ['🧫', 'Petri dish lab'], ['❄️', 'Freezer'], ['☢️', 'Reactor'], ['🐁', 'Animal room'], ['🧲', 'Magnet lab'], ['💊', 'Pharmacy'], ['🔋', 'Battery room'], ['🧯', 'Safety room'], ['🗄️', 'Records office'], ['🪟', 'Observation deck'], ['🖥️', 'Control room'], ['🚿', 'Decontamination'], ['🛗', 'Lift shaft']],
     final:['🚨', 'Emergency exit'], win:"You're out! The lab is safe."},
-  {id:'museum', icon:'🖼️', title:'The Museum Heist', sub:'Detektivní případ v muzeu', intro:"A famous painting has disappeared from the City Museum. Follow the clues room by room – each clue gives you one letter of the thief's code name.",
-    introCz:'Z muzea zmizel slavný obraz. Každá vyřešená stopa ti dá písmeno tajné přezdívky zloděje.', sign:'Inspector Black',
-    rooms:[['🏛️', 'Main hall'], ['🗿', 'Ancient Egypt'], ['⚔️', 'Knights room'], ['🦴', 'Dinosaur hall'], ['💎', 'Jewel room'], ['🎻', 'Music gallery'], ['📜', 'Archive'], ['🔭', 'Science wing'], ['🎨', 'Modern art'], ['🚪', 'Back door']],
+  {id:'museum', icon:'🖼️', title:'The Museum Heist', tint:'#3a2a14', sub:'Detektivní případ v muzeu', intro:"A famous painting has disappeared from the City Museum. Follow the clues room by room – each clue gives you one letter of the thief's code name.",
+    introCz:'Z muzea zmizel slavný obraz. Každá vyřešená stopa ti dá písmeno tajné přezdívky zloděje.', mid:'A security camera caught a shadow near the back door. You are getting closer!', sign:'Inspector Black',
+    rooms:[['🏛️', 'Main hall'], ['🗿', 'Ancient Egypt'], ['🏺', 'Greek pottery'], ['⚔️', 'Knights room'], ['🦴', 'Dinosaur hall'], ['💎', 'Jewel room'], ['🎻', 'Music gallery'], ['📸', 'Photo gallery'], ['📜', 'Archive'], ['🔭', 'Science wing'], ['🖌️', 'Restoration room'], ['🎨', 'Modern art'], ['🎥', 'CCTV office'], ['🛍️', 'Gift shop'], ['🚪', 'Back door']],
     final:['🕵️', 'Catch the thief'], win:'Case closed! The painting is back in the museum.'},
-  {id:'train', icon:'🚂', title:'Night Train', sub:'Ztracený pas v nočním vlaku', intro:"You're on the night train to Vienna and your passport is gone! Search the train carriage by carriage. Each one gives you a letter of the code for the safe where it's hidden.",
-    introCz:'Jedeš nočním vlakem a zmizel ti pas! Každý vagon ti dá písmeno kódu od trezoru, kde je schovaný.', sign:'The Conductor',
-    rooms:[['🎫', 'Ticket office'], ['🧳', 'Luggage van'], ['🍽️', 'Dining car'], ['🛏️', 'Sleeping car'], ['☕', 'Café'], ['🎻', 'First class'], ['🐕', 'Dog compartment'], ['📮', 'Post van'], ['🚦', 'Signal box'], ['🚂', 'Locomotive']],
+  {id:'train', icon:'🚂', title:'Night Train', tint:'#3a1f1f', sub:'Ztracený pas v nočním vlaku', intro:"You're on the night train to Vienna and your passport is gone! Search the train carriage by carriage. Each one gives you a letter of the code for the safe where it's hidden.",
+    introCz:'Jedeš nočním vlakem a zmizel ti pas! Každý vagon ti dá písmeno kódu od trezoru, kde je schovaný.', mid:'The conductor says the border is one hour away. Keep searching!', sign:'The Conductor',
+    rooms:[['🚉', 'Platform'], ['🎫', 'Ticket office'], ['🧳', 'Luggage van'], ['🍽️', 'Dining car'], ['🧑‍🍳', 'Kitchen'], ['🛏️', 'Sleeping car'], ['☕', 'Café'], ['🎒', 'Backpacker car'], ['🎻', 'First class'], ['🐕', 'Dog compartment'], ['🚻', 'Washrooms'], ['📮', 'Post van'], ['🪪', 'Passport control'], ['🚦', 'Signal box'], ['🚂', 'Locomotive']],
     final:['🛂', 'The passport safe'], win:'You found your passport just before the border!'},
-  {id:'sea', icon:'🌊', title:'Deep Sea Base', sub:'Podmořská základna', intro:'The underwater base Neptune is losing oxygen. Repair one section after another – each repair gives you a letter of the code for the escape submarine.',
-    introCz:'Podmořská základna ztrácí kyslík. Každá opravená sekce ti dá písmeno kódu k únikové ponorce.', sign:'Base Control',
-    rooms:[['🫧', 'Airlock'], ['🐙', 'Research tank'], ['🧭', 'Navigation'], ['🔦', 'Dark tunnel'], ['🦈', 'Shark window'], ['⚙️', 'Engine room'], ['🧊', 'Cold storage'], ['📻', 'Radio room'], ['💡', 'Power plant'], ['🛟', 'Rescue bay']],
+  {id:'sea', icon:'🌊', title:'Deep Sea Base', tint:'#0f2f44', sub:'Podmořská základna', intro:'The underwater base Neptune is losing oxygen. Repair one section after another – each repair gives you a letter of the code for the escape submarine.',
+    introCz:'Podmořská základna ztrácí kyslík. Každá opravená sekce ti dá písmeno kódu k únikové ponorce.', mid:'Oxygen level: 50 %. The escape submarine is ready – it only needs the code.', sign:'Base Control',
+    rooms:[['🫧', 'Airlock'], ['🐙', 'Research tank'], ['🐠', 'Coral lab'], ['🧭', 'Navigation'], ['🔦', 'Dark tunnel'], ['🦈', 'Shark window'], ['🛏️', 'Crew quarters'], ['⚙️', 'Engine room'], ['🍽️', 'Mess hall'], ['🧊', 'Cold storage'], ['🗺️', 'Sonar room'], ['📻', 'Radio room'], ['🧪', 'Water lab'], ['💡', 'Power plant'], ['🛟', 'Rescue bay']],
     final:['🛥️', 'Escape submarine'], win:'The submarine rises to the surface. Mission complete!'},
-  {id:'spy', icon:'🕵️', title:'Agent Academy', sub:'Závěrečná zkouška tajných agentů', intro:'Welcome to the final exam at the Agent Academy. Pass every test to collect the letters of the secret password – only real agents get out!',
-    introCz:'Závěrečná zkouška na akademii tajných agentů. Každý test ti dá písmeno tajného hesla.', sign:'Agent Zero',
-    rooms:[['🎯', 'Shooting range'], ['🧩', 'Code room'], ['🕶️', 'Disguise lab'], ['🛰️', 'Satellite room'], ['🚁', 'Helipad'], ['🔍', 'Evidence room'], ['🎙️', 'Radio training'], ['🗺️', 'Map room'], ['🥋', 'Training hall'], ['🗃️', 'Secret files']],
+  {id:'spy', icon:'🕵️', title:'Agent Academy', tint:'#26262e', sub:'Závěrečná zkouška tajných agentů', intro:'Welcome to the final exam at the Agent Academy. Pass every test to collect the letters of the secret password – only real agents get out!',
+    introCz:'Závěrečná zkouška na akademii tajných agentů. Každý test ti dá písmeno tajného hesla.', mid:'Agent Zero is watching your results. So far, so good.', sign:'Agent Zero',
+    rooms:[['🎯', 'Shooting range'], ['🧩', 'Code room'], ['🕶️', 'Disguise lab'], ['🧪', 'Gadget lab'], ['🛰️', 'Satellite room'], ['🚗', 'Driving simulator'], ['🚁', 'Helipad'], ['🔍', 'Evidence room'], ['🔐', 'Safe-cracking room'], ['🎙️', 'Radio training'], ['💬', 'Interview room'], ['🗺️', 'Map room'], ['📸', 'Surveillance van'], ['🥋', 'Training hall'], ['🗃️', 'Secret files']],
     final:['🏅', 'Graduation'], win:'Congratulations, Agent! You passed the final exam.'},
+  {id:'mars', icon:'🔴', title:'Mars Colony', tint:'#4a1d12', sub:'Kolonie na Marsu', intro:'A dust storm has damaged the first colony on Mars. Fix the colony section by section – each repair gives you a letter of the launch code for the return rocket.',
+    introCz:'Prachová bouře poškodila kolonii na Marsu. Každá oprava ti dá písmeno startovacího kódu rakety.', mid:'The storm is moving away. Mission Control on Earth can hear you again.', sign:'Mission Control',
+    rooms:[['🛬', 'Landing pad'], ['🏠', 'Habitat dome'], ['🌱', 'Greenhouse'], ['🚙', 'Rover garage'], ['⛏️', 'Ice mine'], ['🫁', 'Oxygen plant'], ['🩺', 'Med bay'], ['📡', 'Comms tower'], ['🌪️', 'Storm shelter'], ['☀️', 'Solar field'], ['🏜️', 'Canyon outpost'], ['💧', 'Water recycler'], ['🖥️', 'Mission control'], ['📦', 'Cargo bay'], ['🗼', 'Launch tower']],
+    final:['🚀', 'Return rocket'], win:'Lift-off! You are on your way back to Earth.'},
+  {id:'hotel', icon:'🏨', title:'The Grand Hotel', tint:'#2d1b3d', sub:'Záhada starého hotelu', intro:'Strange things are happening in the old Grand Hotel: doors lock by themselves and the lift goes to floors that do not exist. Solve the mystery room by room to find the code for the front door.',
+    introCz:'Ve starém hotelu se dějí podivné věci. Každá místnost ti dá písmeno kódu od hlavních dveří.', mid:'The piano in the ballroom stopped playing. Someone – or something – is listening.', sign:'The Night Manager',
+    rooms:[['🛎️', 'Reception'], ['🛗', 'Old lift'], ['🚪', 'Room 13'], ['💃', 'Ballroom'], ['🍳', 'Kitchen'], ['📚', 'Library'], ['🧺', 'Laundry'], ['🏊', 'Swimming pool'], ['🍷', 'Cellar'], ['🌃', 'Rooftop'], ['🧹', 'Staff corridor'], ['🗄️', "Manager's office"], ['🔥', 'Boiler room'], ['🕸️', 'Attic'], ['🛋️', 'Lobby']],
+    final:['🗝️', 'The front door'], win:'The front door opens and the sun is rising. You solved the mystery!'},
+  {id:'festival', icon:'🎸', title:'Festival Blackout', tint:'#3b1747', sub:'Výpadek na hudebním festivalu', intro:'An hour before the big concert, the power at the summer music festival goes out. Get every part of the festival working again – each one gives you a letter of the code for the main stage.',
+    introCz:'Hodinu před koncertem vypadl na festivalu proud. Každá opravená část ti dá písmeno kódu k hlavnímu pódiu.', mid:'The food trucks have power again. The crowd is getting louder!', sign:'Festival Crew',
+    rooms:[['🎫', 'Ticket gate'], ['🎤', 'Main stage'], ['🌮', 'Food trucks'], ['⛺', 'Campsite'], ['🎸', 'Backstage'], ['👕', 'Merch tent'], ['🎧', 'Silent disco'], ['🧢', 'Lost and found'], ['🩹', 'First aid'], ['💡', 'Light tower'], ['🚌', "Artists' bus"], ['⭐', 'VIP area'], ['♻️', 'Recycling point'], ['🅿️', 'Car park'], ['🎚️', 'Sound desk']],
+    final:['🎆', 'The headline show'], win:'The lights are on and the band is playing. What a night!'},
+  {id:'amazon', icon:'🌿', title:'Amazon Rescue', tint:'#123a1a', sub:'Záchranná akce v pralese', intro:'A small plane has landed in the middle of the rainforest and the radio is broken. Find your way through the jungle – each place gives you a letter of the radio code for the rescue team.',
+    introCz:'Malé letadlo nouzově přistálo v pralese. Každé místo ti dá písmeno kódu pro záchranáře.', mid:'You can hear a helicopter far away. Keep going!', sign:'Ranger Ana',
+    rooms:[['🛩️', 'Airstrip'], ['🛶', 'River boat'], ['🌉', 'Canopy bridge'], ['🏘️', 'Village'], ['🌿', 'Medicine hut'], ['🌊', 'Waterfall'], ['🐍', 'Snake swamp'], ['🏕️', 'Ranger station'], ['🗿', 'Ancient ruins'], ['🦇', 'Bat cave'], ['🐆', 'Jaguar trail'], ['🪢', 'Rope bridge'], ['🔥', 'Base camp'], ['📡', 'Radio tower'], ['🚁', 'Helicopter pad']],
+    final:['🆘', 'Rescue flight'], win:'The helicopter has landed. Everyone is safe!'},
+  {id:'news', icon:'📰', title:'Breaking News', tint:'#262f3f', sub:'Redakce před uzávěrkou', intro:'You are a young reporter at the City Daily. A fake story is spreading online and the newspaper must publish the truth before midnight. Check the facts desk by desk to get the password for the front page.',
+    introCz:'Jsi mladý reportér. Na internetu se šíří lež a noviny musí do půlnoci zveřejnit pravdu. Každé oddělení ti dá písmeno hesla.', mid:'The editor says: "Good work – but we still need more facts!"', sign:'The Editor',
+    rooms:[['🛎️', 'Reception'], ['📰', 'Newsroom'], ['📷', 'Photo desk'], ['⚽', 'Sports desk'], ['🗄️', 'Archive'], ['🎙️', 'Interview room'], ['✅', 'Fact-check desk'], ['📱', 'Social media team'], ['🌦️', 'Weather studio'], ['📺', 'TV studio'], ['☕', 'Café'], ['🖥️', 'Server room'], ['🖨️', 'Printing press'], ['🏙️', 'Roof terrace'], ['🪑', "Editor's office"]],
+    final:['🗞️', 'The front page'], win:'The true story is on the front page. Great reporting!'},
+  {id:'castaway', icon:'🏝️', title:'Castaway', tint:'#3a3212', sub:'Ztroskotání na ostrově', intro:'After a storm, you wake up on a desert island. Explore the island and collect what you need for a raft – every place gives you a letter of the code that opens the old sea chest.',
+    introCz:'Po bouři ses probudil(a) na pustém ostrově. Každé místo ti dá písmeno kódu od staré truhly.', mid:'You found fresh water and some rope. The raft is half ready.', sign:'Captain Reed',
+    rooms:[['🏖️', 'Beach'], ['🚢', 'Shipwreck'], ['🌴', 'Palm grove'], ['💧', 'Fresh water spring'], ['🪨', 'Cliffs'], ['🕳️', 'Cave'], ['🐠', 'Lagoon'], ['🌋', 'Volcano path'], ['🎋', 'Bamboo forest'], ['🔥', 'Signal fire'], ['🦀', 'Rock pools'], ['🗼', 'Old lighthouse'], ['⛰️', 'Hilltop'], ['🎣', 'Fishing spot'], ['🪵', 'Raft workshop']],
+    final:['🛶', 'The raft'], win:'The raft is in the water and a ship is on the horizon. You are going home!'},
 ];
-const missionTheme = (book, unit, variant = 'main') => { const lv = M_LEVEL[book], list = lv <= 2 ? M_THEMES_YOUNG : M_THEMES_OLD, off = {main:0, vocab:2, grammar:4}[variant] || 0; return list[(mHash(book + ':' + unit) + off) % list.length]; };
+const missionTheme = (book, unit, variant = 'main') => {
+  const list = M_LEVEL[book] <= 2 ? M_THEMES_YOUNG : M_THEMES_OLD, order = mShuf(list, mRng(mHash('themes:' + book)));
+  const vi = Math.max(0, ['main', 'vocab', 'grammar'].indexOf(variant));
+  return order[((unit + 1) * 3 + vi) % order.length];
+};
+/* barvy příběhu (pozadí mise i úvodní stránky) */
+const mThemeStyle = (th, old) => old ? (th.tint ? `background:radial-gradient(circle at 20% 0%,${th.tint},#0b1020 75%)` : '') : (th.bg ? `background:linear-gradient(${th.bg[0]},${th.bg[1]})` : '');
 
 /* ---------- typy stanovišť ---------- */
 const M_SKILL = {listen:['🔊', 'Poslech', 'Listening'], read:['📖', 'Čtení', 'Reading'], write:['✍️', 'Psaní', 'Writing'], grammar:['🧩', 'Gramatika', 'Grammar'], game:['🎮', 'Hra', 'Game']};
@@ -22253,7 +22354,7 @@ const M_TYPES = {
   mem:{skill:'game', cz:'Pexeso: najdi dvojice anglické slovo – význam.', en:'Memory: match the English words with their meanings.'},
   ciph:{skill:'game', cz:'Rozlušti šifru podle klíče a napiš slovo.', en:'Crack the code with the key and write the word.'},
   odd:{skill:'read', cz:'Které slovo do skupiny nepatří?', en:'Which word is the odd one out?'},
-  hang:{skill:'game', cz:'Zámek na slovo: háděj písmena, než dojdou pokusy.', en:'Word lock: guess the letters before you run out of tries.'},
+  hang:{skill:'game', cz:'Zámek na slovo: hádej písmena, než ti dojdou pokusy.', en:'Word lock: guess the letters before you run out of tries.'},
   spell:{skill:'listen', cz:'Poslechni si slovo a slož ho z písmen.', en:'Listen and build the word from the letters.'},
   wsearch:{skill:'game', cz:'Osmisměrka: najdi anglická slova. Klikni na první a poslední písmeno slova.', en:'Word search: find the English words. Click the first and the last letter.'},
   speed:{skill:'game', cz:'Rychlé kolo! Odpověz správně na dost otázek, než vyprší čas.', en:'Speed round! Get enough answers right before the time runs out.'},
@@ -22266,6 +22367,12 @@ const M_TYPES = {
   multi:{skill:'grammar', cz:'Korektor: označ všechny věty, ve kterých je chyba.', en:'Proofreader: tick every sentence that contains a mistake.'},
   defw:{skill:'write', cz:'Napiš slovo podle anglického vysvětlení.', en:'Write the word that matches the definition.'},
   sort:{skill:'read', cz:'Roztřiď slova do správných košíků.', en:'Sort the words into the right groups.'},
+  wbuild:{skill:'write', cz:'Z rozházených slov napiš celou větu.', en:'Write the whole sentence – put the words in the right order.'},
+  story:{skill:'write', cz:'Přečti si text a napiš do mezer správné tvary.', en:'Read the text and write the correct forms in the gaps.'},
+  cross:{skill:'write', cz:'Křížovka: napiš anglická slova podle nápovědy.', en:'Crossword: write the English words.'},
+  free:{skill:'write', cz:'Tvoje vlastní věty: napiš krátký text podle zadání.', en:'Your own writing: write a short text.'},
+  proof:{skill:'write', cz:'Jedno slovo ve větě je napsané s chybou. Napiš ho správně.', en:'One word in the sentence is misspelt. Write it correctly.'},
+  wfill:{skill:'write', cz:'Dopiš do věty chybějící slovo.', en:'Write the missing word in the sentence.'},
 };
 /* tři mise ke každé lekci: hlavní (všechno), slovíčková, gramatická */
 const M_VARIANTS = [
@@ -22273,26 +22380,28 @@ const M_VARIANTS = [
   {id:'vocab', icon:'🔤', name:'Slovíčková mise', short:'slovíčka lekce – poslech, pravopis, minihry'},
   {id:'grammar', icon:'🧩', name:'Gramatická mise', short:'gramatika lekce – věty, chyby, tvary'},
 ];
-/* Odstupňování: 5. třída = hry, obrázky, výběr; 6.–7. = víc psaní a poslechu; 8. = bez dětských her, chat, šifry, korektor;
-   9. = „zkouškové“ úkoly (doplňování podle začátků slov, přepis nahrávky, definice, korektor, chat). */
+/* Odstupňování: 5. třída = hry, obrázky, výběr, první psaní vět; 6.–7. = víc psaní a poslechu; 8. = bez dětských her, chat, šifry, korektor;
+   9. = „zkouškové“ úkoly (doplňování podle začátků slov, přepis nahrávky, definice, korektor, chat).
+   Každá mise končí vlastním krátkým textem žáka (učitel ho uvidí v přehledu). */
 const M_PLANS = {
-  main:{1:['lpick', 'trans', 'mem', 'gch', 'tf', 'anag', 'dict', 'build'],
-    2:['lpick', 'gch', 'msg', 'odd', 'dict', 'hang', 'build', 'lsent', 'trans'],
-    3:['lsent', 'chat', 'form', 'dict', 'ciph', 'ctest', 'fix', 'halves', 'trans'],
-    4:['chat', 'dsent', 'fix', 'defw', 'ctest', 'multi', 'form', 'halves', 'speed', 'trans']},
-  vocab:{1:['lpick', 'mem', 'sort', 'spell', 'hang', 'odd', 'anag', 'wsearch'],
-    2:['lpick', 'odd', 'dict', 'sort', 'msg', 'hang', 'trans', 'wsearch', 'speed'],
-    3:['def', 'dict', 'ctest', 'odd', 'ciph', 'msg', 'speed', 'defw', 'trans'],
-    4:['defw', 'ctest', 'dict', 'odd', 'ciph', 'msg', 'speed', 'def', 'trans', 'dsent']},
-  grammar:{1:['gch', 'tf', 'build', 'rcor', 'halves', 'gch', 'speed', 'build'],
-    2:['gch', 'tf', 'build', 'lsent', 'halves', 'rcor', 'fix', 'speed', 'gch'],
-    3:['chat', 'fix', 'form', 'lsent', 'multi', 'build', 'tf', 'msgg', 'speed'],
-    4:['msgg', 'multi', 'form', 'dsent', 'chat', 'fix', 'halves', 'build', 'speed', 'fix']},
+  main:{1:['lpick', 'trans', 'mem', 'gch', 'wfill', 'anag', 'dict', 'build', 'cross', 'tf', 'spell', 'wbuild', 'free'],
+    2:['lpick', 'gch', 'msg', 'wfill', 'dict', 'odd', 'cross', 'build', 'lsent', 'story', 'hang', 'wbuild', 'proof', 'dsent', 'free'],
+    3:['lsent', 'chat', 'form', 'dict', 'story', 'ciph', 'ctest', 'fix', 'cross', 'halves', 'wbuild', 'proof', 'dsent', 'free'],
+    4:['chat', 'dsent', 'fix', 'defw', 'story', 'ctest', 'multi', 'form', 'cross', 'halves', 'wbuild', 'proof', 'speed', 'free']},
+  vocab:{1:['lpick', 'mem', 'sort', 'spell', 'wfill', 'hang', 'odd', 'anag', 'cross', 'wsearch', 'trans', 'dict', 'free'],
+    2:['lpick', 'odd', 'dict', 'sort', 'wfill', 'msg', 'hang', 'cross', 'trans', 'proof', 'wsearch', 'speed', 'anag', 'free'],
+    3:['def', 'dict', 'ctest', 'odd', 'wfill', 'ciph', 'msg', 'cross', 'proof', 'speed', 'defw', 'trans', 'free'],
+    4:['defw', 'ctest', 'dict', 'odd', 'cross', 'ciph', 'msg', 'proof', 'speed', 'def', 'wfill', 'trans', 'dsent', 'free']},
+  grammar:{1:['gch', 'tf', 'build', 'rcor', 'wbuild', 'halves', 'gch', 'story', 'speed', 'build', 'wbuild', 'free'],
+    2:['gch', 'tf', 'build', 'lsent', 'story', 'halves', 'rcor', 'wbuild', 'fix', 'speed', 'form', 'dsent', 'gch', 'free'],
+    3:['chat', 'fix', 'form', 'lsent', 'story', 'multi', 'wbuild', 'build', 'tf', 'msgg', 'dsent', 'speed', 'free'],
+    4:['msgg', 'multi', 'form', 'dsent', 'story', 'chat', 'fix', 'wbuild', 'halves', 'build', 'speed', 'fix', 'free']},
 };
 /* dětské hry starším nedáváme ani jako náhradu */
 const M_KIDS_ONLY = ['mem', 'wsearch', 'hang', 'sort', 'spell'];
-const M_COMPOSITE = ['msg', 'msgg', 'mem', 'wsearch', 'speed', 'halves', 'chat', 'ctest', 'sort'];
-const M_FALLBACK = {chat:['msgg', 'gch'], ctest:['msg', 'defw', 'trans'], dsent:['lsent', 'dict'], multi:['rcor', 'tf'], defw:['def', 'trans'], sort:['odd', 'lpick'],
+const M_COMPOSITE = ['msg', 'msgg', 'mem', 'wsearch', 'speed', 'halves', 'chat', 'ctest', 'sort', 'story', 'cross', 'free'];
+const M_FALLBACK = {wbuild:['build', 'dsent', 'gch'], story:['msgg', 'form', 'gch'], cross:['trans', 'anag', 'dict'], free:['wbuild', 'trans'], proof:['fix', 'trans', 'anag'], wfill:['trans', 'dict'],
+  chat:['msgg', 'gch'], ctest:['msg', 'defw', 'trans'], dsent:['lsent', 'dict'], multi:['rcor', 'tf'], defw:['def', 'trans'], sort:['odd', 'lpick'],
   odd:['lpick', 'trans'], hang:['anag', 'trans'], spell:['dict', 'anag'], wsearch:['mem', 'anag'], speed:['mem', 'gch', 'lpick'], tf:['gch', 'rcor'], halves:['rcor', 'gch'], msgg:['rcor', 'gch'],
   msg:['rcor', 'gch', 'def'], def:['rcor', 'lpick'], rcor:['gch', 'def'], lsent:['lpick', 'dict'], form:['gch', 'fix'], fix:['gch', 'rcor'], build:['gch', 'anag'],
   anag:['trans', 'ciph'], ciph:['anag', 'trans'], mem:['lpick', 'anag'], gch:['rcor', 'lpick'], lpick:['dict', 'trans'], dict:['lpick', 'trans'], trans:['anag', 'lpick']};
@@ -22305,24 +22414,123 @@ function missionUnits(book){
   return [...us].sort((a, b) => a - b).filter(u => missionData(book, u).ok);
 }
 const M_DATA_CACHE = new Map();
+/* ---------- jen gramatika, kterou už žáci probrali ----------
+   Ve větě se rozpozná použitá gramatika; věta projde jen tehdy, když odpovídající téma
+   patří k dřívější (nebo této) lekci téže řady učebnic, případně k Happy Street. */
+const M_PP = '(?:been|done|seen|gone|eaten|written|taken|given|made|found|bought|read|left|met|lost|won|broken|spoken|known|flown|driven|ridden|swum|drunk|forgotten|chosen|fallen|sung|begun|come|run|told|said|heard|sent|built|caught|taught|thought|brought|felt|kept|slept|spent|stood|understood|worn|grown|thrown|drawn|shown|stolen|woken|become|hidden|bitten|beaten|forgiven|ridden|risen|shaken|sold|paid|put|cut|hit|let|set|shut|[a-z]+ed)';
+const M_FEATURES = [
+  {re:new RegExp(`\\b(?:have|has|'ve|haven't|hasn't)\\s+(?:not\\s+|never\\s+|ever\\s+|just\\s+|already\\s+|always\\s+|recently\\s+)*${M_PP}\\b`, 'i'), need:['g-presperfect', 'g-perfectpast', 'g-justyet', 'g-ppcont']},
+  {re:/\b(?:he|she|it|who|what|everyone|nobody)'s\s+(?:never|just|already|ever|been|gone)\b/i, need:['g-presperfect', 'g-perfectpast', 'g-justyet']},
+  {re:new RegExp(`\\b(?:have|has|haven't|hasn't)\\s+(?:i|you|he|she|it|we|they|your\\s+\\w+|my\\s+\\w+|the\\s+\\w+|\\w+)\\s+(?:ever\\s+|never\\s+|just\\s+|already\\s+|yet\\s+)*${M_PP}\\b`, 'i'), need:['g-presperfect', 'g-perfectpast', 'g-justyet', 'g-ppcont']},
+  {re:/\b(?:have|has|'ve|'s)\s+been\s+\w+ing\b/i, need:['g-ppcont']},
+  {re:new RegExp(`\\b(?:had|'d)\\s+(?:not\\s+|never\\s+|just\\s+|already\\s+)*(?:${M_PP.slice(3, -1)}|had)\\b`, 'i'), need:['g-pastperfect', 'g-thirdcond']},
+  {re:new RegExp(`\\b(?:would|could|might|should|must|can't|couldn't|wouldn't|shouldn't|mightn't|'d)\\s+have\\s+(?:been|${M_PP.slice(3, -1)})\\b`, 'i'), need:['g-thirdcond', 'g-deduction', 'g-pastmodals']},
+  {re:/\bif\b[^.?!]*\b(?:would|'d)\b(?!\s+(?:like|love|prefer|rather))|\b(?:would|'d)\b(?!\s+(?:like|love|prefer|rather))[^.?!]*\bif\b/i, need:['g-conditionals', 'g-thirdcond']},
+  {re:/\b(?:is|are|was|were|been|be|being)\s+\w+(?:ed|en|ght|wn|ne|de|lt|ld|nt)\s+by\b/i, need:['g-passive']},
+  {re:/\bused to\b|\buse to\b/i, need:['g-usedto']},
+  {re:/\bwill\s+(?:be\s+\w+ing|have\s+\w+)\b|'ll\s+be\s+\w+ing\b/i, need:['g-futcont']},
+  {re:/\b(?:was|were|wasn't|weren't)\s+(?:\w+ly\s+)?(?!(?:boring|interesting|exciting|amazing|surprising|relaxing|tiring|frightening|disappointing|annoying|embarrassing|confusing|shocking|terrifying|fascinating|charming|missing|nothing|something|anything|everything|morning|evening|amusing|astonishing|worrying|thrilling|refreshing|satisfying|depressing|challenging|entertaining|welcoming|freezing|boiling|loving|caring|outstanding|willing)\b)\w+ing\b/i, need:['g-pastcont']},
+  {re:/\bwill\b|'ll\b|\bwon't\b|\bshall\b/i, need:['g-future', 'g-conditionals', 'g-futcont']},
+  {re:/\bgoing to\b/i, need:['g-goingto', 'g-future']},
+  {re:/\b(?:was|were|wasn't|weren't|did|didn't)\b|\byesterday\b|\blast (?:night|week|weekend|month|year|summer|winter|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b|\bago\b/i, need:['g-wasware', 'g-pastsimple', 'g-pastq', 'k-past']},
+  {re:/\b(?:said|told|asked)\s+(?:me|him|her|us|them)?\s*(?:that|if|whether|to)\b/i, need:['g-reported']},
+  {re:/\b(?:might|may)\b/i, need:['g-might', 'g-deduction']},
+  {re:/\bshould(?:n't)?\b/i, need:['g-should', 'g-must', 'g-suggestions']},
+];
+const M_KNOWN_CACHE = new Map();
+function missionKnown(book, unit){
+  const key = book + ':' + unit; if (M_KNOWN_CACHE.has(key)) return M_KNOWN_CACHE.get(key);
+  const ser = book[0], n = +book.slice(1), known = new Set();
+  GRAMMAR.forEach(t => t.maps.forEach(m => { const ms = m.book[0], mn = +m.book.slice(1);
+    if (ms === 'H' || (ms === ser && (mn < n || (mn === n && m.unit <= unit)))) known.add(t.id); }));
+  M_KNOWN_CACHE.set(key, known);
+  return known;
+}
+/* je věta na úrovni žáků této lekce? (kontroluje se celá věta i se správnou odpovědí) */
+function mLevelOk(text, known){
+  const s = String(text).replace(/[’`]/g, "'");
+  return M_FEATURES.every(f => !f.re.test(s) || f.need.some(id => known.has(id)));
+}
+const mQLevelOk = (q, known) => mLevelOk(fillSentence(q, q.o[0]), known);
 /* „významová“ témata (Family, Countries…), ne části lekce (3A, Reading, Revision…) */
 const M_SEM_BAD = /^(\d[A-E]\b|Culture|Revision|Reading|English Across|Phrases|Introduction|Starter|Project|Your |Possessive|Everyday|Extra|Words|Grammar|Unit |Useful|Expressions|Phrasal|Collocations|Word )/i;
 function mSemGroups(topics){ return topics.filter(t => !M_SEM_BAD.test(t.name)).map(t => ({name:t.name, words:t.words.filter(w => mWordOk(w) && w.cz)})).filter(g => g.words.length >= 4); }
 function missionData(book, unit){
   const key = book + ':' + unit; if (M_DATA_CACHE.has(key)) return M_DATA_CACHE.get(key);
   const seen = new Set(), words = [], gseen = new Set(), gq = [];
-  const addW = u => VOCAB.filter(t => t.maps.some(m => m.book === book && m.unit === u)).forEach(t => t.words.forEach(w => { const k = first(w.en).toLowerCase(); if (!seen.has(k) && w.cz){ seen.add(k); words.push(w); } }));
-  const addG = u => GRAMMAR.filter(t => t.maps.some(m => m.book === book && m.unit === u)).forEach(t => t.q.forEach(q => { if (q.s.includes('___') && !gseen.has(q.s)){ gseen.add(q.s); gq.push({...q, topic:q.topic || t.name}); } }));
-  addW(unit); addG(unit);
+  const knownW = missionKnown(book, unit);
+  const addW = (u, bk = book) => VOCAB.filter(t => t.maps.some(m => m.book === bk && m.unit === u)).forEach(t => t.words.forEach(w => { const k = first(w.en).toLowerCase(); if (!seen.has(k) && w.cz){ seen.add(k);
+    const ctxOk = w.ctx && mLevelOk(w.ctx.replace('___', first(w.en)), knownW); words.push(ctxOk || !w.ctx ? w : {...w, ctx:''}); } }));
+  const known = missionKnown(book, unit);
+  const addG = (bk, u) => GRAMMAR.filter(t => t.maps.some(m => m.book === bk && m.unit === u)).forEach(t => t.q.forEach(q => { if (q.s.includes('___') && !gseen.has(q.s) && mQLevelOk(q, known)){ gseen.add(q.s); gq.push({...q, topic:q.topic || t.name}); } }));
+  addW(unit); addG(book, unit);
   const gnames = GRAMMAR.filter(t => t.maps.some(m => m.book === book && m.unit === unit)).map(t => t.name);
   // málo látky (např. úvodní lekce) → doplníme z předchozí lekce
-  if (words.filter(mWordOk).length < 14) addW(unit - 1);
-  if (gq.length < 20) addG(unit - 1);
-  if (gq.length < 20) addG(unit + 1);
+  for (let u = unit - 1; words.filter(mWordOk).length < 30 && u >= unit - 3 && u >= 0; u--) addW(u);
+  const prevB = book[0] + (+book.slice(1) - 1);
+  for (let u = 9; words.filter(mWordOk).length < 20 && u >= 0 && UNITS[prevB]; u--) addW(u, prevB);
+  // gramatika: jen z této a dřívějších lekcí (a předchozího dílu), aby nebylo nic neprobraného
+  for (let u = unit - 1; gq.length < 90 && u >= 0; u--) addG(book, u);
+  const prev = book[0] + (+book.slice(1) - 1);
+  for (let u = 9; gq.length < 90 && u >= 0 && UNITS[prev]; u--) addG(prev, u);
   const vtopics = VOCAB.filter(t => t.maps.some(m => m.book === book && m.unit === unit));
   const d = {book, unit, title:(UNITS[book] || [])[unit] || ('Unit ' + unit), words, gq, gnames, vnames:vtopics.map(t => t.name), sem:mSemGroups(vtopics), ok:words.filter(mWordOk).length >= 10 && gq.length >= 12};
   M_DATA_CACHE.set(key, d);
   return d;
+}
+
+
+/* překlep pro korekturu: zdvojené / vynechané / prohozené písmeno nebo záměna samohlásky */
+function mMisspell(w, r){
+  const ops = [
+    x => { const i = 1 + Math.floor(r() * (x.length - 2)); return x.slice(0, i) + x[i] + x.slice(i); },
+    x => { const i = 1 + Math.floor(r() * (x.length - 2)); return x.slice(0, i) + x.slice(i + 1); },
+    x => { const i = 1 + Math.floor(r() * (x.length - 3)); return x.slice(0, i) + x[i + 1] + x[i] + x.slice(i + 2); },
+    x => { const sw = {a:'e', e:'i', i:'e', o:'u', u:'o'}; const idx = [...x].map((c, i) => i > 0 && sw[c] ? i : -1).filter(i => i > 0); if (!idx.length) return x; const i = idx[Math.floor(r() * idx.length)]; return x.slice(0, i) + sw[x[i]] + x.slice(i + 1); },
+  ];
+  for (let g = 0; g < 10; g++){ const b = ops[Math.floor(r() * ops.length)](w); if (b && b !== w && b.toLowerCase() !== w.toLowerCase()) return b; }
+  return null;
+}
+/* jednoduchá křížovka: slova se kříží, nesmí se dotýkat bokem */
+function mCrossword(items, want, r){
+  const best = {res:null};
+  for (let attempt = 0; attempt < 6; attempt++){
+    const list = attempt ? mShuf(items, r) : [...items].sort((a, b) => b.a.length - a.a.length);
+    const g = new Map(), placed = [], K = (y, x) => y + ',' + x;
+    const can = (a, y, x, d) => {
+      const [dy, dx] = d ? [1, 0] : [0, 1]; let cross = 0;
+      if (g.has(K(y - dy, x - dx)) || g.has(K(y + dy * a.length, x + dx * a.length))) return -1;
+      for (let k = 0; k < a.length; k++){
+        const yy = y + dy * k, xx = x + dx * k, c = g.get(K(yy, xx));
+        if (c){ if (c.ch !== a[k] || c.dir.has(d)) return -1; cross++; continue; }
+        if (g.has(K(yy + dx, xx + dy)) || g.has(K(yy - dx, xx - dy))) return -1;
+      }
+      return cross;
+    };
+    const put = (it, y, x, d) => { const [dy, dx] = d ? [1, 0] : [0, 1]; for (let k = 0; k < it.a.length; k++){ const key = K(y + dy * k, x + dx * k); const c = g.get(key) || {ch:it.a[k], dir:new Set()}; c.dir.add(d); g.set(key, c); } placed.push({...it, y, x, d}); };
+    for (const it of list){
+      if (placed.length >= want) break;
+      if (placed.some(p => p.a === it.a)) continue;
+      if (!placed.length){ put(it, 0, 0, 0); continue; }
+      const opts = [];
+      g.forEach((c, key) => { const [cy, cx] = key.split(',').map(Number);
+        [...it.a].forEach((ch, i) => { if (ch !== c.ch) return; [0, 1].forEach(d => { if (c.dir.has(d)) return; const y = d ? cy - i : cy, x = d ? cx : cx - i, n = can(it.a, y, x, d); if (n > 0) opts.push([n, y, x, d]); }); }); });
+      if (!opts.length) continue;
+      const mx = Math.max(...opts.map(o => o[0])), top = opts.filter(o => o[0] === mx), o = top[Math.floor(r() * top.length)];
+      put(it, o[1], o[2], o[3]);
+    }
+    const ys = [...g.keys()].map(k => +k.split(',')[0]), xs = [...g.keys()].map(k => +k.split(',')[1]);
+    const h = Math.max(...ys) - Math.min(...ys) + 1, w = Math.max(...xs) - Math.min(...xs) + 1;
+    if (h > 13 || w > 15) continue;
+    if (!best.res || placed.length > best.res.placed.length) best.res = {placed, y0:Math.min(...ys), x0:Math.min(...xs), h, w};
+    if (placed.length >= want) break;
+  }
+  if (!best.res) return null;
+  const {placed, y0, x0, h, w} = best.res;
+  const words = placed.map(p => ({a:p.a, clue:p.clue, y:p.y - y0, x:p.x - x0, d:p.d})).sort((a, b) => a.y - b.y || a.x - b.x);
+  let num = 0; const nums = new Map();
+  words.forEach(wd => { const key = wd.y + ',' + wd.x; if (!nums.has(key)) nums.set(key, ++num); wd.n = nums.get(key); });
+  return {h, w, words};
 }
 
 /* ---------- generování plánu mise (čistá data) ---------- */
@@ -22335,7 +22543,9 @@ function missionPlan(book, unit, seed, variant = 'main'){
     const out = [...mShuf(fresh, r), ...mShuf(old, r)].slice(0, n); out.forEach(w => usedW.add(first(w.en))); return out; };
   const takeQ = (n, f = () => true) => { const pool = D.gq.filter(f); const fresh = pool.filter(q => !usedQ.has(q.s)), old = pool.filter(q => usedQ.has(q.s));
     const out = [...mShuf(fresh, r), ...mShuf(old, r)].slice(0, n); out.forEach(q => usedQ.add(q.s)); return out; };
-  const others = (w, n, f = () => true) => mPick(W.filter(x => first(x.en) !== first(w.en) && x.cz !== w.cz && f(x)), n, r);
+  const others = (w, n, f = () => true) => { const out = [], cz = new Set([czp(w).toLowerCase()]);
+    for (const x of mShuf(W.filter(x => first(x.en) !== first(w.en) && f(x)), r)){ if (out.length >= n) break; const k = czp(x).toLowerCase(); if (cz.has(k) || out.some(o => first(o.en) === first(x.en))) continue; cz.add(k); out.push(x); }
+    return out; };
   const pat = (ans, lvl) => lvl === 1 ? ans.split('').map((c, i) => i === 0 || c === ' ' || c === '-' ? c : '_').join(' ') : lvl === 2 ? ans.split('').map(c => c === ' ' || c === '-' ? c : '_').join(' ') : '';
   const sayable = q => !isPicHint(sentenceParts(q).hint);
   const cleanS = q => { const p = sentenceParts(q); return {before:p.before, after:p.after, hint:p.hint && !isPicHint(p.hint) ? p.hint : ''}; };
@@ -22487,6 +22697,56 @@ function missionPlan(book, unit, seed, variant = 'main'){
         const all = mShuf([...letters, ...extra], r), syms = mPick(SYM, all.length, r), key = all.map((c, i) => [syms[i], c]);
         const map = Object.fromEntries(key.map(([s, c]) => [c, s]));
         return {k:'ciph', code:a.split('').map(c => map[c]), key:key.sort((x, y) => x[1].localeCompare(y[1])), ans:a, cz:czp(w)}; }); },
+
+    /* ---- psaní celých vět a textů (v34) ---- */
+    wbuild:() => takeQ(lv <= 1 ? 3 : 4, q => qOK.build(q) && fillSentence(q, q.o[0]).split(' ').length >= 4 && fillSentence(q, q.o[0]).split(' ').length <= (lv <= 2 ? 8 : 11)).map(q => {
+      const toks = fillSentence(q, q.o[0]).replace(/[.!?]+$/, '').split(' '), end = (fillSentence(q, q.o[0]).match(/[.!?]+$/) || ['.'])[0];
+      let sh = toks; for (let g = 0; g < 8 && sh.join(' ') === toks.join(' '); g++) sh = mShuf(toks, r);
+      return {k:'wbuild', toks, sh, end, ans:toks.join(' ') + end, e:q.e}; }),
+    story:() => {
+      const n = lv <= 1 ? 4 : lv === 2 ? 5 : 6;
+      let qs = takeQ(n, q => qOK.form(q) && sayable(q) && fillSentence(q, q.o[0]).split(' ').length <= 14);
+      if (qs.length >= Math.min(4, n)) return [{k:'story', typed:true, lines:qs.map(q => { const p = cleanS(q); return {pre:p.before, post:p.after, hint:p.hint, ans:q.o[0], e:q.e}; }), sign:th.sign}];
+      qs.forEach(q => usedQ.delete(q.s));
+      qs = takeQ(n, q => q.o.length >= 2 && sayable(q) && !q.o.includes('—') && q.o[0].split(' ').length <= 3 && fillSentence(q, q.o[0]).split(' ').length <= 14);
+      if (qs.length < 4) return [];
+      const bank = mShuf([...new Set([...qs.map(q => q.o[0]), ...mPick(qs.flatMap(q => q.o.slice(1)).filter(x => !qs.some(q => norm(q.o[0]) === norm(x))), lv <= 2 ? 2 : 3, r)])], r);
+      return [{k:'story', typed:false, bank, lines:qs.map(q => { const p = cleanS(q); return {pre:p.before, post:p.after, hint:p.hint, ans:q.o[0], e:q.e}; }), sign:th.sign}];
+    },
+    wfill:() => takeW(nT, w => w.ctx && w.ctx.includes('___') && /^[a-z][a-z' -]{1,14}$/i.test(first(w.en))).map(w => { const [pre, post = ''] = w.ctx.split('___'), a = first(w.en);
+      return {k:'wfill', pre, post, ans:w.en, cz:czp(w), pat:lv <= 2 ? pat(a, 1) : lv === 3 ? a[0] + ' …' : ''}; }),
+    proof:() => {
+      const out = [], lex = new Set(W.map(w => first(w.en).toLowerCase()));
+      const cands = mShuf([
+        ...W.filter(w => w.ctx && w.ctx.includes('___') && /^[a-z]{4,11}$/i.test(first(w.en))).map(w => ({s:w.ctx.replace('___', first(w.en)), w:first(w.en)})),
+        ...D.gq.filter(q => sayable(q) && q.o[0] !== '—').map(q => { const s = fillSentence(q, q.o[0]); const ws = s.split(' ').map(x => x.replace(/[^a-z]/gi, '')).filter((x, i) => /^[a-z]{5,11}$/.test(x)); return ws.length ? {s, w:ws[Math.floor(r() * ws.length)]} : null; }).filter(Boolean)], r);
+      const seenS = new Set();
+      for (const c of cands){
+        if (out.length >= (lv <= 2 ? 4 : 5)) break;
+        if (seenS.has(c.s) || c.s.split(' ').length > 14) continue;
+        const bad = mMisspell(c.w, r);
+        if (!bad || lex.has(bad.toLowerCase())) continue;
+        const re = new RegExp('\\b' + c.w + '\\b'); if (!re.test(c.s)) continue;
+        const [pre, ...rest] = c.s.split(re); seenS.add(c.s);
+        out.push({k:'proof', pre, post:rest.join(c.w), bad, ans:c.w, hl:lv <= 2});
+      }
+      return out;
+    },
+    cross:() => {
+      const n = lv <= 1 ? 5 : lv === 2 ? 6 : 7;
+      const ws = takeW(n + 6, w => /^[a-z]{3,10}$/i.test(first(w.en)) && !!w.cz);
+      const cw = mCrossword(ws.map(w => ({a:first(w.en).toUpperCase(), clue:lv >= 4 && w.def ? w.def : czp(w), w})), n, r);
+      if (!cw || cw.words.length < 4) return [];
+      return [{k:'cross', ...cw}];
+    },
+    free:() => {
+      const nS = [0, 2, 3, 4, 5][lv], need = variant === 'grammar' ? 2 : [0, 2, 3, 3, 4][lv];
+      const pool = W.filter(w => /^[a-z]{3,12}$/i.test(first(w.en)) && w.cz);
+      const ws = mPick(pool.filter(w => !usedW.has(first(w.en))).length >= 6 ? pool.filter(w => !usedW.has(first(w.en))) : pool, 6, r);
+      if (ws.length < need + 2) return [];
+      const topic = variant !== 'grammar' && D.sem.length ? D.sem[Math.floor(r() * D.sem.length)].name : D.title;
+      return [{k:'free', topic, gram:variant !== 'vocab' && lv >= 2 ? (D.gnames[0] || '') : '', words:ws.map(w => ({w:first(w.en), cz:czp(w)})), need, nS, minW:lv <= 1 ? 3 : lv === 2 ? 4 : 5}];
+    },
   };
   const order = M_PLANS[variant][lv], stations = [];
   let prev = null;
@@ -22494,6 +22754,7 @@ function missionPlan(book, unit, seed, variant = 'main'){
     const tries = [type, ...(M_FALLBACK[type] || [])].filter(t => lv <= 2 || !M_KIDS_ONLY.includes(t));
     let tasks = [], used = null;
     const enough = (t, ts) => ts.length >= (M_COMPOSITE.includes(t) ? 1 : (t === 'hang' || t === 'ciph') ? 2 : 3);
+    /* „free“ (vlastní text) patří vždy na konec */
     for (const pass of [0, 1]){
       for (const t of tries){ if (pass === 0 && t === prev) continue; tasks = gen[t]() || []; if (enough(t, tasks)){ used = t; break; } }
       if (used) break;
@@ -22536,6 +22797,12 @@ function mItem(t){
     case 'chat': return {item:'Chat', ans:''};
     case 'ctest': return {item:'Text se začátky slov', ans:''};
     case 'sort': return {item:'Košíky', ans:''};
+    case 'wbuild': return {item:'✍️ ' + t.sh.join(' / '), ans:t.ans};
+    case 'wfill': return {item:(t.pre + '___' + t.post).replace(/\s+/g, ' ').trim() + ` (${t.cz})`, ans:first(t.ans)};
+    case 'proof': return {item:(t.pre + t.bad + t.post).replace(/\s+/g, ' ').trim(), ans:t.ans};
+    case 'story': return {item:'Text s mezerami', ans:''};
+    case 'cross': return {item:'Křížovka', ans:''};
+    case 'free': return {item:'✍️ Vlastní text: ' + t.topic, ans:''};
     default: return {item:t.k, ans:''};
   }
 }
@@ -22678,7 +22945,7 @@ const M_RENDER = {
 /* „Na co se zaměřit“ pro žáka na konci mise */
 function mFocusList(errs, T){
   const seen = new Map();
-  errs.filter(e => e.kind !== 'hint').forEach(e => { const k = e.item + '|' + e.ans; if (!seen.has(k)) seen.set(k, e); });
+  errs.filter(mIsErr).forEach(e => { const k = e.item + '|' + e.ans; if (!seen.has(k)) seen.set(k, e); });
   const list = [...seen.values()].slice(0, 10);
   if (!list.length) return el('p', {class:'ms-perfect', text:T('Žádné chyby – skvělá práce! 🎉', 'No mistakes – great job! 🎉')});
   return el('div', {class:'ms-focus'}, el('h3', {text:T('🎯 Na co se zaměřit', '🎯 What to practise')}),
@@ -22862,6 +23129,128 @@ Object.assign(M_RENDER, {
   },
 });
 
+
+/* ---------- psaní vět a textů (v34) ---------- */
+const mIsErr = e => !e.kind || e.kind === 'err';
+const M_TEXT_SOFT = new Set(['die', 'kill', 'ss', 'pic', 'sra', 'osel', 'opice', 'prase', 'krava', 'dobytek', 'blb', 'gay', 'tit', 'damn', 'crap', 'hoe', 'jeb', 'prd', 'zid', 'zide', 'srac', 'srat', 'vul', 'cum', 'anal']);
+function mTextBad(txt){
+  const n = nameNormalize(txt), spaced = ' ' + n.replace(/[^a-z]+/g, ' ').trim() + ' ';
+  if (NAME_BAD_ROOTS.some(root => spaced.includes(nameNormalize(root)))) return true;
+  const words = new Set(spaced.trim().split(' '));
+  return [...NAME_BAD_WORDS].some(w => !M_TEXT_SOFT.has(w) && words.has(nameNormalize(w)));
+}
+Object.assign(M_RENDER, {
+  wbuild(box, A, t){
+    box.append(el('div', {class:'ms-chips static'}, t.sh.map(w => el('span', {class:'ms-chip', text:w})), el('span', {class:'ms-chip end', text:t.end})),
+      el('div', {class:'note', text:A.T('Napiš celou větu i s velkým písmenem na začátku a tečkou (otazníkem) na konci.', 'Type the whole sentence – capital letter at the start, full stop or question mark at the end.')}));
+    const target = mSentKey(t.ans).split(' ');
+    mTypeBox(box, A, t.ans, {wide:true, ph:A.T('napiš celou větu…', 'type the whole sentence…'), e:t.e,
+      check:v => mSentKey(v) === mSentKey(t.ans) && (A.lv <= 1 || /^[A-Z0-9"'‘“]/.test(v.trim())),
+      onWrong:v => { if (mSentKey(v) === mSentKey(t.ans)) return A.T('Slova sedí – ale věta začíná velkým písmenem.', 'The words are right – start with a capital letter.');
+        const got = mSentKey(v).split(' '), good = target.filter((w, i) => got[i] === w).length; return A.T(`Na správném místě je ${good} z ${target.length} slov.`, `${good} of ${target.length} words are in the right place.`); },
+      onOk:() => A.say(t.ans)});
+  },
+  wfill(box, A, t){
+    box.append(mSentence(t.pre, el('span', {class:'ms-blank', text:' _____ '}), t.post), el('div', {class:'ms-prompt', text:'(' + t.cz + ')'}), t.pat ? el('div', {class:'ms-pattern', text:t.pat}) : null);
+    mTypeBox(box, A, t.ans, {onOk:() => A.say(first(t.ans))});
+  },
+  proof(box, A, t){
+    box.append(mSentence(t.pre, el('span', {class:t.hl ? 'ms-wrong' : 'ms-plain', text:t.bad}), t.post),
+      el('div', {class:'note', text:t.hl ? A.T('Napiš červené slovo správně:', 'Write the red word correctly:') : A.T('Najdi slovo s chybou a napiš ho správně (jen to jedno slovo):', 'Find the misspelt word and write it correctly (just that word):')}));
+    mTypeBox(box, A, t.ans, {check:v => v.trim().toLowerCase() === t.ans.toLowerCase(), onWrong:v => v.trim().toLowerCase() === t.bad.toLowerCase() ? A.T('Tohle je to slovo s chybou – napiš ho správně.', 'That is the misspelt word – now spell it correctly.') : A.T('Zkus to znovu.', 'Try again.'), onOk:() => A.say(t.ans)});
+  },
+  story(box, A, t){
+    const ins = [], fb = el('div', {class:'ms-fb'}); let tries = 0;
+    const ok = (v, a) => !!v && (mSentKey(v) === mSentKey(a) || isCorrect(v, a));
+    const text = el('div', {class:'ms-letter ms-story-t'}, el('div', {class:'ms-letter-h', text:A.lv >= 3 ? 'Hello,' : 'Hi!'}),
+      t.lines.map((L, i) => { const inp = el('input', {class:'ms-cin', autocomplete:'off', autocapitalize:'off', spellcheck:'false', style:`width:${Math.max(6, L.ans.length + 2)}ch`, maxlength:'30'}); inp.oninput = () => inp.classList.remove('bad', 'good'); ins.push(inp);
+        inp.onkeydown = e => { if (e.key === 'Enter'){ if (ins[i + 1]) ins[i + 1].focus(); else btn.click(); } };
+        return el('p', {}, el('b', {class:'ms-ln', text:(i + 1) + ' '}), L.pre, inp, L.post, t.typed && L.hint ? el('small', {class:'ms-clen', text:` (${L.hint})`}) : null); }),
+      el('div', {class:'ms-letter-s', text:(A.lv >= 3 ? 'Best wishes, ' : 'Bye! ') + '– ' + t.sign}));
+    const btn = el('button', {class:'btn primary', text:A.T('Zkontrolovat ✓', 'Check ✓'), onclick:() => {
+      let bad = 0; tries++;
+      ins.forEach((inp, i) => { const L = t.lines[i], good = ok(inp.value.trim(), L.ans); inp.classList.toggle('good', good); inp.classList.toggle('bad', !good);
+        if (!good){ bad++; A.miss(inp.value.trim(), {item:(L.pre + '___' + L.post).replace(/\s+/g, ' ').trim() + (L.hint ? ` (${L.hint})` : ''), ans:L.ans}, true); if (tries >= 2){ inp.value = ''; inp.placeholder = L.ans; } } });
+      if (!bad){ btn.disabled = true; ins.forEach(x => x.disabled = true); fb.className = 'ms-fb good'; fb.textContent = '✔ ' + A.T('Celý text je správně!', 'The whole text is correct!'); setTimeout(() => A.solved(), 900); }
+      else { A.miss(null, null, false, true); fb.className = 'ms-fb bad'; fb.textContent = A.T(`Ještě ${bad} ${plural(bad, 'mezera nesedí', 'mezery nesedí', 'mezer nesedí')}.`, `${bad} still wrong.`) + (tries >= 2 ? A.T(' Správný tvar je šedě v políčku – napiš ho.', ' The right form is in the box – type it.') : (t.lines.find(L => L.e) ? '' : '')); }
+    }});
+    box.append(t.typed ? null : el('div', {class:'ms-bank'}, el('small', {text:A.T('Slova na výběr (napiš je do textu):', 'Word box (type them into the text):')}), t.bank.map(b => el('span', {text:b}))), text, el('div', {class:'row'}, btn), fb);
+    setTimeout(() => ins[0] && ins[0].focus(), 60);
+  },
+  cross(box, A, t){
+    const cells = new Map(), K = (y, x) => y + ',' + x, fb = el('div', {class:'ms-fb'});
+    let dir = 0, cur = null, tries = 0;
+    t.words.forEach(w => { for (let k = 0; k < w.a.length; k++){ const y = w.y + (w.d ? k : 0), x = w.x + (w.d ? 0 : k); const c = cells.get(K(y, x)) || {y, x, ch:w.a[k], words:[]}; c.words.push(w); if (k === 0) c.n = w.n; cells.set(K(y, x), c); } });
+    const grid = el('div', {class:'ms-xgrid', style:`--w:${t.w};--h:${t.h}`});
+    for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++){
+      const c = cells.get(K(y, x));
+      if (!c){ grid.append(el('div', {class:'ms-xblank'})); continue; }
+      c.inp = el('input', {class:'ms-xin', maxlength:'1', autocomplete:'off', autocapitalize:'characters', spellcheck:'false'});
+      c.inp.onfocus = () => { if (cur !== c && !c.words.some(w => w.d === dir)) dir = c.words[0].d; cur = c; mark(); };
+      c.inp.onclick = () => { if (c.words.length > 1 && cur === c && document.activeElement === c.inp) { dir = 1 - dir; mark(); } };
+      c.inp.oninput = () => { c.inp.value = c.inp.value.replace(/[^a-z]/gi, '').slice(-1).toUpperCase(); c.inp.classList.remove('bad', 'good'); if (c.inp.value) move(1); };
+      c.inp.onkeydown = e => { if (e.key === 'Backspace' && !c.inp.value){ move(-1); e.preventDefault(); } else if (e.key === 'Enter') check();
+        else if (e.key.startsWith('Arrow')){ const m = {ArrowRight:[0, 1, 0], ArrowLeft:[0, -1, 0], ArrowDown:[1, 0, 1], ArrowUp:[-1, 0, 1]}[e.key]; dir = m[2]; const n = cells.get(K(c.y + m[0], c.x + m[1])); if (n) n.inp.focus(); e.preventDefault(); } };
+      grid.append(el('div', {class:'ms-xcell'}, c.n ? el('small', {text:c.n}) : null, c.inp));
+    }
+    const move = s => { if (!cur) return; const [dy, dx] = dir ? [1, 0] : [0, 1]; const n = cells.get(K(cur.y + dy * s, cur.x + dx * s)); if (n) n.inp.focus(); };
+    const mark = () => { cells.forEach(c => c.inp.parentNode.classList.remove('hl')); const w = cur && (cur.words.find(w => w.d === dir) || cur.words[0]); if (!w) return; for (let k = 0; k < w.a.length; k++) cells.get(K(w.y + (w.d ? k : 0), w.x + (w.d ? 0 : k))).inp.parentNode.classList.add('hl');
+      clues.querySelectorAll('li').forEach(li => li.classList.toggle('on', li.dataset.k === w.n + ':' + w.d)); };
+    const clue = w => el('li', {'data-k':w.n + ':' + w.d, onclick:() => { dir = w.d; const c = cells.get(K(w.y, w.x)); cur = null; c.inp.focus(); }}, el('b', {text:w.n + '. '}), w.clue, el('small', {text:` (${w.a.length})`}));
+    const across = t.words.filter(w => !w.d), down = t.words.filter(w => w.d);
+    const clues = el('div', {class:'ms-xclues'}, across.length ? el('div', {}, el('h4', {text:A.T('➡️ Vodorovně', '➡️ Across')}), el('ol', {}, across.map(clue))) : null,
+      down.length ? el('div', {}, el('h4', {text:A.T('⬇️ Svisle', '⬇️ Down')}), el('ol', {}, down.map(clue))) : null);
+    const word = w => Array.from({length:w.a.length}, (_, k) => cells.get(K(w.y + (w.d ? k : 0), w.x + (w.d ? 0 : k))));
+    function check(){
+      tries++; let bad = 0;
+      cells.forEach(c => { const g = c.inp.value.toUpperCase() === c.ch; c.inp.classList.toggle('good', g); c.inp.classList.toggle('bad', !!c.inp.value && !g); });
+      t.words.forEach(w => { const cs = word(w), got = cs.map(c => c.inp.value || '_').join(''); if (got !== w.a){ bad++; if (got.replace(/_/g, '')) A.miss(got.toLowerCase(), {item:'✏️ ' + w.clue, ans:w.a.toLowerCase()}, true); } });
+      if (!bad){ btn.disabled = true; hintB.disabled = true; cells.forEach(c => c.inp.disabled = true); fb.className = 'ms-fb good'; fb.textContent = '✔ ' + A.T('Křížovka je hotová!', 'Crossword complete!'); setTimeout(() => A.solved(), 900); return; }
+      A.miss(null, null, false, true); fb.className = 'ms-fb bad'; fb.textContent = A.T(`Ještě ${bad} ${plural(bad, 'slovo není', 'slova nejsou', 'slov není')} hotov${bad === 1 ? 'é' : bad < 5 ? 'á' : 'o'}. Červená písmena jsou špatně.`, `${bad} still not right. Red letters are wrong.`);
+    }
+    const btn = el('button', {class:'btn primary', text:A.T('Zkontrolovat ✓', 'Check ✓'), onclick:check});
+    const hintB = el('button', {class:'btn small ms-hint', title:A.T(`Doplní jedno písmeno (+${M_HINT} s)`, `Fills in one letter (+${M_HINT} s)`), onclick:() => {
+      const miss = [...cells.values()].filter(c => c.inp.value.toUpperCase() !== c.ch); if (!miss.length) return;
+      const c = (cur && cur.inp.value.toUpperCase() !== cur.ch) ? cur : miss[0]; c.inp.value = c.ch; c.inp.classList.add('good'); A.hint(); c.inp.focus(); }}, '💡 ' + A.T('Písmeno', 'Letter'));
+    box.append(el('div', {class:'ms-xwrap'}, grid, clues), el('div', {class:'row'}, hintB, btn), fb);
+    setTimeout(() => { const c = cells.get(K(t.words[0].y, t.words[0].x)); dir = t.words[0].d; c && c.inp.focus(); }, 80);
+  },
+  free(box, A, t){
+    const ta = el('textarea', {class:'ms-ta', rows:'6', maxlength:'900', spellcheck:'false', autocapitalize:'sentences', placeholder:A.T('Piš anglicky…', 'Write in English…')});
+    const chips = t.words.map(w => el('span', {class:'ms-chip', title:w.cz}, w.w, el('small', {text:' ' + w.cz.split(/[,;]/)[0]})));
+    const stat = el('div', {class:'ms-fstat'}), fb = el('div', {class:'ms-fb'});
+    const used = v => t.words.map(w => { const b = w.w.toLowerCase().replace(/(e|y)$/, ''); return new RegExp('\\b' + b.replace(/[^a-z]/g, '') + '[a-z]{0,4}\\b', 'i').test(v); });
+    const sents = v => v.split(/(?<=[.!?])\s+|\n+/).map(x => x.trim()).filter(x => x.split(/\s+/).filter(Boolean).length >= 1);
+    const analyse = () => {
+      const v = ta.value.trim(), u = used(v), ss = sents(v), full = ss.filter(x => x.split(/\s+/).length >= t.minW);
+      chips.forEach((c, i) => c.classList.toggle('on', u[i]));
+      const nu = u.filter(Boolean).length;
+      stat.replaceChildren(el('span', {class:full.length >= t.nS ? 'ok' : ''}, A.T(`Věty: ${Math.min(full.length, t.nS)} / ${t.nS}`, `Sentences: ${Math.min(full.length, t.nS)} / ${t.nS}`)),
+        el('span', {class:nu >= t.need ? 'ok' : ''}, A.T(`Slova z nabídky: ${Math.min(nu, t.need)} / ${t.need}`, `Words from the box: ${Math.min(nu, t.need)} / ${t.need}`)));
+      return {v, ss, full, nu};
+    };
+    ta.oninput = () => { analyse(); fb.textContent = ''; };
+    const btn = el('button', {class:'btn primary', text:A.T('Odevzdat text ✓', 'Hand in ✓'), onclick:() => {
+      const {v, ss, full, nu} = analyse(), say = m => { fb.className = 'ms-fb bad'; fb.textContent = m; };
+      if (/[ěščřžýáíéůúťďňó]/i.test(v)) return say(A.T('Piš prosím anglicky (bez české diakritiky).', 'Please write in English.'));
+      if (mTextBad(v)) return say(A.T('V textu je nevhodné slovo. Uprav ho prosím.', 'Please remove the rude word.'));
+      if (full.length < t.nS) return say(A.T(`Napiš aspoň ${t.nS} ${plural(t.nS, 'větu', 'věty', 'vět')}, každou aspoň o ${t.minW} slovech. Každou větu ukonči tečkou.`, `Write at least ${t.nS} sentences with ${t.minW}+ words each. End each sentence with a full stop.`));
+      if (new Set(ss.map(x => mSentKey(x))).size < ss.length) return say(A.T('Některé věty se opakují – každá má být jiná.', 'Some sentences are the same – make each one different.'));
+      if (nu < t.need) return say(A.T(`Použij aspoň ${t.need} slova z nabídky (zelená = použité).`, `Use at least ${t.need} words from the box (green = used).`));
+      if (A.lv >= 2 && full.some(x => !/^[A-Z0-9"'‘“]/.test(x))) return say(A.T('Každá věta začíná velkým písmenem.', 'Start every sentence with a capital letter.'));
+      btn.disabled = true; ta.disabled = true; A.text(v, '✍️ ' + t.topic);
+      fb.className = 'ms-fb good'; fb.textContent = '✔ ' + A.T('Text je odevzdaný. Učitel si ho přečte.', 'Your text has been handed in. Your teacher will read it.');
+      box.append(el('div', {class:'row'}, el('button', {class:'btn primary', text:A.T('Pokračovat →', 'Continue →'), onclick:() => A.solved()})));
+    }});
+    box.append(el('div', {class:'ms-ftask'},
+        el('div', {}, el('b', {text:A.T('Téma: ', 'Topic: ')}), t.topic),
+        t.gram ? el('div', {}, el('b', {text:A.T('Gramatika: ', 'Grammar: ')}), A.T('zkus použít ', 'try to use ') + t.gram) : null,
+        el('div', {text:A.T(`Napiš ${t.nS} ${plural(t.nS, 'větu', 'věty', 'vět')} (každou aspoň o ${t.minW} slovech). Použij aspoň ${t.need} slova z nabídky:`, `Write ${t.nS} sentences (at least ${t.minW} words each). Use at least ${t.need} of these words:`)})),
+      el('div', {class:'ms-chips static'}, chips), ta, stat, el('div', {class:'row'}, btn), fb);
+    analyse(); setTimeout(() => ta.focus(), 60);
+  },
+});
+
 /* ---------- průběh mise ---------- */
 let M_GUARD = null;
 function runMission(root, cfg){
@@ -22879,14 +23268,14 @@ function runMission(root, cfg){
   const report = done => cfg.onProgress && cfg.onProgress({st:st.st, of:plan.stations.length + 1, score:Math.round(st.score), acc:st.tasks ? Math.round(st.first / st.tasks * 100) : 100, secs:Math.round(elapsed()), done:!!done, sk:st.sk, nerr:st.errs.length, hints:st.hints});
   const record = (given, over, kind) => {
     if (!curTask) return;
-    const info = over || mItem(curTask), e = {k:curTask.k, skill:curSkill, room:curRoom, item:String(info.item).slice(0, 160), ans:String(info.ans).slice(0, 120), given:given == null ? '' : String(given).slice(0, 120), kind:kind || 'err'};
+    const info = over || mItem(curTask), e = {k:curTask.k, skill:curSkill, room:curRoom, item:String(info.item).slice(0, 160), ans:String(info.ans).slice(0, 120), given:given == null ? '' : String(given).slice(0, kind === 'text' ? 900 : 120), kind:kind || 'err'};
     if (st.errs.length < 300) st.errs.push(e);
     cfg.onMistake && cfg.onMistake(e);
   };
   document.body.classList.add('mission-mode');
   M_GUARD = () => finished || confirm(T('Opravdu chceš misi opustit? Postup v této misi se uloží jen do konce stanoviště.', 'Leave the mission?'));
   const top = el('div', {class:'ms-top'}), map = el('div', {class:'ms-map'}), main = el('div', {class:'ms-main'});
-  const wrap = el('div', {class:'ms-wrap ' + (old ? 'ms-old' : 'ms-young') + ' ms-th-' + th.id}, top, map, main);
+  const wrap = el('div', {class:'ms-wrap ' + (old ? 'ms-old' : 'ms-young') + ' ms-th-' + th.id, style:mThemeStyle(th, old)}, top, map, main);
   root.replaceChildren(wrap);
   const clock = el('b', {class:'ms-clock'}), scoreEl = el('b', {class:'ms-score'});
   top.append(el('div', {class:'ms-title'}, el('span', {class:'ms-ticon', text:th.icon}), el('div', {}, el('b', {text:th.title}), el('small', {text:BOOKDEFS.find(b => b.id === plan.book).label + ' · ' + plan.title + ' · ' + M_VARIANTS.find(v => v.id === V).name}))),
@@ -22901,7 +23290,8 @@ function runMission(root, cfg){
   const A = {lv, T, say:t => speak(t, true),
     /* miss(given, over, noPenalty, noRecord): chyba žáka – penalizace + záznam do přehledu chyb */
     miss:(given, over, noPenalty, noRecord) => { if (!noRecord) record(given, over); if (noPenalty) return; st.miss++; st.pen += M_PENALTY; A.cur.miss++; flashPen('+' + M_PENALTY + ' s'); },
-    hint:() => { record('', null, 'hint'); st.hints++; st.pen += M_HINT; A.cur.miss++; flashPen('+' + M_HINT + ' s'); }, cur:{miss:0}};
+    hint:() => { record('', null, 'hint'); st.hints++; st.pen += M_HINT; A.cur.miss++; flashPen('+' + M_HINT + ' s'); },
+    text:(txt, item) => record(txt, {item, ans:'(vlastní text)'}, 'text'), cur:{miss:0}};
   const flashPen = txt => { const f = el('div', {class:'ms-pen', text:txt}); top.append(f); setTimeout(() => f.remove(), 1200); };
 
   function station(){
@@ -22929,8 +23319,10 @@ function runMission(root, cfg){
       if (!stMiss) st.score += 50;
       const letter = plan.secret[st.st];
       st.st++; save(); report(false);
+      const half = st.st === Math.ceil(plan.stations.length / 2) && th.mid;
       main.replaceChildren(el('div', {class:'ms-card ms-unlock'}, el('div', {class:'ms-big', text:'🔓'}),
-        el('h2', {text:T('Zámek je otevřený!', 'Lock opened!')}),
+        el('h2', {text:T('Zámek je otevřený!', 'Lock opened!')}), el('div', {class:'note', text:S.room[0] + ' ' + S.room[1] + ' ✔'}),
+        half ? el('p', {class:'ms-story ms-mid', text:'📜 ' + th.mid}) : null,
         letter ? el('p', {}, T('Získal(a) jsi písmeno ', 'You got the letter '), el('b', {class:'ms-letterbig', text:letter})) : el('p', {text:T('Získal(a) jsi klíč 🗝️', 'You got a key 🗝️')}),
         !stMiss ? el('p', {class:'ms-perfect', text:T('Bez jediné chyby! +50 ⭐', 'No mistakes! +50 ⭐')}) : null,
         el('button', {class:'btn primary big', text:(st.st >= plan.stations.length ? T('K poslednímu zámku', 'To the final lock') : T('Další místnost', 'Next room')) + ' →', onclick:station})));
@@ -23005,8 +23397,8 @@ function openMissions(book){
         el('div', {class:'ms-umeta', text:`${plan.stations.length} ${plural(plan.stations.length, 'místnost', 'místnosti', 'místností')} · ~${plan.mins - 10}–${plan.mins} min` + (best ? ` · 🏆 ${best.score}` : '')})); }))));
   app.replaceChildren(el('div', {class:'ms-page'},
     el('div', {class:'ms-phead'}, el('button', {class:'btn', text:'← English Hřiště', onclick:() => { history.replaceState(null, '', location.pathname); renderHome(); }}),
-      el('h1', {text:'🗝️ Únikové mise'}), el('p', {text:'Velké hry na celou hodinu do počítačové učebny. Ke každé lekci učebnice jsou tři mise: hlavní (všechno z lekce), slovíčková a gramatická. Žák prochází místnosti a v každé dělá něco jiného: poslouchá, čte, píše, skládá věty nebo hraje minihru. Za každou místnost získá písmeno tajného slova a na konci otevře poslední zámek. Mladší mají příběhy a zadání česky, od Project 3 / Own it! 3 jsou mise v angličtině a s více psaním.'}),
-      el('p', {class:'note', text:'🎧 Kvůli poslechu je potřeba sluchátka. Mise trvá zhruba 25–35 minut. 🔒 Mise se hrají jen ve škole: spouští je učitel pro celou třídu přes PIN.'})),
+      el('h1', {text:'🗝️ Únikové mise'}), el('p', {text:'Velké hry na celou hodinu do počítačové učebny. Ke každé lekci učebnice jsou tři mise: hlavní (všechno z lekce), slovíčková a gramatická. Žák prochází 12–15 místností a v každé dělá něco jiného: poslouchá, čte, píše slova i celé věty, doplňuje text, luští křížovku nebo hraje minihru. Na konci napíše vlastní krátký text, který učitel uvidí v přehledu. Za každou místnost získá písmeno tajného slova a na konci otevře poslední zámek. Mladší mají příběhy a zadání česky, od Project 3 / Own it! 3 jsou mise v angličtině a s více psaním.'}),
+      el('p', {class:'note', text:'🎧 Kvůli poslechu je potřeba sluchátka. Mise trvá zhruba 30–40 minut. 🔒 Mise se hrají jen ve škole: spouští je učitel pro celou třídu přes PIN.'})),
     tabs, units.length ? el('div', {class:'ms-units'}, cards) : el('p', {class:'note', text:'K této učebnici zatím nejsou mise.'}), mReportsPanel(book)));
   window.scrollTo(0, 0);
 }
@@ -23022,7 +23414,7 @@ function missionIntro(book, unit, variant = 'main'){
   const skills = plan.stations.map(s => M_SKILL[M_TYPES[s.type].skill][0]);
   app.replaceChildren(el('div', {class:'ms-page'},
     el('div', {class:'ms-phead'}, el('button', {class:'btn', text:'← ' + 'Všechny mise', onclick:() => openMissions(book)})),
-    el('div', {class:'ms-intro ' + (old ? 'ms-old' : 'ms-young') + ' ms-th-' + th.id},
+    el('div', {class:'ms-intro ' + (old ? 'ms-old' : 'ms-young') + ' ms-th-' + th.id, style:mThemeStyle(th, old)},
       el('div', {class:'ms-big', text:th.icon}), el('h1', {text:th.title}), th.sub ? el('div', {class:'ms-sub', text:th.sub}) : null,
       el('div', {class:'ms-vtabs'}, M_VARIANTS.map(v => el('button', {class:'ms-vtab' + (v.id === variant ? ' on' : ''), onclick:() => missionIntro(book, unit, v.id)}, v.icon + ' ' + v.name))),
       el('div', {class:'ms-unitline', text:BOOKDEFS.find(b => b.id === book).label + ' · ' + plan.title}),
@@ -23058,7 +23450,7 @@ function startSolo(book, unit, name, seed, variant = 'main'){
 /* ---------- přehled chyb pro učitele (živě i po skončení, ukládá se do tohoto počítače) ---------- */
 const M_SKILL_ORDER = ['listen', 'read', 'write', 'grammar', 'game'];
 function mReportData(S, book, unit, variant){
-  const plan = missionPlan(book, unit, 1);
+  const plan = missionPlan(book, unit, 1, variant);
   return {id:Date.now(), date:new Date().toLocaleString('cs-CZ', {day:'numeric', month:'numeric', year:'numeric', hour:'2-digit', minute:'2-digit'}), book, unit, title:plan.title, theme:plan.theme.title, of:plan.stations.length,
     players:[...S.players.values()].map(p => ({name:p.name, av:p.av, st:p.mp ? p.mp.st : 0, score:p.mp ? p.mp.score : 0, acc:p.mp ? p.mp.acc : null, secs:p.mp ? p.mp.secs : 0, done:!!(p.mp && p.mp.done), sk:(p.mp && p.mp.sk) || {}, hints:(p.mp && p.mp.hints) || 0, errs:p.errs || []}))};
 }
@@ -23067,6 +23459,7 @@ function mAgg(data){
   data.players.forEach(p => {
     Object.entries(p.sk).forEach(([k, [n, f]]) => { const a = skills[k] = skills[k] || [0, 0]; a[0] += n; a[1] += f; });
     p.errs.forEach(e => {
+      if (e.kind === 'text') return;
       const key = e.item + '|' + e.ans; let it = items.get(key);
       if (!it){ it = {item:e.item, ans:e.ans, skill:e.skill, room:e.room, who:new Set(), n:0, hints:0, given:new Map()}; items.set(key, it); }
       it.who.add(p.name);
@@ -23098,16 +23491,19 @@ function mReportView(data, opts = {}){
         : el('p', {class:'note', text:'Zatím žádné chyby. 👍'}))),
     el('div', {class:'mr-box'}, el('h3', {text:'Žáci'}),
       el('table', {class:'mr-table mr-students'}, el('tr', {}, el('th', {text:'Žák'}), el('th', {text:data.merged ? 'Mise' : 'Místnosti'}), el('th', {text:'Body'}), el('th', {text:'Napoprvé'}), el('th', {text:'Chyby / nápovědy'}), el('th', {text:'Nejslabší'})),
-        ps.map(p => { const errs = p.errs.filter(e => e.kind !== 'hint');
+        ps.map(p => { const errs = p.errs.filter(mIsErr);
           const det = el('details', {open:open.has(p.name) || null, ontoggle:e => { e.target.open ? open.add(p.name) : open.delete(p.name); }}, el('summary', {text:`${p.av || ''} ${p.name}`}),
             errs.length ? el('ul', {class:'mr-errs'}, errs.map(e => el('li', {}, el('small', {text:(M_SKILL[e.skill] || [''])[0] + ' ' + e.room + ': '}), e.item, ' → ', el('b', {text:e.ans}), e.given ? el('span', {class:'bad', text:` (napsal(a): ${e.given})`}) : null))) : el('div', {class:'note', text:'bez chyb'}));
           return el('tr', {}, el('td', {}, det), el('td', {text:data.merged ? `${p.n} ${plural(p.n, 'mise', 'mise', 'misí')}` : p.done ? '🏁 vše' : `${p.st}/${data.of}`}), el('td', {text:p.score}), el('td', {text:p.acc != null ? p.acc + ' %' : '—'}),
             el('td', {text:`${errs.length} / ${p.hints}`}), el('td', {text:weak(p)})); }))),
+    (() => { const tx = data.players.flatMap(p => p.errs.filter(e => e.kind === 'text').map(e => ({name:p.name, ...e})));
+      return tx.length ? el('div', {class:'mr-box'}, el('h3', {text:'✍️ Vlastní texty žáků'}), el('div', {class:'note', text:'Tyto texty počítač neopravuje – zkontrolujte je prosím sami.'}),
+        el('div', {class:'mr-texts'}, tx.map(e => el('div', {class:'mr-text'}, el('b', {text:e.name}), el('small', {text:' · ' + e.item.replace(/^✍️ /, '') + (e.room && !String(e.room).includes(' U') ? '' : ' · ' + e.room)}), el('p', {text:e.given}))))) : null; })(),
     opts.noExport ? null : el('div', {class:'row'},
       el('button', {class:'btn small', text:'⬇️ Žáci (CSV pro Excel)', onclick:() => csv([['Žák', 'Místnosti', 'Hotovo', 'Body', 'Napoprvé %', 'Chyby', 'Nápovědy', 'Čas (s)', ...M_SKILL_ORDER.map(k => M_SKILL[k][1] + ' %')],
-        ...ps.map(p => [p.name, p.st, p.done ? 'ano' : 'ne', p.score, p.acc, p.errs.filter(e => e.kind !== 'hint').length, p.hints, p.secs, ...M_SKILL_ORDER.map(k => p.sk[k] ? mPct(p.sk[k][0], p.sk[k][1]) : '')])], base + '-zaci.csv')}),
+        ...ps.map(p => [p.name, p.st, p.done ? 'ano' : 'ne', p.score, p.acc, p.errs.filter(mIsErr).length, p.hints, p.secs, ...M_SKILL_ORDER.map(k => p.sk[k] ? mPct(p.sk[k][0], p.sk[k][1]) : '')])], base + '-zaci.csv')}),
       el('button', {class:'btn small', text:'⬇️ Všechny chyby (CSV)', onclick:() => csv([['Žák', 'Místnost', 'Dovednost', 'Úkol', 'Správně', 'Odpověď žáka', 'Typ'],
-        ...data.players.flatMap(p => p.errs.map(e => [p.name, e.room, (M_SKILL[e.skill] || ['', ''])[1], e.item, e.ans, e.given, e.kind === 'hint' ? 'nápověda' : 'chyba']))], base + '-chyby.csv')}),
+        ...data.players.flatMap(p => p.errs.map(e => [p.name, e.room, (M_SKILL[e.skill] || ['', ''])[1], e.item, e.ans, e.given, e.kind === 'hint' ? 'nápověda' : e.kind === 'text' ? 'vlastní text' : 'chyba']))], base + '-chyby.csv')}),
       el('button', {class:'btn small', text:'🖨️ Vytisknout', onclick:() => window.print()})));
 }
 /* ukládání přehledů: na školní server (sdílené pro učitele, mazání po 12 měsících), jinak jen do tohoto počítače */
