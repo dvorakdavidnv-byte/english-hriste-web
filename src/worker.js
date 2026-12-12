@@ -37,6 +37,33 @@ async function handle(req, store, env = {}) {
     await store.setJSON("reports", list.slice(-300));
     return json({ ok: true });
   }
+  // přehledy z únikových misí (jen učitelé; jen přezdívky žáků; automatické mazání po 12 měsících)
+  if (String(body.action || "").startsWith("mrep-")) {
+    const KEEP_MS = 365 * 24 * 3600 * 1000, del = async (k) => (store.delete ? store.delete(k) : store.setJSON(k, null));
+    let index = (await store.get("mrep-index", { type: "json" })) || [];
+    const old = index.filter((r) => Date.now() - Date.parse(r.at) > KEEP_MS);
+    if (old.length) { for (const r of old) await del(`mrep-${r.id}`); index = index.filter((r) => !old.includes(r)); await store.setJSON("mrep-index", index); }
+    const c = (x, n) => String(x ?? "").slice(0, n);
+    if (body.action === "mrep-list") return json({ index });
+    if (body.action === "mrep-get") { const r = await store.get(`mrep-${c(body.id, 30)}`, { type: "json" }); return r ? json({ report: r }) : json({ error: "not found" }, 404); }
+    if (body.action === "mrep-del") { const id = c(body.id, 30); await del(`mrep-${id}`); await store.setJSON("mrep-index", index.filter((r) => r.id !== id)); return json({ ok: true }); }
+    if (body.action === "mrep-save") {
+      const r = body.report || {}, id = c(r.id, 30).replace(/[^0-9a-z]/gi, "");
+      if (!id) return json({ error: "bad report" }, 400);
+      const players = (Array.isArray(r.players) ? r.players : []).slice(0, 60).map((p) => ({
+        name: c(p.name, 20), av: c(p.av, 8), st: +p.st || 0, score: +p.score || 0, acc: p.acc == null ? null : +p.acc, secs: +p.secs || 0, done: !!p.done, hints: +p.hints || 0,
+        sk: Object.fromEntries(Object.entries(p.sk || {}).slice(0, 8).map(([k, v]) => [c(k, 12), [+(v || [])[0] || 0, +(v || [])[1] || 0]])),
+        errs: (Array.isArray(p.errs) ? p.errs : []).slice(0, 300).map((e) => ({ k: c(e.k, 10), skill: c(e.skill, 10), room: c(e.room, 40), item: c(e.item, 160), ans: c(e.ans, 120), given: c(e.given, 120), kind: c(e.kind, 6) })),
+      }));
+      const rep = { id, at: new Date().toISOString(), date: c(r.date, 30), book: c(r.book, 4), unit: +r.unit || 0, variant: c(r.variant, 10), title: c(r.title, 80), theme: c(r.theme, 40), of: +r.of || 0, teacher: c(body.who, 40), players };
+      if (JSON.stringify(rep).length > 1500000) return json({ error: "too large" }, 413);
+      await store.setJSON(`mrep-${id}`, rep);
+      index = [{ id, at: rep.at, date: rep.date, book: rep.book, unit: rep.unit, variant: rep.variant, title: rep.title, theme: rep.theme, n: players.length, teacher: rep.teacher }, ...index.filter((x) => x.id !== id)].slice(0, 500);
+      await store.setJSON("mrep-index", index);
+      return json({ ok: true, id });
+    }
+    return json({ error: "bad request" }, 400);
+  }
   const who = String(body.who || "").slice(0, 40);
   const log = async (entry) => {
     const l = (await store.get("log", { type: "json" })) || [];
@@ -81,6 +108,7 @@ function kvStore(kv){
   return {
     async get(key){ return await kv.get(key, "json"); },
     async setJSON(key, value){ await kv.put(key, JSON.stringify(value)); },
+    async delete(key){ await kv.delete(key); },
   };
 }
 
