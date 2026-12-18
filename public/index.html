@@ -1310,6 +1310,39 @@ body.mission-mode .pl-root{display:block;padding:0;max-width:none}
 .ms-old .ms-chip.on{background:#064e3b;border-color:#34d399}
 @media print{.mr-text{break-inside:avoid}}
 
+
+/* ===== v35: apostrof, nápovědy, PIN po celou hru, rybolov, věže ===== */
+.ms-apo{font-weight:800;font-family:inherit;min-width:3.2em}
+.ms-wcell.hint{background:#fde68a!important;color:#92400e;box-shadow:0 0 0 3px #f59e0b inset}
+.ms-mrow.hinted{outline:2px dashed #f59e0b;opacity:.85}
+.ms-ideas{background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:.5em .8em;margin:.4em 0;font-size:.95em}
+.ms-ideas ul{margin:.3em 0 0;padding-left:1.2em}
+.ms-old .ms-ideas{background:#2a2410;border-color:#a16207;color:#fde68a}
+.ms-type{flex-wrap:wrap}
+.live-pinbadge{position:fixed;bottom:14px;right:14px;z-index:900;display:flex;align-items:center;gap:.45em;background:#1e1b4b;color:#fff;border:3px solid #a5b4fc;border-radius:14px;padding:.35em .8em;font-size:1.25em;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.live-pinbadge small{font-size:.6em;opacity:.8;letter-spacing:.08em}
+.live-pinbadge b{font-size:1.25em;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.live-pinbadge .qr-ic{font-size:.7em}
+.live-pinbadge[hidden]{display:none}
+.live-pinbig{position:fixed;inset:0;z-index:950;background:rgba(15,23,42,.75);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.live-pinbig-in{background:#fff;color:#111827;border-radius:22px;padding:1.5em 2.5em;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.6em}
+.live-pinbig .live-pin{font-size:5em;font-weight:900;letter-spacing:.08em}
+.live-pinbig .live-qr svg{width:260px;height:260px}
+.live-banner{background:linear-gradient(90deg,#0ea5e9,#6366f1);color:#fff;font-weight:800;font-size:1.3em;text-align:center;padding:.4em;border-radius:12px;margin:.4em 0;animation:livepulse 1s infinite alternate}
+.live-banner[hidden]{display:none}
+@keyframes livepulse{from{filter:brightness(1)}to{filter:brightness(1.25)}}
+.live-record{font-weight:700;margin:.2em 0 .6em;font-size:1.05em}
+.live-city{display:flex;align-items:flex-end;gap:.5em;min-height:420px;padding:.5em;border-bottom:4px solid #64748b;overflow-x:auto;background:linear-gradient(#e0f2fe,#f0f9ff)}
+.live-city .tw{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:3.4em;flex:0 0 auto}
+.live-city .tw.off{opacity:.4}
+.live-city .tw-n{font-size:1.1em}
+.live-city .tw-b{width:2.6em;background:repeating-linear-gradient(to top,#f97316 0,#f97316 calc(var(--u,16px) - 2px),#7c2d12 calc(var(--u,16px) - 2px),#7c2d12 var(--u,16px));border-radius:4px 4px 0 0;transition:height .5s}
+.live-city .tw:first-child .tw-b{background:repeating-linear-gradient(to top,#eab308 0,#eab308 calc(var(--u,16px) - 2px),#854d0e calc(var(--u,16px) - 2px),#854d0e var(--u,16px))}
+.live-city .tw-av{font-size:1.6em}
+.live-city .tw-nm{max-width:5.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.pl-mypw{display:block;font-size:.75em;opacity:.85}
+.pl-choice span{font-size:1.05em}
+.pl-apo{align-self:flex-start;padding:.2em .7em;font-size:1.6em;font-weight:900;min-width:2.2em;border-radius:12px;border:2px solid #c7d2fe;background:#eef2ff;color:#3730a3}
 </style>
 </head>
 <body>
@@ -16994,7 +17027,7 @@ function runTyping(area, items, o, ctx){
     input.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); check(); } });
     area.innerHTML = '';
     area.append(progress(i, items.length), el('div', {class:'scoreline', text:`${i + 1} / ${items.length} · Body: ${score}`}),
-      it.prompt(), input, fb, el('div', {class:'row center'}, o.noHint ? null : hintBtn, btn));
+      it.prompt(), input, fb, el('div', {class:'row center'}, o.noHint ? null : hintBtn, el('button', {class:'btn', title:'Vložit apostrof', onmousedown:e => e.preventDefault(), onclick:() => { if (answered) return; const a = input.selectionStart ?? input.value.length, b = input.selectionEnd ?? a; input.value = input.value.slice(0, a) + "'" + input.value.slice(b); input.focus(); try { input.setSelectionRange(a + 1, a + 1); } catch (e) {} }}, "' apostrof"), btn));
     keyHandler = e => { if (e.key === 'Enter' && answered){ e.preventDefault(); check(); } };
     input.focus();
     if (it.onShow) it.onShow();
@@ -21485,7 +21518,7 @@ function liveSession(area, o, ctx, onReady){
       }
       if (m.type === 'hello'){
         tries = 0; status.textContent = '';
-        if (first){ first = false; S.guard(true); onReady(S); }
+        if (first){ first = false; S.guard(true); livePinBadge(area, S); onReady(S); }
         else (m.players || []).forEach(a => { const p = S.players.get(a.pid); if (p && !p.on){ p.on = true; S.onJoin && S.onJoin(p, true); } });
         return;
       }
@@ -21516,6 +21549,21 @@ function liveSession(area, o, ctx, onReady){
   connect();
   S.status = status;
   return S;
+}
+/* PIN je na tabuli vidět po celou hru (i po startu), aby se odpojení žáci mohli vrátit.
+   Kliknutím se zvětší i s QR kódem. V lobby se schová (tam je PIN velký). */
+function livePinBadge(area, S){
+  const T = S.T, pinTxt = S.pin.slice(0, 3) + ' ' + S.pin.slice(3);
+  const big = () => { const ov = el('div', {class:'live-pinbig', onclick:() => ov.remove()},
+      el('div', {class:'live-pinbig-in'}, el('div', {class:'live-how'}, T('Připojit se znovu:', 'Join again:'), ' ', el('b', {text:liveHost()})),
+        el('div', {class:'live-pin', text:pinTxt}), el('div', {class:'live-qr'}, qrSvg(liveJoinUrl(S.pin), 6)), el('div', {class:'note', text:T('Kliknutím zavřete', 'Click to close')})));
+    document.body.append(ov); };
+  const b = el('button', {class:'live-pinbadge', title:T('Zvětšit PIN a QR kód', 'Show the PIN and QR code'), onclick:big}, el('small', {text:'PIN'}), el('b', {text:pinTxt}), el('span', {class:'qr-ic', text:'🔍'}));
+  b.hidden = true; document.body.append(b);
+  const tm = setInterval(() => {
+    if (S.closed || !area.isConnected){ clearInterval(tm); b.remove(); document.querySelectorAll('.live-pinbig').forEach(x => x.remove()); return; }
+    b.hidden = !!area.querySelector('.live-lobby');
+  }, 400);
 }
 function liveLobby(area, S, o, title, onStart){
   const T = S.T;
@@ -21623,9 +21671,10 @@ async function liveStart(area, o, ctx, src, mode){
   const S = liveSession(area, o, ctx, S => {
     S.ctx = ctx;
     const run = () => mode === 'classic' || mode === 'survive' || mode === 'bet' ? liveClassic(area, S, o, ctx, gen, mode)
-      : mode === 'gold' ? liveGold(area, S, o, ctx, gen) : mode === 'hack' ? liveHack(area, S, o, ctx, gen, src) : liveRace(area, S, o, ctx, gen);
+      : mode === 'gold' ? liveGold(area, S, o, ctx, gen) : mode === 'hack' ? liveHack(area, S, o, ctx, gen, src)
+      : mode === 'fish' ? liveFish(area, S, o, ctx, gen) : mode === 'tower' ? liveTower(area, S, o, ctx, gen) : liveRace(area, S, o, ctx, gen);
     S.restart = () => {
-      S.players.forEach(p => { p.score = 0; p.streak = 0; p.right = 0; p.done = 0; p.place = 0; p.chest = false; p.cur = null; p.lives = undefined; p.out = 0; p.bet = 0; p.pw = null; p.stage = null; p.resume = null; });
+      S.players.forEach(p => { p.score = 0; p.streak = 0; p.right = 0; p.done = 0; p.place = 0; p.chest = false; p.cur = null; p.lives = undefined; p.out = 0; p.bet = 0; p.pw = null; p.stage = null; p.resume = null; p.lure = 0; p.sab = 0; p.prot = 0; });
       S.onMsg = null; S.onJoin = null; S.all({type:'wait', text:'⏳'}); S.guard(true);
       run();
     };
@@ -21916,34 +21965,40 @@ function liveHack(area, S, o, ctx, gen, src){
   const rk = p => liveRanks(S).get(p.pid);
   const head = p => ({bits:p.score, rank:rk(p), of:S.players.size});
   const put = (p, m) => { p.resume = m; S.send(p.pid, m); };
-  const deal = p => { if (ended) return; if (p.needPw) return askPw(p, true); p.stage = 'q'; put(p, liveDeal(gen, p, head(p))); };
-  const askPw = (p, again) => { p.stage = 'pw'; p.needPw = false; p.pwOpts = pwSet(4, used()); put(p, {type:'setpw', opts:p.pwOpts, again:!!again}); };
+  const deal = p => { if (ended) return; p.stage = 'q'; put(p, liveDeal(gen, p, head(p))); };
+  /* heslo si žák vybírá jen jednou na začátku. Po hacku mu ho systém sám (náhodně) vymění –
+     nikdo tak nemůže stejného spolužáka „vysávat“ a hacknutý neztrácí čas novou volbou. */
+  const askPw = p => { p.stage = 'pw'; p.pwOpts = pwSet(4, used()); put(p, {type:'setpw', opts:p.pwOpts}); };
+  const rotatePw = p => { p.pw = pwSet(1, used())[0] || makePw(); return p.pw; };
+  /* pozice ve hře: poslední třetina dostává o něco lepší karty a častěji HACK (dohánění), první tři méně */
+  const tier = p => { const n = S.players.size, r = rk(p); return n < 4 ? 0 : r <= 3 ? 1 : r > n * 2 / 3 ? -1 : 0; };
   /* koho jde hacknout: ne chráněné 🛡️ a ne toho, koho jsem zkoušel(a) naposledy (musím mezitím zkusit někoho jiného) */
-  const targets = p => S.active().filter(x => x !== p && x.score > 0 && x.pw && !x.needPw && !(x.shield > Date.now()) && x.pid !== p.lastVictim).sort((a, b) => b.score - a.score).slice(0, 8);
+  const targets = p => S.active().filter(x => x !== p && x.score >= 20 && x.pw && !(x.shield > Date.now()) && x.pid !== p.lastVictim).sort((a, b) => b.score - a.score).slice(0, 8);
   const cards = p => {
     p.level = (p.level || 0) + 1;
-    const mult = 1 + p.level * .15, amt = b => Math.round(b * mult / 5) * 5 || 5;
+    const tr = tier(p), mult = (1 + Math.min(p.level, 20) * .12) * (tr < 0 ? 1.3 : 1), amt = b => Math.round(b * mult / 5) * 5 || 5;
     const pool = [{k:'b', v:amt(10)}, {k:'b', v:amt(20)}, {k:'b', v:amt(35)}, {k:'b', v:amt(60)}, {k:'b', v:amt(100)}, {k:'x', v:1.5}, {k:'x', v:2}];
     const w = [22, 22, 18, 11, 5, 8, 4];
     const draw = () => { let r = Math.random() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < pool.length; i++){ if ((r -= w[i]) < 0) return {...pool[i]}; } return {...pool[0]}; };
     const cs = [draw(), draw(), draw()];
-    if (targets(p).length && Math.random() < .55) cs[Math.floor(Math.random() * 3)] = {k:'h'};
+    if (targets(p).length && Math.random() < (tr > 0 ? .4 : tr < 0 ? .7 : .55)) cs[Math.floor(Math.random() * 3)] = {k:'h'};
     return cs;
   };
+  const fineFmt = x => fmtNum(x);
   const cardTxt = c => c.k === 'b' ? `💾 +${c.v}` : c.k === 'x' ? `⚡ ×${c.v}` : '💻 HACK';
   S.onJoin = (p, again) => {
     if (!endAt) return S.lobbyDraw && S.lobbyDraw();
     if (again && p.resume) return S.send(p.pid, p.resume);
     if (!p.pw) return askPw(p);
-    deal(p);
+    if (p.stage !== 'pw') deal(p);
   };
   S.onMsg = (p, m) => {
     if (ended) return;
-    if (m.type === 'pw' && p.stage === 'pw' && p.pwOpts[+m.k]){ p.pw = p.pwOpts[+m.k]; p.stage = 'wait'; S.send(p.pid, {type:'pwok', pw:p.pw}); setTimeout(() => deal(p), 1400); return; }
+    if (m.type === 'pw' && p.stage === 'pw' && p.pwOpts[+m.k]){ p.pw = p.pwOpts[+m.k]; p.stage = 'wait'; p.resume = null; S.send(p.pid, {type:'pwok', pw:p.pw}); setTimeout(() => deal(p), 1400); return; }
     if (m.type === 'ans' && p.stage === 'q' && p.cur && m.qi === p.cur.id && !p.cur.done){
       p.cur.done = true; const r = p.cur.LQ.check(m); p.done++;
       if (r.ok){ p.right++; p.stage = 'cards'; p.cards = cards(p); put(p, {type:'cards', opts:p.cards.map(cardTxt), half:!!r.half, correct:r.half ? p.cur.LQ.show : '', ...head(p)}); }
-      else { p.stage = 'wait'; S.send(p.pid, {type:'wrong', correct:p.cur.LQ.show, lock:1500}); }
+      else { p.stage = 'wait'; p.resume = null; S.send(p.pid, {type:'wrong', correct:p.cur.LQ.show, lock:1500}); }
       return;
     }
     if (m.type === 'card' && p.stage === 'cards' && p.cards[+m.k]){
@@ -21955,7 +22010,7 @@ function liveHack(area, S, o, ctx, gen, src){
       }
       const before = p.score;
       p.score = c.k === 'b' ? p.score + c.v : Math.max(p.score + 10, Math.round(p.score * c.v));
-      p.stage = 'wait'; S.send(p.pid, {type:'hackres', e:c.k === 'x' ? '⚡' : '💾', text:`+${fmtNum(p.score - before)} ${T('bitů', 'bits')}`, ...head(p)});
+      p.stage = 'wait'; p.resume = null; S.send(p.pid, {type:'hackres', e:c.k === 'x' ? '⚡' : '💾', text:`+${fmtNum(p.score - before)} ${T('bitů', 'bits')}`, ...head(p)});
       if (c.k === 'x' && p.score - before >= 50) feed.push(`${p.av} ${p.name} ⚡ ×${c.v}`);
       return;
     }
@@ -21971,17 +22026,21 @@ function liveHack(area, S, o, ctx, gen, src){
       return;
     }
     if (m.type === 'guess' && p.stage === 'guess' && p.guessOpts[+m.k]){
-      const v = S.players.get(p.victim); p.stage = 'wait';
+      const v = S.players.get(p.victim); p.stage = 'wait'; p.resume = null;
       if (v && p.guessOpts[+m.k] === v.pw){
-        const amt = Math.min(v.score, Math.max(5, Math.round(v.score * .25)));
-        v.score -= amt; p.score += amt; v.shield = Date.now() + SHIELD; v.needPw = true;
-        S.send(v.pid, {type:'hacked', by:p.name, amt, bits:v.score, shield:SHIELD / 1000});
-        if (v.stage === 'wait' || v.stage === 'q' && !v.cur) askPw(v, true);
+        /* kořist je náhodná (15–30 %), ale nikdy ne víc než 400 bitů – vedoucí hráč nepřijde o všechno najednou */
+        const amt = Math.min(v.score, 400 + p.level * 20, Math.max(5, Math.round(v.score * (.15 + Math.random() * .15))));
+        v.score -= amt; p.score += amt; v.shield = Date.now() + SHIELD;
+        const npw = rotatePw(v);
+        S.send(v.pid, {type:'hacked', by:p.name, amt, bits:v.score, shield:SHIELD / 1000, pw:npw});
         S.send(p.pid, {type:'hackres', e:'💻', text:T(`Hack se povedl! +${fmtNum(amt)} bitů od ${v.name}`, `Hack successful! +${fmtNum(amt)} bits from ${v.name}`), ...head(p)});
         feed.push(`${p.av} ${p.name} 💻 ${v.av} ${v.name} (−${fmtNum(amt)})`);
       } else {
-        if (v) S.send(v.pid, {type:'hacked', by:p.name, fail:true, bits:v.score});
-        S.send(p.pid, {type:'hackres', bad:true, e:'🔒', text:T(`Heslo nesedí! (${v ? v.name : ''} má jiné)`, 'Wrong password!'), ...head(p)});
+        /* neúspěšný hack má riziko: firewall chytí hackera a oběť dostane malou odměnu */
+        const fine = v ? Math.min(p.score, Math.max(5, Math.round(p.score * .1))) : 0;
+        p.score -= fine; if (v) v.score += fine;
+        if (v) S.send(v.pid, {type:'hacked', by:p.name, fail:true, bits:v.score, fine});
+        S.send(p.pid, {type:'hackres', bad:true, e:'🔒', text:T(`Heslo nesedí! Firewall tě chytil: −${fineFmt(fine)} bitů`, `Wrong password! The firewall caught you: −${fineFmt(fine)} bits`), ...head(p)});
         if (v) feed.push(`${p.av} ${p.name} 🔒 ${v.av} ${v.name} – ${T('hack nevyšel', 'hack failed')}`);
       }
       return;
@@ -21991,7 +22050,7 @@ function liveHack(area, S, o, ctx, gen, src){
   liveLobby(area, S, o, '💻 ' + T('Kyberlupiči', 'Cyber Heist'), start);
   function start(){
     endAt = Date.now() + o.minutes * 60000;
-    S.players.forEach(p => { p.pw = null; p.level = 0; p.shield = 0; p.stage = null; p.resume = null; p.lastVictim = null; p.needPw = false; });
+    S.players.forEach(p => { p.pw = null; p.level = 0; p.shield = 0; p.stage = null; p.resume = null; p.lastVictim = null; });
     S.active().forEach(askPw);
     const clock = el('div', {class:'live-clock'}), board = el('div');
     area.replaceChildren(el('div', {class:'live-top'}, el('div', {class:'live-mode', text:'💻 ' + T('Kyberlupiči', 'Cyber Heist')}), clock, liveStopBtn(S, end)),
@@ -22007,6 +22066,183 @@ function liveHack(area, S, o, ctx, gen, src){
     timer = setInterval(draw, 500); draw();
   }
   function end(){ if (ended) return; ended = true; clearInterval(timer); livePodium(area, S, o, ctx, null, T('bitů', 'bits')); }
+}
+
+
+/* ---------- společné pro nové hry: výběr možností a výsledek na mobilu ---------- */
+const liveChoose = (S, p, title, opts, right, extra) => { const m = {type:'choose', title, opts, right, ...(extra || {})}; p.resume = m; S.send(p.pid, m); };
+const liveResult = (S, p, e, text, sub, bad) => { p.resume = null; S.send(p.pid, {type:'result', e, text, sub, bad:!!bad}); };
+/* pozice: 1 = první tři, −1 = poslední třetina (dohánění), 0 = ostatní */
+const liveTier = (S, p, key = x => x.score) => { const n = S.players.size, r = liveRanks(S, key).get(p.pid); return n < 4 ? 0 : r <= 3 ? 1 : r > n * 2 / 3 ? -1 : 0; };
+const wPick = list => { const tot = list.reduce((a, x) => a + x[1], 0); let r = Math.random() * tot; for (const x of list){ if ((r -= x[1]) < 0) return x[0]; } return list[0][0]; };
+
+/* ---------- 5) VELKÝ RYBOLOV (vlastním tempem, inspirováno Blooket Fishing Frenzy) ----------
+   Správná odpověď = nahodíš prut. Vybereš si místo: mělčina (jistota, malé ryby), hlubina (velké ryby, ale i bota),
+   nebo korálový útes (překvapení: rybí šílenství pro celou třídu, zlatá návnada, sabotáž spolužáka, poklad). */
+const FISH = {
+  boot:['stará bota', 'an old boot', '🥾', 0, 0], weed:['chaluha', 'seaweed', '🌿', 0, 1], sardine:['sardinka', 'a sardine', '🐟', 1, 3], clown:['klaun očkatý', 'a clownfish', '🐠', 2, 5],
+  crab:['krab', 'a crab', '🦀', 2, 6], puffer:['čtverzubec', 'a pufferfish', '🐡', 3, 8], squid:['oliheň', 'a squid', '🦑', 6, 12], octo:['chobotnice', 'an octopus', '🐙', 8, 16],
+  turtle:['želva', 'a turtle', '🐢', 10, 20], shark:['žralok', 'a shark', '🦈', 20, 40], whale:['velryba', 'a whale', '🐋', 45, 80],
+};
+const FISH_SPOTS = [
+  {cz:'🏖️ Mělčina – jistý menší úlovek', en:'🏖️ Shallows – a small but sure catch', pool:[['sardine', 36], ['clown', 30], ['crab', 20], ['puffer', 14]]},
+  {cz:'🌊 Hlubina – velké ryby, ale i bota', en:'🌊 Deep sea – big fish, or an old boot', pool:[['boot', 18], ['weed', 8], ['squid', 18], ['octo', 18], ['turtle', 14], ['shark', 16], ['whale', 8]]},
+  {cz:'🪸 Korálový útes – překvapení!', en:'🪸 Coral reef – a surprise!', pool:[['clown', 14], ['puffer', 12], ['frenzy', 12], ['lure', 18], ['sabotage', 18], ['treasure', 14], ['net', 12]]},
+];
+function liveFish(area, S, o, ctx, gen){
+  const T = S.T, feed = liveFeed(T, T('Velké úlovky a události se ukážou tady.', 'Big catches and events appear here.'));
+  let endAt = 0, timer = null, ended = false, frenzy = 0, record = null;
+  const rk = p => liveRanks(S).get(p.pid);
+  const right = p => `🎣 ${fmtNum(p.score)} kg`;
+  const deal = p => { if (ended) return; p.stage = 'q'; const m = liveDeal(gen, p, {rank:rk(p), of:S.players.size}); p.resume = m; S.send(p.pid, m); };
+  const catchOne = (p, spot) => {
+    let id = wPick(FISH_SPOTS[spot].pool);
+    if (p.lure > 0 && FISH[id]){ p.lure--; const id2 = wPick(FISH_SPOTS[spot].pool); if (FISH[id2] && FISH[id2][4] > FISH[id][4]) id = id2; }
+    return id;
+  };
+  const weigh = (p, id) => { const f = FISH[id]; let kg = f[3] + Math.random() * (f[4] - f[3]);
+    if (liveTier(S, p) < 0) kg *= 1.2; if ((p.streak || 0) >= 3) kg *= 1.1; if (frenzy > Date.now()) kg *= 2; if (p.sab > 0){ p.sab--; kg *= .5; }
+    return Math.round(kg); };
+  const land = (p, id) => {
+    const f = FISH[id], kg = weigh(p, id), name = o.en ? f[1] : f[0];
+    p.score += kg;
+    if (kg >= 20) feed.push(`${p.av} ${p.name} ${f[2]} ${fmtNum(kg)} kg`);
+    if (kg > 0 && (!record || kg > record.kg)) record = {kg, who:`${p.av} ${p.name}`, e:f[2]};
+    return {e:f[2], text:kg ? T(`Chytil(a) jsi: ${name} – ${kg} kg!`, `You caught ${name} – ${kg} kg!`) : T(`Chytil(a) jsi: ${name}… 0 kg`, `You caught ${name}… 0 kg`), bad:!kg};
+  };
+  S.onJoin = (p, again) => { if (!endAt) return S.lobbyDraw && S.lobbyDraw(); if (again && p.resume) return S.send(p.pid, p.resume); deal(p); };
+  S.onMsg = (p, m) => {
+    if (ended) return;
+    if (m.type === 'ans' && p.stage === 'q' && p.cur && m.qi === p.cur.id && !p.cur.done){
+      p.cur.done = true; const r = p.cur.LQ.check(m); p.done++;
+      if (r.ok){ p.right++; p.streak = (p.streak || 0) + 1; p.stage = 'spot';
+        liveChoose(S, p, (r.half ? T(`Skoro! (${p.cur.LQ.show}) `, `Almost! (${p.cur.LQ.show}) `) : T('Správně! ', 'Correct! ')) + T('Kam nahodíš prut?', 'Where will you cast?'), FISH_SPOTS.map(x => o.en ? x.en : x.cz), right(p), {style:'list'}); }
+      else { p.streak = 0; p.stage = 'wait'; p.resume = null; S.send(p.pid, {type:'wrong', correct:p.cur.LQ.show, lock:1500}); }
+      return;
+    }
+    if (m.type === 'choice' && p.stage === 'spot' && FISH_SPOTS[+m.k]){
+      const id = catchOne(p, +m.k); p.stage = 'wait'; p.resume = null;
+      if (FISH[id]){ const x = land(p, id); return liveResult(S, p, x.e, x.text, right(p), x.bad); }
+      if (id === 'frenzy'){ frenzy = Math.max(frenzy, Date.now()) + 30000; S.active().forEach(x => x !== p && S.send(x.pid, {type:'note', text:T(`🌊 ${p.name} spustil(a) RYBÍ ŠÍLENSTVÍ! 30 s chytáte všichni dvojnásobek!`, `🌊 ${p.name} started a FISHING FRENZY! Double weight for 30 s!`)}));
+        feed.push(`${p.av} ${p.name} 🌊 ${T('rybí šílenství!', 'fishing frenzy!')}`); return liveResult(S, p, '🌊', T('RYBÍ ŠÍLENSTVÍ! 30 s chytá celá třída dvojnásobek.', 'FISHING FRENZY! Everybody catches double for 30 s.'), right(p)); }
+      if (id === 'lure'){ p.lure = (p.lure || 0) + 3; return liveResult(S, p, '✨', T('Zlatá návnada! Další 3 úlovky budou lepší.', 'Golden lure! Your next 3 catches will be better.'), right(p)); }
+      if (id === 'treasure'){ const kg = 5 + Math.floor(Math.random() * 21); p.score += kg; return liveResult(S, p, '🎁', T(`Truhla s perlami! +${kg} kg`, `A chest of pearls! +${kg} kg`), right(p)); }
+      if (id === 'net'){ const a = land(p, catchOne(p, 0)), b = land(p, catchOne(p, 0)); return liveResult(S, p, '🕸️', T('Síť! Dva úlovky najednou: ', 'A net! Two catches at once: ') + a.e + ' ' + b.e, right(p)); }
+      if (id === 'sabotage'){
+        const ts = S.active().filter(x => x !== p && x.score > 0 && !(x.sab > 0)).sort((a, b) => b.score - a.score).slice(0, 8);
+        if (!ts.length){ const x = land(p, 'puffer'); return liveResult(S, p, x.e, x.text, right(p)); }
+        p.stage = 'sab'; p.sabList = ts.map(x => x.pid);
+        return liveChoose(S, p, T('🪼 Medúzy! Komu je pošleš do sítě? (jeho další 2 úlovky budou poloviční)', '🪼 Jellyfish! Whose net will you send them to? (their next 2 catches are halved)'), ts.map(x => `${x.av} ${x.name} · ${fmtNum(x.score)} kg`), right(p), {style:'list'});
+      }
+      return;
+    }
+    if (m.type === 'choice' && p.stage === 'sab' && p.sabList && p.sabList[+m.k]){
+      const v = S.players.get(p.sabList[+m.k]); p.stage = 'wait'; p.resume = null;
+      if (v){ v.sab = 2; S.send(v.pid, {type:'note', text:T(`🪼 ${p.name} ti poslal(a) medúzy do sítě! Další 2 úlovky budou poloviční.`, `🪼 ${p.name} sent jellyfish into your net! Your next 2 catches are halved.`)}); feed.push(`${p.av} ${p.name} 🪼 ${v.av} ${v.name}`); }
+      return liveResult(S, p, '🪼', T(`Medúzy letí k hráči ${v ? v.name : ''}!`, `The jellyfish go to ${v ? v.name : ''}!`), right(p));
+    }
+    if (m.type === 'next' && (p.stage === 'wait' || !p.stage)) deal(p);
+  };
+  liveLobby(area, S, o, '🎣 ' + T('Velký rybolov', 'Big Catch'), start);
+  function start(){
+    endAt = Date.now() + o.minutes * 60000;
+    S.players.forEach(p => { p.stage = null; p.lure = 0; p.sab = 0; p.streak = 0; p.resume = null; });
+    S.active().forEach(deal);
+    const clock = el('div', {class:'live-clock'}), board = el('div'), banner = el('div', {class:'live-banner'}), rec = el('div', {class:'live-record'});
+    area.replaceChildren(el('div', {class:'live-top'}, el('div', {class:'live-mode', text:'🎣 ' + T('Velký rybolov', 'Big Catch')}), clock, liveStopBtn(S, end)), banner,
+      el('div', {class:'live-split live-sea'}, board, el('div', {}, rec, feed.box)), S.status);
+    const draw = () => {
+      if (!area.isConnected || ended){ clearInterval(timer); return; }
+      const left = Math.max(0, endAt - Date.now()), fz = frenzy - Date.now();
+      setTxt(clock, liveClock(left));
+      banner.hidden = fz <= 0; if (fz > 0) setTxt(banner, T(`🌊 RYBÍ ŠÍLENSTVÍ – dvojnásobné úlovky ještě ${Math.ceil(fz / 1000)} s!`, `🌊 FISHING FRENZY – double weight for ${Math.ceil(fz / 1000)} s!`));
+      setTxt(rec, record ? T(`🏆 Největší úlovek: ${record.e} ${record.kg} kg – ${record.who}`, `🏆 Biggest catch: ${record.e} ${record.kg} kg – ${record.who}`) : '');
+      liveBoardLive(board, S, 10, p => p.score, p => fmtNum(p.score) + ' kg' + (p.sab > 0 ? ' 🪼' : '') + (p.lure > 0 ? ' ✨' : ''));
+      feed.draw();
+      if (left <= 0) end();
+    };
+    timer = setInterval(draw, 500); draw();
+  }
+  function end(){ if (ended) return; ended = true; clearInterval(timer); livePodium(area, S, o, ctx, null, 'kg'); }
+}
+
+/* ---------- 6) NEJVYŠŠÍ VĚŽ (vlastním tempem) ----------
+   Správná odpověď = stavíš. Vybereš si: +1 patro jistě, +3 patra s rizikem zřícení, nebo náhodnou speciální kartu.
+   Riziko roste s výškou věže; hráči na chvostu mají riziko menší, blesk zasahuje jen nejvyšší věž. */
+function liveTower(area, S, o, ctx, gen){
+  const T = S.T, feed = liveFeed(T, T('Blesky, pády a rekordy se ukážou tady.', 'Lightning, collapses and records appear here.'));
+  let endAt = 0, timer = null, ended = false;
+  const rk = p => liveRanks(S).get(p.pid);
+  const right = p => `🏗️ ${p.score} ${T('pater', 'floors')}`;
+  const risk = p => Math.round(Math.min(45, 22 + p.score * .8 - (liveTier(S, p) < 0 ? 10 : 0) + (liveTier(S, p) > 0 ? 5 : 0)));
+  const SPECIALS = [['crane', 3], ['mystery', 3], ['lightning', 2], ['scaffold', 2]];
+  const specTxt = id => ({crane:T('🏗️ Jeřáb: +2 patra jistě', '🏗️ Crane: +2 floors, safe'), mystery:T('🎲 Překvapení', '🎲 Mystery card'),
+    lightning:T('⚡ Blesk: nejvyšší věž −2, ty +1', '⚡ Lightning: the tallest tower −2, you +1'), scaffold:T('🪜 Lešení: +1 a ochrana před pádem i bleskem', '🪜 Scaffolding: +1 and protection from collapse and lightning')}[id]);
+  const deal = p => { if (ended) return; p.stage = 'q'; const m = liveDeal(gen, p, {rank:rk(p), of:S.players.size}); p.resume = m; S.send(p.pid, m); };
+  S.onJoin = (p, again) => { if (!endAt) return S.lobbyDraw && S.lobbyDraw(); if (again && p.resume) return S.send(p.pid, p.resume); deal(p); };
+  S.onMsg = (p, m) => {
+    if (ended) return;
+    if (m.type === 'ans' && p.stage === 'q' && p.cur && m.qi === p.cur.id && !p.cur.done){
+      p.cur.done = true; const r = p.cur.LQ.check(m); p.done++;
+      if (r.ok){ p.right++; p.stage = 'build'; p.spec = wPick(SPECIALS);
+        liveChoose(S, p, (r.half ? T(`Skoro! (${p.cur.LQ.show}) `, `Almost! (${p.cur.LQ.show}) `) : T('Správně! ', 'Correct! ')) + T('Jak budeš stavět?', 'How will you build?'),
+          [T('🧱 +1 patro (jistota)', '🧱 +1 floor (safe)'), T(`🏚️ +3 patra (riziko ${risk(p)} %, že 2 spadnou)`, `🏚️ +3 floors (${risk(p)} % risk that 2 fall)`), specTxt(p.spec)], right(p), {style:'list'}); }
+      else { p.stage = 'wait'; p.resume = null; S.send(p.pid, {type:'wrong', correct:p.cur.LQ.show, lock:1500}); }
+      return;
+    }
+    if (m.type === 'choice' && p.stage === 'build' && [0, 1, 2].includes(+m.k)){
+      p.stage = 'wait'; p.resume = null; const k = +m.k;
+      if (k === 0){ p.score += 1; return liveResult(S, p, '🧱', T('+1 patro', '+1 floor'), right(p)); }
+      if (k === 1){
+        if (Math.random() * 100 < risk(p)){
+          if (p.prot > 0){ p.prot--; p.score += 1; return liveResult(S, p, '🪜', T('Věž se zakymácela, ale lešení ji podrželo! +1', 'The tower wobbled, but the scaffolding held! +1'), right(p)); }
+          const lost = Math.min(2, p.score); p.score -= lost; feed.push(`${p.av} ${p.name} 💥 −${lost}`);
+          return liveResult(S, p, '💥', T(`Věž se zřítila! −${lost} ${plural(lost, 'patro', 'patra', 'pater')}`, `Your tower collapsed! −${lost}`), right(p), true);
+        }
+        p.score += 3; if (p.score >= 15 && p.score - 3 < 15) feed.push(`${p.av} ${p.name} 🏙️ ${p.score}`);
+        return liveResult(S, p, '🏗️', T('+3 patra! Riskl(a) jsi a vyšlo to.', '+3 floors! The risk paid off.'), right(p));
+      }
+      const id = p.spec;
+      if (id === 'crane'){ p.score += 2; return liveResult(S, p, '🏗️', T('Jeřáb: +2 patra', 'Crane: +2 floors'), right(p)); }
+      if (id === 'scaffold'){ p.score += 1; p.prot = (p.prot || 0) + 2; return liveResult(S, p, '🪜', T('+1 patro a lešení: 2× tě ochrání před pádem nebo bleskem.', '+1 floor and scaffolding: protects you twice.'), right(p)); }
+      if (id === 'lightning'){
+        const top = S.active().filter(x => x !== p).sort((a, b) => b.score - a.score)[0];
+        p.score += 1;
+        if (!top || top.score <= 0) return liveResult(S, p, '⚡', T('Blesk neměl kam udeřit. +1 patro', 'The lightning had nowhere to strike. +1 floor'), right(p));
+        if (top.prot > 0){ top.prot--; S.send(top.pid, {type:'note', text:T(`⚡ ${p.name} poslal(a) blesk, ale lešení tě ochránilo!`, `⚡ ${p.name} sent lightning, but your scaffolding protected you!`)}); return liveResult(S, p, '⚡', T(`${top.name} má lešení – blesk neublížil. +1 patro`, `${top.name} has scaffolding. +1 floor`), right(p)); }
+        const lost = Math.min(2, top.score); top.score -= lost;
+        S.send(top.pid, {type:'note', text:T(`⚡ ${p.name} poslal(a) blesk na tvou věž: −${lost}`, `⚡ ${p.name} struck your tower: −${lost}`)}); feed.push(`${p.av} ${p.name} ⚡ ${top.av} ${top.name} (−${lost})`);
+        return liveResult(S, p, '⚡', T(`Blesk zasáhl věž hráče ${top.name} (−${lost}). Ty +1 patro.`, `Lightning hit ${top.name}'s tower (−${lost}). You +1 floor.`), right(p));
+      }
+      const roll = wPick([[5, 12], [3, 25], [1, 28], [-1, 20], [0, 15]]);
+      if (roll < 0 && p.prot > 0){ p.prot--; return liveResult(S, p, '🪜', T('Vítr, ale lešení vydrželo. 0', 'Wind, but the scaffolding held. 0'), right(p)); }
+      p.score = Math.max(0, p.score + roll);
+      if (roll >= 5) feed.push(`${p.av} ${p.name} 🎲 +5`);
+      return liveResult(S, p, roll > 0 ? '🎲' : roll < 0 ? '🌬️' : '🐦', roll > 0 ? `+${roll} ${T(plural(roll, 'patro', 'patra', 'pater'), 'floors')}` : roll < 0 ? T('Silný vítr! −1 patro', 'Strong wind! −1 floor') : T('Na věž si sedl holub. Nic se nestalo.', 'A pigeon landed on your tower. Nothing happens.'), right(p), roll < 0);
+    }
+    if (m.type === 'next' && (p.stage === 'wait' || !p.stage)) deal(p);
+  };
+  liveLobby(area, S, o, '🏗️ ' + T('Nejvyšší věž', 'Tallest Tower'), start);
+  function start(){
+    endAt = Date.now() + o.minutes * 60000;
+    S.players.forEach(p => { p.stage = null; p.prot = 0; p.resume = null; });
+    S.active().forEach(deal);
+    const clock = el('div', {class:'live-clock'}), city = el('div', {class:'live-city'});
+    area.replaceChildren(el('div', {class:'live-top'}, el('div', {class:'live-mode', text:'🏗️ ' + T('Nejvyšší věž', 'Tallest Tower')}), clock, liveStopBtn(S, end)),
+      el('div', {class:'live-split'}, city, feed.box), S.status);
+    const draw = () => {
+      if (!area.isConnected || ended){ clearInterval(timer); return; }
+      const left = Math.max(0, endAt - Date.now());
+      setTxt(clock, liveClock(left));
+      const ps = [...S.players.values()].sort((a, b) => b.score - a.score).slice(0, 16), max = Math.max(10, ...ps.map(p => p.score)), unit = Math.min(22, 330 / max);
+      liveKeyed(city, ps, p => p.pid, p => el('div', {class:'tw'}, el('b', {class:'tw-n'}), el('div', {class:'tw-b'}), el('span', {class:'tw-av', text:p.av}), el('small', {class:'tw-nm', text:p.name})),
+        (n, p) => { n.classList.toggle('off', !p.on); setTxt(n.children[0], p.score + (p.prot > 0 ? ' 🪜' : '')); const h = Math.max(4, p.score * unit) + 'px'; if (n.children[1].style.height !== h) n.children[1].style.height = h; n.children[1].style.setProperty('--u', unit + 'px'); });
+      feed.draw();
+      if (left <= 0) end();
+    };
+    timer = setInterval(draw, 500); draw();
+  }
+  function end(){ if (ended) return; ended = true; clearInterval(timer); livePodium(area, S, o, ctx, null, T('pater', 'floors')); }
 }
 
 /* ---------- režimy v nabídce her ---------- */
@@ -22032,10 +22268,20 @@ CLASS_GAMES.push(
     run:(a, o, c, src) => liveStart(a, o, c, src, 'race')},
   {id:'livehack', name:'Kyberlupiči', icon:'💻', c:'var(--blue)', vocab:true, grammar:true, group:GROUP_LIVE,
     desc:'Jako Crypto Hack: sbírej bity, nebo hackni spolužáka – musíš ale uhodnout jeho tajné heslo!',
-    intro:'Na začátku si každý vybere tajné heslo – vtipnou kombinaci se slovíčkem z lekce (třeba „🥷 sneaky carrot“). Pak odpovídá vlastním tempem. Za správnou odpověď si vybere jednu ze tří karet: bity, násobení, nebo HACK. Při hacku zvolí spolužáka a hádá jeho heslo ze tří – když uhodne, ukradne mu čtvrtinu bitů. Hacknutý je pak chráněný 🛡️ a vybere si nové heslo. Stejného spolužáka nejde hackovat dvakrát po sobě.',
+    intro:'Na začátku si každý vybere tajné heslo – vtipnou kombinaci se slovíčkem z lekce (třeba „🥷 sneaky carrot“). Pak odpovídá vlastním tempem. Za správnou odpověď si vybere jednu ze tří karet: bity, násobení, nebo HACK. Při hacku zvolí spolužáka a hádá jeho heslo ze tří – když uhodne, ukradne mu čtvrtinu bitů. Hacknutý je pak chráněný 🛡️ a počítač mu sám přidělí nové náhodné heslo (žáci heslo během hry nemění, takže nikdo neztrácí čas). Neúspěšný hack stojí hackera 10 % bitů, které dostane oběť. Stejného spolužáka nejde hackovat dvakrát po sobě, kořist je náhodná (15–30 %, nejvýš 400 bitů) a hráči na chvostu dostávají o něco lepší karty, aby mohli dohánět.',
     options:[LIVE_QMIX, {key:'minutes', label:'Délka hry', choices:[[3, '3 min'], [5, '5 min'], [7, '7 min'], [10, '10 min'], [15, '15 min']], def:7},
       {key:'shield', label:'Ochrana po hacku', choices:[[30, '30 s'], [60, '1 min'], [90, '1,5 min'], [120, '2 min']], def:60}],
     run:(a, o, c, src) => liveStart(a, o, c, src, 'hack')},
+  {id:'livefish', name:'Velký rybolov', icon:'🎣', c:'var(--teal)', vocab:true, grammar:true, group:GROUP_LIVE,
+    desc:'Jako Fishing Frenzy: za správnou odpověď nahodíš prut – mělčina, hlubina, nebo útes plný překvapení. Kdo nachytá nejvíc kilo?',
+    intro:'Každý odpovídá vlastním tempem. Za správnou odpověď si vybere, kam nahodí: 🏖️ mělčina (jistý menší úlovek), 🌊 hlubina (žralok i velryba, ale taky stará bota), nebo 🪸 útes s překvapením: rybí šílenství (celá třída 30 s chytá dvojnásobek), zlatá návnada, poklad, síť, nebo medúzy, které pošleš spolužákovi do sítě. Vyhrává nejvíc kilogramů. Hráči na chvostu chytají o něco větší ryby, aby mohli dohánět.',
+    options:[LIVE_QMIX, {key:'minutes', label:'Délka hry', choices:[[3, '3 min'], [5, '5 min'], [7, '7 min'], [10, '10 min'], [15, '15 min']], def:7}],
+    run:(a, o, c, src) => liveStart(a, o, c, src, 'fish')},
+  {id:'livetower', name:'Nejvyšší věž', icon:'🏗️', c:'var(--orange)', vocab:true, grammar:true, group:GROUP_LIVE,
+    desc:'Za správnou odpověď stavíš věž: jistě +1, riskantně +3, nebo speciální karta (jeřáb, blesk, lešení, překvapení). Čí věž bude nejvyšší?',
+    intro:'Každý odpovídá vlastním tempem a na tabuli rostou věže. Za správnou odpověď si žák vybere: 🧱 +1 patro jistě, 🏚️ +3 patra s rizikem, že se 2 zřítí (riziko roste s výškou věže), nebo náhodnou speciální kartu: 🏗️ jeřáb +2, ⚡ blesk na nejvyšší věž, 🪜 lešení (ochrana) nebo 🎲 překvapení. Hráči na chvostu mají menší riziko pádu. Vyhrává nejvyšší věž po vypršení času.',
+    options:[LIVE_QMIX, {key:'minutes', label:'Délka hry', choices:[[3, '3 min'], [5, '5 min'], [7, '7 min'], [10, '10 min'], [15, '15 min']], def:7}],
+    run:(a, o, c, src) => liveStart(a, o, c, src, 'tower')},
   {id:'livesurvive', name:'Poslední přeživší', icon:'❤️', c:'var(--red)', vocab:true, grammar:true, group:GROUP_LIVE,
     desc:'Všichni dostávají stejnou otázku. Za chybu přijdeš o život. Kdo vydrží nejdéle?',
     intro:'Hraje se jako kvíz na mobilech, ale bez bodů za rychlost: každý má několik životů ❤️ a za špatnou nebo žádnou odpověď jeden ztratí. Bez životů vypadává, ale může hrát dál jako „duch“. Když v jednom kole chybují všichni, nikdo nevypadne. Vyhrává poslední přeživší.',
@@ -22060,7 +22306,7 @@ function openPlayer(){
   let ws = null, pin = pre, name = store('pname') || '', en = false, gone = false, me = {}, tries = 0, pingT = null, lock = null, opened = false;
   const t = (cz, e) => en ? e : cz;
   const view = (...kids) => root.replaceChildren(...kids);
-  const head = (right) => el('div', {class:'pl-head'}, el('span', {text:(me.av || '📱') + ' ' + (me.name || 'English Hřiště')}), el('b', {text:right || ''}));
+  const head = (right) => el('div', {class:'pl-head'}, el('span', {}, (me.av || '📱') + ' ' + (me.name || 'English Hřiště'), me.pw ? el('small', {class:'pl-mypw', text:' 🔐 ' + me.pw}) : null), el('b', {text:right || ''}));
   try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {}
   function form(err){
     const pinI = el('input', {class:'pl-in', inputmode:'numeric', maxlength:'7', placeholder:'PIN', value:pin ? pin.slice(0, 3) + ' ' + pin.slice(3) : '', autocomplete:'off'});
@@ -22107,7 +22353,8 @@ function openPlayer(){
       const go = () => { const v = inp.value.trim(); if (!v){ inp.focus(); return; } inp.disabled = true; btn.disabled = true; send({type:'ans', qi:m.qi, text:v}); };
       const btn = el('button', {class:'pl-btn', text:t('Odeslat ✓', 'Send ✓'), onclick:go});
       inp.onkeydown = e => { if (e.key === 'Enter') go(); };
-      view(head(right), qbox, el('div', {class:'pl-typebox'}, inp, btn));
+      const apo = el('button', {class:'pl-apo', type:'button', onmousedown:e => e.preventDefault(), onclick:() => { if (inp.disabled) return; const a = inp.selectionStart ?? inp.value.length, b = inp.selectionEnd ?? a; inp.value = inp.value.slice(0, a) + "'" + inp.value.slice(b); inp.focus(); try { inp.setSelectionRange(a + 1, a + 1); } catch (e) {} }}, "'");
+      view(head(right), qbox, el('div', {class:'pl-typebox'}, inp, apo, btn));
       setTimeout(() => inp.focus(), 50);
       return;
     }
@@ -22177,7 +22424,9 @@ function openPlayer(){
         return view(head(), el('div', {class:'pl-q'}, el('div', {class:'pl-text', text:t(`Jaké heslo má ${m.av} ${m.name}?`, `What is ${m.av} ${m.name}'s password?`)})), box);
       }
       case 'hackres': screen(m.bad ? 'bad' : 'ok', m.e, m.text, `💾 ${fmtNum(m.bits)}` + (m.rank ? ' · ' + t(`${m.rank}. místo z ${m.of}`, `place ${m.rank} of ${m.of}`) : '')); return later(1700, () => send({type:'next'}));
-      case 'hacked': return toastPl(m.fail ? t(`🔒 ${m.by} se tě pokusil(a) hacknout, ale heslo neuhodl(a)!`, `🔒 ${m.by} tried to hack you but failed!`) : t(`💻 ${m.by} tě hackl(a) a vzal(a) ${m.amt} bitů! ${m.shield} s jsi chráněn(a) 🛡️ – vyber si nové heslo.`, `💻 ${m.by} hacked you and took ${m.amt} bits! Shielded for ${m.shield} s 🛡️ – pick a new password.`));
+      case 'hacked': if (m.pw) me.pw = m.pw;
+        return toastPl(m.fail ? t(`🔒 ${m.by} se tě pokusil(a) hacknout, ale heslo neuhodl(a)!` + (m.fine ? ` Dostáváš ${m.fine} bitů.` : ''), `🔒 ${m.by} tried to hack you but failed!` + (m.fine ? ` You get ${m.fine} bits.` : ''))
+          : t(`💻 ${m.by} tě hackl(a) a vzal(a) ${m.amt} bitů! ${m.shield} s jsi chráněn(a) 🛡️ Nové heslo: ${m.pw}`, `💻 ${m.by} hacked you and took ${m.amt} bits! Shielded for ${m.shield} s 🛡️ New password: ${m.pw}`), 6000);
       case 'wrong': screen('bad', '❌', t('Správně je:', 'The answer is:'), m.correct); return later(Math.max(1500, m.lock || 0), () => send({type:'next'}));
       case 'ok': screen('ok', '🚗💨', `${m.pos} / ${m.goal}`, (m.correct ? t('Skoro! Správně: ', 'Almost! Correct: ') + m.correct : t('Správně!', 'Correct!')) + (m.rank ? ' · ' + t(`jsi ${m.rank}. z ${m.of}`, `you are ${m.rank} of ${m.of}`) : '')); return later(m.correct ? 1800 : 600, () => send({type:'next'}));
       case 'chest': {
@@ -22185,6 +22434,12 @@ function openPlayer(){
         return view(head(`💰 ${fmtNum(m.gold)}`), el('div', {class:'pl-card ok'}, el('div', {class:'pl-title', text:m.half ? t(`Skoro! (${m.correct}) Vyber si truhlu:`, `Almost! (${m.correct}) Pick a chest:`) : t('Správně! Vyber si truhlu:', 'Correct! Pick a chest:')}), box));
       }
       case 'chestres': screen(m.d < 0 ? 'bad' : 'ok', m.e, m.text, `💰 ${fmtNum(m.gold)}` + (m.rank ? ' · ' + t(`${m.rank}. místo z ${m.of}`, `place ${m.rank} of ${m.of}`) : '')); return later(1700, () => send({type:'next'}));
+      case 'choose': {
+        const box = el('div', {class:'pl-list'}, m.opts.map((x, k) => el('button', {class:'pl-opt pl-choice', style:`--oc:${LIVE_COL[k % 4]}`, onclick:() => { box.querySelectorAll('button').forEach(b => b.disabled = true); send({type:'choice', k}); }}, el('span', {text:x}))));
+        return view(head(m.right), el('div', {class:'pl-card ok'}, el('div', {class:'pl-title', text:m.title})), box);
+      }
+      case 'result': screen(m.bad ? 'bad' : 'ok', m.e, m.text, m.sub || ''); return later(1900, () => send({type:'next'}));
+      case 'note': return toastPl(m.text, 5000);
       case 'robbed': return toastPl(m.swap ? t(`🔄 ${m.by} si s tebou vyměnil(a) zlato!`, `🔄 ${m.by} swapped gold with you!`) : t(`🦹 ${m.by} ti ukradl(a) ${m.amt} zlaťáků!`, `🦹 ${m.by} stole ${m.amt} gold!`));
       case 'finish': return screen('ok', ['🥇', '🥈', '🥉'][m.place - 1] || '🏁', t('V cíli!', 'Finished!'), t(`${m.place}. místo`, `Place ${m.place}`));
       case 'end':
@@ -22195,7 +22450,7 @@ function openPlayer(){
       case 'hostgone': return screen('', '📡', t('Tabule se odpojila', 'The board disconnected'), t('Čekám, až se znovu připojí…', 'Waiting for it to come back…'));
     }
   }
-  function toastPl(text){ const d = el('div', {class:'pl-toast', text}); document.body.append(d); setTimeout(() => d.remove(), 3500); }
+  function toastPl(text, ms = 3500){ const d = el('div', {class:'pl-toast', text}); document.body.append(d); setTimeout(() => d.remove(), ms); }
   if (pre && name) connect(); else form();
 }
 /* při otevření odkazu s #hra se místo úvodní stránky ukáže obrazovka žáka */
@@ -22818,6 +23073,25 @@ function mChoiceButtons(box, A, opts, c, cls = '', after){
   box.append(el('div', {class:'ms-opts' + (opts.some(o => o.length > 28) ? ' long' : '')}, btns));
   return btns;
 }
+/* apostrof na kliknutí (česká klávesnice ho nemá po ruce): vloží ' do posledního aktivního políčka úkolu */
+function mApoBtn(box, A){
+  let last = null;
+  box.addEventListener('focusin', e => { if (e.target.matches('input:not(.ms-xin),textarea')) last = e.target; });
+  return el('button', {class:'btn small ms-apo', type:'button', title:A.T('Vložit apostrof', 'Insert an apostrophe'), onmousedown:e => e.preventDefault(), onclick:() => {
+    const inp = last && last.isConnected && !last.disabled ? last : box.querySelector('input:not([disabled]):not(.ms-xin),textarea:not([disabled])'); if (!inp) return;
+    const a = inp.selectionStart ?? inp.value.length, b = inp.selectionEnd ?? a;
+    inp.value = inp.value.slice(0, a) + "'" + inp.value.slice(b); inp.focus(); try { inp.setSelectionRange(a + 1, a + 1); } catch (e) {} inp.dispatchEvent(new Event('input'));
+  }}, "' " + A.T('apostrof', 'apostrophe'));
+}
+/* nápověda pro úkoly s více políčky: doplní další písmeno do prvního políčka, které ještě není správně */
+function mMultiHint(A, ins, ansOf, okOf, after){
+  return el('button', {class:'btn small ms-hint', title:A.T(`Doplní další písmeno (+${M_HINT} s)`, `Shows the next letter (+${M_HINT} s)`), onclick:e => {
+    const i = ins.findIndex((inp, k) => !inp.disabled && !okOf(k)); if (i < 0) return;
+    const ans = ansOf(i), cur = ins[i].value.trim().toLowerCase(); let n = 0; while (n < cur.length && n < ans.length && cur[n] === ans[n].toLowerCase()) n++;
+    if (A.hint() === false) return;
+    ins[i].value = ans.slice(0, n + 1); ins[i].classList.remove('bad'); ins[i].focus(); if (after) after(i);
+  }}, '💡 ' + A.T('Nápověda', 'Hint'));
+}
 function mTypeBox(box, A, target, o = {}){
   const inp = el('input', {class:'ms-in' + (o.wide ? ' wide' : ''), autocomplete:'off', autocapitalize:'off', spellcheck:'false', autocorrect:'off', placeholder:o.ph || A.T('napiš odpověď…', 'type your answer…'), maxlength:'160'});
   const fb = el('div', {class:'ms-fb'});
@@ -22834,14 +23108,32 @@ function mTypeBox(box, A, target, o = {}){
     inp.focus();
   };
   const btn = el('button', {class:'btn primary', text:A.T('Zkontrolovat ✓', 'Check ✓'), onclick:check});
-  const hintB = o.noHint ? null : el('button', {class:'btn small ms-hint', title:A.T(`Prozradí další písmeno (+${M_HINT} s)`, `Shows the next letter (+${M_HINT} s)`), onclick:() => {
-    shown = Math.min(main.length, shown + 1); A.hint(); inp.value = main.slice(0, shown); inp.focus(); }}, '💡 ' + A.T('Nápověda', 'Hint'));
+  const hintB = o.noHint ? null : el('button', {class:'btn small ms-hint', title:o.hintWords ? A.T(`Prozradí další slovo (+${M_HINT} s)`, `Shows the next word (+${M_HINT} s)`) : A.T(`Prozradí další písmeno (+${M_HINT} s)`, `Shows the next letter (+${M_HINT} s)`), onclick:() => {
+    if (inp.disabled || btn.disabled) return;
+    if (o.hintWords){ const ws = main.split(' '); if (shown >= ws.length || A.hint() === false) return; shown++; inp.value = ws.slice(0, shown).join(' ') + (shown < ws.length ? ' ' : ''); inp.focus(); return; }
+    if (shown >= main.length || A.hint() === false) return; shown++; inp.value = main.slice(0, shown); inp.focus(); }}, '💡 ' + A.T('Nápověda', 'Hint'));
   inp.onkeydown = e => { if (e.key === 'Enter') check(); };
-  box.append(el('div', {class:'ms-type'}, inp, btn, hintB), fb);
+  box.append(el('div', {class:'ms-type'}, inp, btn, hintB, o.noApo ? null : mApoBtn(box, A)), fb);
   setTimeout(() => inp.focus(), 60);
   return inp;
 }
 function mSentence(before, mid, after){ return el('div', {class:'ms-sentence'}, before, mid, after); }
+/* nápověda pro rozbalovací seznamy: nastaví jeden chybný výběr správně */
+function mSelHint(A, sels, ansOf, okOf){
+  return el('button', {class:'btn small ms-hint', title:A.T(`Vyplní jednu mezeru (+${M_HINT} s)`, `Fills in one gap (+${M_HINT} s)`), onclick:() => {
+    const i = sels.findIndex((s, k) => !s.disabled && !okOf(k)); if (i < 0 || A.hint() === false) return;
+    const want = ansOf(i), opt = [...sels[i].options].find(x => norm(x.value) === norm(want)); if (opt) sels[i].value = opt.value;
+    sels[i].classList.remove('bad'); sels[i].classList.add('good'); sels[i].disabled = true;
+  }}, '💡 ' + A.T('Nápověda', 'Hint'));
+}
+/* nápověda pro skládání z písmen: vynuluje a položí prvních n správných písmen */
+function mTileHint(A, getState){
+  let n = 0;
+  return el('button', {class:'btn small ms-hint', title:A.T(`Položí další správné písmeno (+${M_HINT} s)`, `Places the next correct letter (+${M_HINT} s)`), onclick:() => {
+    const S = getState(); if (S.solved() || n >= S.ans.length - 1 || A.hint() === false) return; n++;
+    S.reset(); for (let k = 0; k < n; k++){ const b = S.tiles.find((x, j) => !x.disabled && S.letters[j] === S.ans[k]); if (b) b.click(); }
+  }}, '💡 ' + A.T('Nápověda', 'Hint'));
+}
 const M_RENDER = {
   lpick(box, A, t){
     const play = () => A.say(t.say);
@@ -22870,7 +23162,9 @@ const M_RENDER = {
       if (!bad){ btn.disabled = true; sels.forEach(s => s.disabled = true); fb.className = 'ms-fb good'; fb.textContent = '✔ ' + A.T('Všechno sedí!', 'All correct!'); setTimeout(() => A.solved(), 900); }
       else { A.miss(null, null, false, true); fb.className = 'ms-fb bad'; fb.textContent = A.T(`Ještě ${bad} ${plural(bad, 'chyba', 'chyby', 'chyb')} – oprav červená políčka.`, `${bad} still wrong – fix the red gaps.`); }
     }});
-    box.append(t.vocab ? el('div', {class:'ms-bank'}, el('small', {text:A.T('Slova na výběr:', 'Word bank:')}), t.bank.map(b => el('span', {text:b}))) : null, letter, el('div', {class:'row'}, btn), fb);
+    const hintB = mSelHint(A, sels, i => t.lines[i].ans, i => norm(sels[i].value) === norm(t.lines[i].ans));
+    btn.addEventListener('click', () => { if (btn.disabled) hintB.disabled = true; });
+    box.append(t.vocab ? el('div', {class:'ms-bank'}, el('small', {text:A.T('Slova na výběr:', 'Word bank:')}), t.bank.map(b => el('span', {text:b}))) : null, letter, el('div', {class:'row'}, hintB, btn), fb);
   },
   def(box, A, t){ box.append(el('div', {class:'ms-prompt'}, el('span', {class:'ms-quote', text:'„' + t.prompt + '“'}))); mChoiceButtons(box, A, t.opts, t.c); },
   rcor(box, A, t){ const fb = el('div', {class:'ms-fb'}); mChoiceButtons(box, A, t.opts, t.c, 'sent', ok => { if (!ok && t.e){ fb.className = 'ms-fb bad'; fb.textContent = '💡 ' + t.e; } }); box.append(fb); },
@@ -22888,7 +23182,7 @@ const M_RENDER = {
         if (picked.map(k => t.letters[k]).join('') === t.ans){ solved = true; fb.className = 'ms-fb good'; fb.textContent = '✔ ' + t.ans; A.say(t.ans); setTimeout(() => A.solved(), 800); }
         else { A.miss(picked.map(k => t.letters[k]).join('')); fb.className = 'ms-fb bad'; fb.textContent = A.T('Tohle slovo to není. Zkus to znovu.', 'Not quite – try again.'); setTimeout(reset, 700); }
       }}));
-      box.append(el('div', {class:'ms-tiles'}, tiles), line, el('div', {class:'row'}, el('button', {class:'btn small', text:'↺ ' + A.T('Znovu', 'Reset'), onclick:reset})), fb);
+      box.append(el('div', {class:'ms-tiles'}, tiles), line, el('div', {class:'row'}, el('button', {class:'btn small', text:'↺ ' + A.T('Znovu', 'Reset'), onclick:reset}), mTileHint(A, () => ({solved:() => solved, ans:t.ans, letters:t.letters, tiles, reset}))), fb);
     } else {
       box.append(el('div', {class:'ms-tiles'}, t.letters.map(c => el('span', {class:'ms-tile', text:c.toUpperCase()}))));
       mTypeBox(box, A, t.ans, {onOk:() => A.say(t.ans)});
@@ -22973,7 +23267,7 @@ Object.assign(M_RENDER, {
       const b = keys[c.charCodeAt(0) - 97]; b.disabled = true;
       if (word.includes(c)){ got.add(c); b.classList.add('good'); draw(); if (word.split('').every(x => got.has(x))){ over = true; fb.className = 'ms-fb good'; fb.textContent = '🔓 ' + word; A.say(word); setTimeout(() => A.solved(), 900); } }
       else { b.classList.add('bad'); lives--; draw();
-        if (lives <= 0){ over = true; A.miss('?'); fb.className = 'ms-fb bad'; fb.textContent = A.T(`Pokusy došly. Slovo je „${word}“ – napiš ho.`, `No tries left. The word is "${word}" – type it.`); keyRow.remove(); mTypeBox(box, A, word, {noHint:true}); } }
+        if (lives <= 0){ over = true; A.miss('?'); fb.className = 'ms-fb bad'; fb.textContent = A.T(`Pokusy došly. Slovo je „${word}“ – napiš ho.`, `No tries left. The word is "${word}" – type it.`); keyRow.remove(); mTypeBox(box, A, word, {}); } }
     }}));
     const keyRow = el('div', {class:'ms-keys'}, keys);
     draw();
@@ -22992,7 +23286,7 @@ Object.assign(M_RENDER, {
       else { A.miss(w); fb.className = 'ms-fb bad'; fb.textContent = A.T('Ještě ne – poslechni si to znovu.', 'Not yet – listen again.'); setTimeout(reset, 700); }
     }}));
     box.append(el('div', {class:'ms-listen'}, el('button', {class:'ms-play', onclick:play}, '🔊'), t.cz ? el('div', {class:'note', text:t.cz}) : null),
-      el('div', {class:'ms-tiles'}, tiles), line, el('div', {class:'row'}, el('button', {class:'btn small', text:'↺ ' + A.T('Znovu', 'Reset'), onclick:reset})), fb);
+      el('div', {class:'ms-tiles'}, tiles), line, el('div', {class:'row'}, el('button', {class:'btn small', text:'↺ ' + A.T('Znovu', 'Reset'), onclick:reset}), mTileHint(A, () => ({solved:() => solved, ans:t.ans, letters:t.letters, tiles, reset}))), fb);
     setTimeout(play, 350);
   },
   wsearch(box, A, t){
@@ -23015,7 +23309,10 @@ Object.assign(M_RENDER, {
       if (found.size === t.words.length) setTimeout(() => A.solved(), 800);
     }
     drawList();
-    box.append(el('div', {class:'ms-wsearch'}, grid, el('div', {}, el('b', {text:A.T('Najdi:', 'Find:')}), list)), fb);
+    const hintB = el('button', {class:'btn small ms-hint', title:A.T(`Ukáže začátek jednoho slova (+${M_HINT} s)`, `Shows where one word starts (+${M_HINT} s)`), onclick:() => {
+      const i = t.words.findIndex((w, k) => !found.has(k) && !cell(...w.cells[0]).classList.contains('hint')); if (i < 0 || found.size === t.words.length || A.hint() === false) return;
+      cell(...t.words[i].cells[0]).classList.add('hint'); fb.className = 'ms-fb'; fb.textContent = A.T(`Slovo „${t.words[i].cz}“ začíná na zvýrazněném písmenu.`, `The word "${t.words[i].cz}" starts at the highlighted letter.`); }}, '💡 ' + A.T('Nápověda', 'Hint'));
+    box.append(el('div', {class:'ms-wsearch'}, grid, el('div', {}, el('b', {text:A.T('Najdi:', 'Find:')}), list)), el('div', {class:'row'}, hintB), fb);
   },
   speed(box, A, t){
     let i = 0, ok = 0, t0 = 0, timer = null, items = t.items;
@@ -23046,12 +23343,16 @@ Object.assign(M_RENDER, {
       if (!bad){ btn.disabled = true; sels.forEach(s => s.disabled = true); fb.className = 'ms-fb good'; fb.textContent = '✔ ' + A.T('Všechny věty sedí!', 'All correct!'); setTimeout(() => A.solved(), 900); }
       else { A.miss(null, null, false, true); fb.className = 'ms-fb bad'; fb.textContent = A.T(`Ještě ${bad} ${plural(bad, 'věta nesedí', 'věty nesedí', 'vět nesedí')}.`, `${bad} still wrong.`); }
     }});
-    box.append(el('div', {class:'ms-letter ms-halves'}, rows), el('div', {class:'row'}, btn), fb);
+    const hintB = mSelHint(A, sels, i => t.lines[i].b, i => sels[i].value === t.lines[i].b);
+    btn.addEventListener('click', () => { if (btn.disabled) hintB.disabled = true; });
+    box.append(el('div', {class:'ms-letter ms-halves'}, rows), el('div', {class:'row'}, hintB, btn), fb);
   },
 });
 
 /* ---------- úkoly pro starší (v31) a košíky pro nejmladší ---------- */
 const mSentKey = x => String(x).toLowerCase().replace(/[’`]/g, "'").replace(/n't\b/g, ' not').replace(/'m\b/g, ' am').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/'ll\b/g, ' will').replace(/'d\b/g, ' would').replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
+const mSentLoose = x => String(x).toLowerCase().replace(/[’'`‘]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+const mSentEq = (a, b) => mSentKey(a) === mSentKey(b) || mSentLoose(a) === mSentLoose(b);
 function mSpeakSlow(t){ if (!canSpeak) return; try { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; if (enVoice) u.voice = enVoice; u.rate = .6; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch(e){} }
 Object.assign(M_RENDER, {
   chat(box, A, t){
@@ -23087,7 +23388,9 @@ Object.assign(M_RENDER, {
       if (!bad){ btn.disabled = true; ins.forEach(x => x.disabled = true); fb.className = 'ms-fb good'; fb.textContent = '✔ ' + A.T('Všechno správně!', 'All correct!'); setTimeout(() => A.solved(), 900); }
       else { A.miss(null, null, false, true); fb.className = 'ms-fb bad'; fb.textContent = A.T(`Ještě ${bad} ${plural(bad, 'slovo nesedí', 'slova nesedí', 'slov nesedí')}.`, `${bad} still wrong.`) + (tries >= 2 ? A.T(' Nápověda je šedě v políčku.', ' The hint is in the box.') : ''); }
     }});
-    box.append(text, el('div', {class:'row'}, btn), fb);
+    const hintB = mMultiHint(A, ins, i => t.lines[i].ans.slice(t.lines[i].start.length), i => (t.lines[i].start + ins[i].value.trim()).toLowerCase() === t.lines[i].ans.toLowerCase());
+    btn.addEventListener('click', () => { if (btn.disabled) hintB.disabled = true; });
+    box.append(text, el('div', {class:'row'}, hintB, mApoBtn(box, A), btn), fb);
     setTimeout(() => ins[0] && ins[0].focus(), 60);
   },
   dsent(box, A, t){
@@ -23095,13 +23398,13 @@ Object.assign(M_RENDER, {
     box.append(el('div', {class:'ms-listen'}, el('div', {class:'row center'}, el('button', {class:'ms-play', onclick:play}, '🔊'), el('button', {class:'ms-play slow', title:A.T('Pomalu', 'Slowly'), onclick:() => mSpeakSlow(t.say)}, '🐢')),
       el('div', {class:'note', text:A.T('Napiš celou větu. Interpunkce a velká písmena nevadí.', 'Write the whole sentence. Punctuation and capitals do not matter.')})));
     const target = mSentKey(t.say).split(' ');
-    mTypeBox(box, A, t.say, {wide:true, noHint:true, ph:A.T('napiš celou větu…', 'type the whole sentence…'), check:v => mSentKey(v) === mSentKey(t.say),
+    mTypeBox(box, A, t.say, {wide:true, hintWords:true, ph:A.T('napiš celou větu…', 'type the whole sentence…'), check:v => mSentEq(v, t.say),
       onWrong:v => { const got = mSentKey(v).split(' '); const good = target.filter((w, i) => got[i] === w).length; return A.T(`Máš správně ${good} z ${target.length} slov. Poslechni si to znovu.`, `${good} of ${target.length} words are right. Listen again.`); }});
     setTimeout(play, 350);
   },
   multi(box, A, t){
     const marks = t.sents.map(() => false), fb = el('div', {class:'ms-fb'});
-    const rows = t.sents.map((x, i) => { const b = el('button', {class:'ms-mrow', onclick:() => { if (done) return; marks[i] = !marks[i]; b.classList.toggle('on', marks[i]); b.firstChild.textContent = marks[i] ? '❌' : '⬜'; }}, el('span', {class:'mk', text:'⬜'}), el('span', {text:x.s})); return b; });
+    const rows = t.sents.map((x, i) => { const b = el('button', {class:'ms-mrow', onclick:() => { if (done || b.disabled) return; marks[i] = !marks[i]; b.classList.toggle('on', marks[i]); b.firstChild.textContent = marks[i] ? '❌' : '⬜'; }}, el('span', {class:'mk', text:'⬜'}), el('span', {text:x.s})); return b; });
     let done = false;
     const btn = el('button', {class:'btn primary', text:A.T('Zkontrolovat ✓', 'Check ✓'), onclick:() => {
       const wrong = t.sents.map((x, i) => marks[i] === !x.ok ? 0 : 1).reduce((a, b) => a + b, 0);
@@ -23111,7 +23414,11 @@ Object.assign(M_RENDER, {
       t.sents.forEach((x, i) => { if (marks[i] !== !x.ok) A.miss(marks[i] ? 'označeno jako chyba' : 'chyba nepoznána', {item:x.s, ans:x.ok ? 'věta je správně' : x.right}, true); });
       A.miss(null, null, false, true); fb.className = 'ms-fb bad'; fb.textContent = A.T(`Ještě ${wrong} ${plural(wrong, 'věta je označená špatně', 'věty jsou označené špatně', 'vět je označeno špatně')}.`, `${wrong} still marked wrongly.`);
     }});
-    box.append(el('div', {class:'ms-mlist'}, rows), el('div', {class:'row'}, btn), fb);
+    const hintB = el('button', {class:'btn small ms-hint', title:A.T(`Rozhodne jednu větu za tebe (+${M_HINT} s)`, `Decides one sentence for you (+${M_HINT} s)`), onclick:() => {
+      if (done) return; const i = t.sents.findIndex((x, k) => !rows[k].disabled && marks[k] !== !x.ok); if (i < 0 || A.hint() === false) return;
+      marks[i] = !t.sents[i].ok; rows[i].classList.toggle('on', marks[i]); rows[i].firstChild.textContent = marks[i] ? '❌' : '✅'; rows[i].disabled = true; rows[i].classList.add('hinted'); }}, '💡 ' + A.T('Nápověda', 'Hint'));
+    btn.addEventListener('click', () => { if (done) hintB.remove(); });
+    box.append(el('div', {class:'ms-mlist'}, rows), el('div', {class:'row'}, hintB, btn), fb);
   },
   defw(box, A, t){ box.append(el('div', {class:'ms-prompt'}, el('span', {class:'ms-quote', text:'„' + t.def + '“'})), el('div', {class:'ms-pattern', text:t.pat}), t.cz ? el('div', {class:'note', text:'(' + t.cz + ')'}) : null); mTypeBox(box, A, t.ans, {onOk:() => A.say(first(t.ans))}); },
   sort(box, A, t){
@@ -23145,8 +23452,8 @@ Object.assign(M_RENDER, {
       el('div', {class:'note', text:A.T('Napiš celou větu i s velkým písmenem na začátku a tečkou (otazníkem) na konci.', 'Type the whole sentence – capital letter at the start, full stop or question mark at the end.')}));
     const target = mSentKey(t.ans).split(' ');
     mTypeBox(box, A, t.ans, {wide:true, ph:A.T('napiš celou větu…', 'type the whole sentence…'), e:t.e,
-      check:v => mSentKey(v) === mSentKey(t.ans) && (A.lv <= 1 || /^[A-Z0-9"'‘“]/.test(v.trim())),
-      onWrong:v => { if (mSentKey(v) === mSentKey(t.ans)) return A.T('Slova sedí – ale věta začíná velkým písmenem.', 'The words are right – start with a capital letter.');
+      check:v => mSentEq(v, t.ans) && (A.lv <= 1 || /^[A-Z0-9"'‘“]/.test(v.trim())),
+      onWrong:v => { if (mSentEq(v, t.ans)) return A.T('Slova sedí – ale věta začíná velkým písmenem.', 'The words are right – start with a capital letter.');
         const got = mSentKey(v).split(' '), good = target.filter((w, i) => got[i] === w).length; return A.T(`Na správném místě je ${good} z ${target.length} slov.`, `${good} of ${target.length} words are in the right place.`); },
       onOk:() => A.say(t.ans)});
   },
@@ -23161,7 +23468,7 @@ Object.assign(M_RENDER, {
   },
   story(box, A, t){
     const ins = [], fb = el('div', {class:'ms-fb'}); let tries = 0;
-    const ok = (v, a) => !!v && (mSentKey(v) === mSentKey(a) || isCorrect(v, a));
+    const ok = (v, a) => !!v && (mSentEq(v, a) || isCorrect(v, a));
     const text = el('div', {class:'ms-letter ms-story-t'}, el('div', {class:'ms-letter-h', text:A.lv >= 3 ? 'Hello,' : 'Hi!'}),
       t.lines.map((L, i) => { const inp = el('input', {class:'ms-cin', autocomplete:'off', autocapitalize:'off', spellcheck:'false', style:`width:${Math.max(6, L.ans.length + 2)}ch`, maxlength:'30'}); inp.oninput = () => inp.classList.remove('bad', 'good'); ins.push(inp);
         inp.onkeydown = e => { if (e.key === 'Enter'){ if (ins[i + 1]) ins[i + 1].focus(); else btn.click(); } };
@@ -23174,7 +23481,9 @@ Object.assign(M_RENDER, {
       if (!bad){ btn.disabled = true; ins.forEach(x => x.disabled = true); fb.className = 'ms-fb good'; fb.textContent = '✔ ' + A.T('Celý text je správně!', 'The whole text is correct!'); setTimeout(() => A.solved(), 900); }
       else { A.miss(null, null, false, true); fb.className = 'ms-fb bad'; fb.textContent = A.T(`Ještě ${bad} ${plural(bad, 'mezera nesedí', 'mezery nesedí', 'mezer nesedí')}.`, `${bad} still wrong.`) + (tries >= 2 ? A.T(' Správný tvar je šedě v políčku – napiš ho.', ' The right form is in the box – type it.') : (t.lines.find(L => L.e) ? '' : '')); }
     }});
-    box.append(t.typed ? null : el('div', {class:'ms-bank'}, el('small', {text:A.T('Slova na výběr (napiš je do textu):', 'Word box (type them into the text):')}), t.bank.map(b => el('span', {text:b}))), text, el('div', {class:'row'}, btn), fb);
+    const hintB = mMultiHint(A, ins, i => first(t.lines[i].ans), i => ok(ins[i].value.trim(), t.lines[i].ans));
+    btn.addEventListener('click', () => { if (btn.disabled) hintB.disabled = true; });
+    box.append(t.typed ? null : el('div', {class:'ms-bank'}, el('small', {text:A.T('Slova na výběr (napiš je do textu):', 'Word box (type them into the text):')}), t.bank.map(b => el('span', {text:b}))), text, el('div', {class:'row'}, hintB, mApoBtn(box, A), btn), fb);
     setTimeout(() => ins[0] && ins[0].focus(), 60);
   },
   cross(box, A, t){
@@ -23230,6 +23539,11 @@ Object.assign(M_RENDER, {
       return {v, ss, full, nu};
     };
     ta.oninput = () => { analyse(); fb.textContent = ''; };
+    /* nápad na začátek vět (bez penalizace – vlastní text se neopravuje) */
+    const w3 = t.words.map(w => w.w);
+    const ideas = el('button', {class:'btn small ms-hint', onclick:() => { if (ta.disabled || box.querySelector('.ms-ideas')) return;
+      ta.before(el('div', {class:'ms-ideas'}, el('b', {text:A.T('Můžeš začít třeba takhle:', 'You can start like this:')}),
+        el('ul', {}, [`I've got a ${w3[0]} …`, `My ${w3[1]} is …`, `I like the ${w3[2]} because …`, `There is a ${w3[3] || w3[0]} in …`, `Yesterday I …`].map(x => el('li', {text:x}))))); }}, '💡 ' + A.T('Nápad', 'Ideas'));
     const btn = el('button', {class:'btn primary', text:A.T('Odevzdat text ✓', 'Hand in ✓'), onclick:() => {
       const {v, ss, full, nu} = analyse(), say = m => { fb.className = 'ms-fb bad'; fb.textContent = m; };
       if (/[ěščřžýáíéůúťďňó]/i.test(v)) return say(A.T('Piš prosím anglicky (bez české diakritiky).', 'Please write in English.'));
@@ -23246,7 +23560,7 @@ Object.assign(M_RENDER, {
         el('div', {}, el('b', {text:A.T('Téma: ', 'Topic: ')}), t.topic),
         t.gram ? el('div', {}, el('b', {text:A.T('Gramatika: ', 'Grammar: ')}), A.T('zkus použít ', 'try to use ') + t.gram) : null,
         el('div', {text:A.T(`Napiš ${t.nS} ${plural(t.nS, 'větu', 'věty', 'vět')} (každou aspoň o ${t.minW} slovech). Použij aspoň ${t.need} slova z nabídky:`, `Write ${t.nS} sentences (at least ${t.minW} words each). Use at least ${t.need} of these words:`)})),
-      el('div', {class:'ms-chips static'}, chips), ta, stat, el('div', {class:'row'}, btn), fb);
+      el('div', {class:'ms-chips static'}, chips), ta, stat, el('div', {class:'row'}, ideas, mApoBtn(box, A), btn), fb);
     analyse(); setTimeout(() => ta.focus(), 60);
   },
 });
@@ -23290,7 +23604,8 @@ function runMission(root, cfg){
   const A = {lv, T, say:t => speak(t, true),
     /* miss(given, over, noPenalty, noRecord): chyba žáka – penalizace + záznam do přehledu chyb */
     miss:(given, over, noPenalty, noRecord) => { if (!noRecord) record(given, over); if (noPenalty) return; st.miss++; st.pen += M_PENALTY; A.cur.miss++; flashPen('+' + M_PENALTY + ' s'); },
-    hint:() => { record('', null, 'hint'); st.hints++; st.pen += M_HINT; A.cur.miss++; flashPen('+' + M_HINT + ' s'); },
+    /* nápověda jde vždy (i po vypršení času), jen ne u úkolu, který už je vyřešený */
+    hint:() => { if (A.cur.done || finished) return false; record('', null, 'hint'); st.hints++; st.pen += M_HINT; A.cur.miss++; flashPen('+' + M_HINT + ' s'); return true; },
     text:(txt, item) => record(txt, {item, ans:'(vlastní text)'}, 'text'), cur:{miss:0}};
   const flashPen = txt => { const f = el('div', {class:'ms-pen', text:txt}); top.append(f); setTimeout(() => f.remove(), 1200); };
 
@@ -23308,6 +23623,7 @@ function runMission(root, cfg){
       head.lastChild.textContent = S.tasks.length > 1 ? `${ti + 1} / ${S.tasks.length}` : '';
       body.replaceChildren(); A.cur = {miss:0}; curTask = S.tasks[ti]; curSkill = ty.skill; curRoom = S.room[1];
       A.solved = () => {
+        if (A.cur.done) return; A.cur.done = true;
         st.tasks++; if (!A.cur.miss) st.first++;
         const sk = st.sk[ty.skill] = st.sk[ty.skill] || [0, 0]; sk[0]++; if (!A.cur.miss) sk[1]++;
         stMiss += A.cur.miss;
