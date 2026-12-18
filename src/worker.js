@@ -151,21 +151,24 @@ export class LiveGame {
     if (!pid || !name) return this.reject(ws, 'name');
     if (!this.hosts().length) return this.reject(ws, 'nogame');
     const again = this.ctx.getWebSockets('p:' + pid);
-    if (!again.length) {
+    // žák, který už ve hře byl (jen se mu odpojil mobil), se může vrátit i po uzavření přihlašování
+    const known = !!(await this.ctx.storage.get('k:' + pid));
+    if (!again.length && !known) {
       if (!(await this.ctx.storage.get('open'))) return this.reject(ws, 'locked');
       if (this.players().length >= MAX_PLAYERS) return this.reject(ws, 'full');
     }
+    if (!known) await this.ctx.storage.put('k:' + pid, 1);
     this.ctx.acceptWebSocket(ws, ['p', 'p:' + pid]);
     ws.serializeAttachment({ role: 'p', pid, name });
     for (const s of again) { try { s.close(4001, 'replaced'); } catch (e) {} }
-    this.sendTo(this.hosts(), { type: 'join', pid, name, again: again.length > 0 });
+    this.sendTo(this.hosts(), { type: 'join', pid, name, again: again.length > 0 || known });
   }
 
   async webSocketMessage(ws, message) {
     const a = ws.deserializeAttachment() || {};
     let m; try { m = JSON.parse(typeof message === 'string' ? message : new TextDecoder().decode(message)); } catch (e) { return; }
     if (a.role === 'host') {
-      if (m.kick) { for (const s of this.ctx.getWebSockets('p:' + m.kick)) { try { s.send(JSON.stringify({ type: 'kicked' })); s.close(4002, 'kicked'); } catch (e) {} } return; }
+      if (m.kick) { await this.ctx.storage.delete('k:' + String(m.kick)); for (const s of this.ctx.getWebSockets('p:' + m.kick)) { try { s.send(JSON.stringify({ type: 'kicked' })); s.close(4002, 'kicked'); } catch (e) {} } return; }
       if (typeof m.open === 'boolean') { await this.ctx.storage.put('open', m.open); return; }
       if (m.ping) { ws.send(JSON.stringify({ type: 'pong' })); return; }
       if (!m.m) return;
